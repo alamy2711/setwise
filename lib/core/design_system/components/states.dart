@@ -120,7 +120,7 @@ class SetwiseMark extends StatelessWidget {
       height: size,
       semanticsLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,
-      colorFilter: ColorFilter.mode(color ?? context.sw.colors.ink, BlendMode.srcIn),
+      colorFilter: ColorFilter.mode(color ?? context.sw.colors.accent, BlendMode.srcIn),
     );
   }
 }

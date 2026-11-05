@@ -65,20 +65,20 @@ flutter_launcher_icons:
   android: true
   ios: false
   image_path: assets/branding/icon-legacy.png
-  adaptive_icon_background: "#1F55E0"
+  adaptive_icon_background: "#17191C"
   adaptive_icon_foreground: assets/branding/icon-foreground.png
   adaptive_icon_monochrome: assets/branding/icon-monochrome.png
   min_sdk_android: 26
 
 # Generated splash: dart run flutter_native_splash:create
 flutter_native_splash:
-  color: "#F3F4F2"
-  color_dark: "#000000"
+  color: "#F2F3F5"
+  color_dark: "#0C0D0F"
   image: assets/branding/splash-light.png
   image_dark: assets/branding/splash-dark.png
   android_12:
-    color: "#F3F4F2"
-    color_dark: "#000000"
+    color: "#F2F3F5"
+    color_dark: "#0C0D0F"
     image: assets/branding/splash-light.png
     image_dark: assets/branding/splash-dark.png
   ios: false

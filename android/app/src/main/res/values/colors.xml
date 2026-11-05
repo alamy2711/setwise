@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#C2320A</color>
+    <color name="ic_launcher_background">#17191C</color>
 
     <!-- Home-screen widget tokens, light. values-night/colors.xml has the dark set; every widget
          layout and drawable uses only these, so a palette change is one edit in each file. -->
