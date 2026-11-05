@@ -128,6 +128,23 @@ void main() {
       expect(await repo.watchTemplates().first, isEmpty);
       expect((await repo.watchTemplates(includeArchived: true).first).single.archived, isTrue);
     });
+
+    test('watching a template follows its edits while a workout is watched too', () async {
+      // Drift shares streams by SQL text: a template stream must not ride on the workout one.
+      final active = workouts.watchActive().listen((_) {});
+      addTearDown(active.cancel);
+      final id = await repo.createTemplate(name: 'Push');
+      final seen = <int>[];
+      final sub = repo.watchTemplate(id).listen((t) => seen.add(t!.exercises.length));
+      addTearDown(sub.cancel);
+      await pumpEventQueue();
+      await repo.addExercise(id, 'wger:bench');
+      await pumpEventQueue();
+      await repo.addExercise(id, 'wger:squat');
+      await pumpEventQueue();
+      expect(seen.last, 2);
+      expect(seen, containsAllInOrder([0, 1, 2]));
+    });
   });
 
   group('starting a workout from a template', () {

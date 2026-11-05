@@ -2812,6 +2812,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There are workouts already. Sample data is only added to an empty log.'**
   String get devSampleHistoryRefused;
+
+  /// No description provided for @templatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get templatesTitle;
+
+  /// No description provided for @templateNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New template'**
+  String get templateNew;
+
+  /// No description provided for @templateNewFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'New folder'**
+  String get templateNewFolder;
+
+  /// No description provided for @templateNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get templateNameLabel;
+
+  /// No description provided for @templateDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'New template'**
+  String get templateDefaultName;
+
+  /// No description provided for @templateFolderNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder name'**
+  String get templateFolderNameLabel;
+
+  /// No description provided for @templateNoFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'No folder'**
+  String get templateNoFolder;
+
+  /// No description provided for @templateFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder'**
+  String get templateFolder;
+
+  /// No description provided for @templateFolderOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for folder {name}'**
+  String templateFolderOptions(String name);
+
+  /// No description provided for @templateOptionsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String templateOptionsFor(String name);
+
+  /// No description provided for @templateFolderRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename folder'**
+  String get templateFolderRename;
+
+  /// No description provided for @templateFolderDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete folder'**
+  String get templateFolderDelete;
+
+  /// No description provided for @templateFolderDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the folder {name}?'**
+  String templateFolderDeleteTitle(String name);
+
+  /// No description provided for @templateFolderDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Its templates are kept. They move out of the folder.'**
+  String get templateFolderDeleteMessage;
+
+  /// No description provided for @templateFolderEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No templates in this folder yet.'**
+  String get templateFolderEmpty;
+
+  /// No description provided for @templateMoveToFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to folder'**
+  String get templateMoveToFolder;
+
+  /// No description provided for @templateEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No templates yet'**
+  String get templateEmptyTitle;
+
+  /// No description provided for @templateEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Build one here, or save a workout as a template from its menu.'**
+  String get templateEmptyMessage;
+
+  /// No description provided for @templateExerciseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No exercises} =1{1 exercise} other{{count} exercises}}'**
+  String templateExerciseCount(int count);
+
+  /// No description provided for @templateSetCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no sets} =1{1 set} other{{count} sets}}'**
+  String templateSetCount(int count);
+
+  /// No description provided for @templateLastDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Last done {date}'**
+  String templateLastDone(String date);
+
+  /// No description provided for @templateTrainEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a workout as a template, or build one'**
+  String get templateTrainEmpty;
+
+  /// No description provided for @templateTrainAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get templateTrainAll;
+
+  /// No description provided for @templateStartNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {name}'**
+  String templateStartNamed(String name);
+
+  /// No description provided for @templateActiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A workout is in progress'**
+  String get templateActiveTitle;
+
+  /// No description provided for @templateActiveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Only one workout runs at a time. Resume the one in progress and finish it first, then start {name}. Nothing is discarded.'**
+  String templateActiveMessage(String name);
+
+  /// No description provided for @templateOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Template options'**
+  String get templateOptions;
+
+  /// No description provided for @templateRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename template'**
+  String get templateRename;
+
+  /// No description provided for @templateNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get templateNotes;
+
+  /// No description provided for @templateNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Template notes'**
+  String get templateNotesTitle;
+
+  /// No description provided for @templateNotesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add notes'**
+  String get templateNotesEmpty;
+
+  /// No description provided for @templateDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get templateDuplicate;
+
+  /// No description provided for @templateCopyName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} copy'**
+  String templateCopyName(String name);
+
+  /// No description provided for @templateDuplicated.
+  ///
+  /// In en, this message translates to:
+  /// **'Template duplicated'**
+  String get templateDuplicated;
+
+  /// No description provided for @templateArchivedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Template archived'**
+  String get templateArchivedToast;
+
+  /// No description provided for @templateUnarchivedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Template restored'**
+  String get templateUnarchivedToast;
+
+  /// No description provided for @templateDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete template'**
+  String get templateDelete;
+
+  /// No description provided for @templateDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String templateDeleteTitle(String name);
+
+  /// No description provided for @templateDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts you logged from it are kept as they are.'**
+  String get templateDeleteMessage;
+
+  /// No description provided for @templateDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Template deleted'**
+  String get templateDeleted;
+
+  /// No description provided for @templateNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This template no longer exists.'**
+  String get templateNotFound;
+
+  /// No description provided for @templateNoExercisesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the first exercise'**
+  String get templateNoExercisesTitle;
+
+  /// No description provided for @templateNoExercisesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Each one starts with three sets. Targets are optional: empty ones fill from last time.'**
+  String get templateNoExercisesMessage;
+
+  /// No description provided for @templateRestDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'default'**
+  String get templateRestDefault;
+
+  /// No description provided for @templateRestLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest {time}'**
+  String templateRestLine(String time);
+
+  /// No description provided for @templateRemoveExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from template'**
+  String get templateRemoveExercise;
+
+  /// No description provided for @templateRemoveExerciseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String templateRemoveExerciseTitle(String name);
+
+  /// No description provided for @templateRemoveExerciseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Its sets and targets in this template go too. Logged workouts are not changed.'**
+  String get templateRemoveExerciseMessage;
+
+  /// No description provided for @templateRemoveSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove set'**
+  String get templateRemoveSet;
+
+  /// No description provided for @templateClearTargets.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear targets'**
+  String get templateClearTargets;
+
+  /// No description provided for @templateSetButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {badge}, {type}. Change type'**
+  String templateSetButton(String badge, String type);
+
+  /// No description provided for @templateTargetSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {badge}, {field} target: {value}'**
+  String templateTargetSemantic(String badge, String field, String value);
+
+  /// No description provided for @templateSaveAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as template'**
+  String get templateSaveAs;
+
+  /// No description provided for @templateIncludeValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Use today\'s weights and reps as targets'**
+  String get templateIncludeValues;
+
+  /// No description provided for @templateIncludeValuesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Otherwise the sets start empty and fill from last time.'**
+  String get templateIncludeValuesHelp;
+
+  /// No description provided for @templateSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as template'**
+  String get templateSaved;
+
+  /// No description provided for @templateOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get templateOpen;
+
+  /// No description provided for @templateMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine'**
+  String get templateMachine;
 }
 
 class _AppLocalizationsDelegate

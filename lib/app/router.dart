@@ -17,6 +17,8 @@ import '../features/progress/presentation/exercise_progress_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/shell/presentation/app_shell.dart';
+import '../features/templates/presentation/template_screen.dart';
+import '../features/templates/presentation/templates_screen.dart';
 import '../features/train/presentation/train_screen.dart';
 import '../features/workout/presentation/workout_screen.dart';
 
@@ -46,6 +48,10 @@ abstract final class Routes {
   static const equipment = '/equipment/:id';
   static String equipmentPath(String id) => '/equipment/$id';
   static const equipmentNew = '/equipment-new';
+
+  static const templates = '/templates';
+  static const template = '/template/:id';
+  static String templatePath(String id) => '/template/$id';
 
   static const settings = '/settings';
   static const credits = '/settings/credits';
@@ -92,6 +98,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.exercise, builder: (_, s) => ExerciseDetailScreen(exerciseId: _id(s))),
       GoRoute(path: Routes.equipmentNew, builder: (_, s) => EquipmentScreen(linkExerciseId: s.extra as String?)),
       GoRoute(path: Routes.equipment, builder: (_, s) => EquipmentScreen(equipmentId: _id(s))),
+
+      // Templates
+      GoRoute(path: Routes.templates, builder: (_, _) => const TemplatesScreen()),
+      GoRoute(path: Routes.template, builder: (_, s) => TemplateScreen(templateId: _id(s))),
 
       // Settings
       GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),

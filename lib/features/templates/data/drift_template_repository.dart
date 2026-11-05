@@ -212,10 +212,14 @@ class DriftTemplateRepository implements TemplateRepository {
     );
   }
 
+  /// Drift shares one stream per SQL text and variables, whatever `readsFrom` says. A bare
+  /// `SELECT 1` would join the workout repository's stream and fire only on workout writes, so
+  /// the query carries its own text and the template's id.
   @override
   Stream<WorkoutTemplate?> watchTemplate(String id) => _db
       .customSelect(
-        'SELECT 1',
+        'SELECT ? AS watched_template_id',
+        variables: [Variable.withString(id)],
         readsFrom: {_db.workoutTemplates, _db.templateExercises, _db.templateSets, _db.exercises, _db.equipment},
       )
       .watch()

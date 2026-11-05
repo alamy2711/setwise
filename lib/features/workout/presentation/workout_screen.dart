@@ -15,6 +15,7 @@ import '../../../core/time/clock.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/application/exercise_providers.dart';
 import '../../exercises/presentation/exercise_picker_sheet.dart';
+import '../../templates/presentation/template_sheets.dart';
 import '../application/workout_actions.dart';
 import '../application/workout_providers.dart';
 import '../domain/workout.dart';
@@ -237,6 +238,7 @@ class _ActiveWorkout extends ConsumerWidget {
       actions: [
         (value: 'rename', label: l.workoutRename, icon: LucideIcons.pencil, destructive: false),
         (value: 'notes', label: l.workoutNotes, icon: LucideIcons.stickyNote, destructive: false),
+        (value: 'template', label: l.templateSaveAs, icon: LucideIcons.layoutTemplate, destructive: false),
         (value: 'discard', label: l.workoutDiscard, icon: LucideIcons.trash2, destructive: true),
       ],
     );
@@ -255,6 +257,8 @@ class _ActiveWorkout extends ConsumerWidget {
       case 'notes':
         final t = await editTextSheet(context, title: l.workoutNotes, label: l.workoutNotesLabel, initial: session.notes);
         if (t != null) await repo.updateSessionInfo(session.id, notes: t);
+      case 'template':
+        await saveAsTemplateFlow(context, ref, session);
       case 'discard':
         final done = session.completedSets;
         final ok = await showSwConfirm(
