@@ -2,33 +2,26 @@
   "@@locale": "en",
   "appName": "Setwise",
   "tagline": "Every set, remembered.",
-
   "navTrain": "Train",
   "navHistory": "History",
   "navProgress": "Progress",
   "navLibrary": "Library",
-
   "trainTitle": "Train",
   "trainEmptyTitle": "Nothing logged yet",
   "trainEmptyMessage": "Start a workout whenever you like. Every set you log is remembered for next time.",
   "startWorkout": "Start workout",
   "notBuiltYet": "Workout logging arrives in the next build.",
-
   "historyTitle": "History",
   "historyEmptyTitle": "No workouts yet",
   "historyEmptyMessage": "Finished workouts appear here, newest first. Two in one day is fine.",
-
   "progressTitle": "Progress",
   "progressEmptyTitle": "Progress starts with your first workout",
   "progressEmptyMessage": "Charts and records are calculated from the sets you log, per exercise and per machine.",
-
   "libraryTitle": "Library",
   "libraryEmptyTitle": "Exercises, machines and routines",
   "libraryEmptyMessage": "Your exercise library, gym machines and saved routines will live here.",
-
   "designSystem": "Design system",
   "designSystemSubtitle": "Components and screen previews (debug builds only)",
-
   "actionCancel": "Cancel",
   "actionDone": "Done",
   "actionUndo": "Undo",
@@ -39,14 +32,82 @@
   "actionIncrease": "Increase",
   "actionDecrease": "Decrease",
   "actionBackspace": "Delete digit",
-
   "setLabel": "Set",
   "lastTimeLabel": "Last time",
   "repsLabel": "Reps",
   "completeSet": "Complete set",
   "setCompleted": "Set {number} done",
-  "@setCompleted": {"placeholders": {"number": {"type": "String"}}},
-
+  "@setCompleted": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "unitKg": "kg",
-  "unitLb": "lb"
+  "unitLb": "lb",
+  "actionSave": "Save",
+  "actionEdit": "Edit",
+  "actionAdd": "Add",
+  "actionRemove": "Remove",
+  "actionRestore": "Restore",
+  "actionArchive": "Archive",
+  "actionUnarchive": "Unarchive",
+  "actionMore": "More options",
+  "actionClose": "Close",
+  "actionCreate": "Create",
+  "actionSettings": "Settings",
+  "actionFilter": "Filters",
+  "actionClearFilters": "Clear filters",
+  "searchExercisesHint": "Search exercises",
+  "trackingWeightReps": "Weight and reps",
+  "trackingBodyweightReps": "Bodyweight reps",
+  "trackingWeightedBodyweight": "Bodyweight plus weight",
+  "trackingAssistedBodyweight": "Assisted bodyweight",
+  "trackingRepsOnly": "Reps only",
+  "trackingDuration": "Time",
+  "trackingWeightDuration": "Weight and time",
+  "trackingDistanceDuration": "Distance and time",
+  "setTypeWarmup": "Warm-up",
+  "setTypeWorking": "Working",
+  "setTypeDrop": "Drop set",
+  "setTypeFailure": "To failure",
+  "setTypeBackoff": "Back-off",
+  "setBadgeWarmup": "W",
+  "setBadgeDrop": "D",
+  "setBadgeFailure": "F",
+  "setBadgeBackoff": "B",
+  "unitLevel": "level",
+  "unitLevelLong": "Pin position",
+  "unitDefault": "Default unit",
+  "unitSeconds": "s",
+  "unitMeters": "m",
+  "unitKm": "km",
+  "pickerTitle": "Add exercise",
+  "pickerPinned": "Pinned",
+  "pickerFavorites": "Favourites",
+  "pickerFrequent": "Often",
+  "pickerRecent": "Recent",
+  "pickerAll": "All exercises",
+  "pickerResults": "Results",
+  "pickerNoResults": "No exercise called “{query}”",
+  "pickerCreate": "Create “{name}”",
+  "exerciseArchived": "Archived",
+  "exerciseCustom": "Your exercise",
+  "loadingLabel": "Loading",
+  "genericError": "Something went wrong reading your data.",
+  "@pickerNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "@pickerCreate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

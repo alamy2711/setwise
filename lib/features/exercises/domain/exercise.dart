@@ -1,3 +1,5 @@
+import 'package:collection/collection.dart';
+
 import 'tracking_type.dart';
 
 enum ExerciseSource { bundled, custom }
@@ -105,6 +107,26 @@ class ExerciseQuery {
   final bool includeArchived;
 
   bool get hasFilters => muscleIds.isNotEmpty || categoryIds.isNotEmpty || equipmentKindIds.isNotEmpty;
+
+  static const _sets = SetEquality<String>();
+
+  @override
+  bool operator ==(Object other) =>
+      other is ExerciseQuery &&
+      other.text == text &&
+      other.includeArchived == includeArchived &&
+      _sets.equals(other.muscleIds, muscleIds) &&
+      _sets.equals(other.categoryIds, categoryIds) &&
+      _sets.equals(other.equipmentKindIds, equipmentKindIds);
+
+  @override
+  int get hashCode => Object.hash(
+        text,
+        includeArchived,
+        _sets.hash(muscleIds),
+        _sets.hash(categoryIds),
+        _sets.hash(equipmentKindIds),
+      );
 
   ExerciseQuery copyWith({
     String? text,

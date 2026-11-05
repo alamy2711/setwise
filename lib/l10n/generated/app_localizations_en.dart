@@ -132,4 +132,158 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unitLb => 'lb';
+
+  @override
+  String get actionSave => 'Save';
+
+  @override
+  String get actionEdit => 'Edit';
+
+  @override
+  String get actionAdd => 'Add';
+
+  @override
+  String get actionRemove => 'Remove';
+
+  @override
+  String get actionRestore => 'Restore';
+
+  @override
+  String get actionArchive => 'Archive';
+
+  @override
+  String get actionUnarchive => 'Unarchive';
+
+  @override
+  String get actionMore => 'More options';
+
+  @override
+  String get actionClose => 'Close';
+
+  @override
+  String get actionCreate => 'Create';
+
+  @override
+  String get actionSettings => 'Settings';
+
+  @override
+  String get actionFilter => 'Filters';
+
+  @override
+  String get actionClearFilters => 'Clear filters';
+
+  @override
+  String get searchExercisesHint => 'Search exercises';
+
+  @override
+  String get trackingWeightReps => 'Weight and reps';
+
+  @override
+  String get trackingBodyweightReps => 'Bodyweight reps';
+
+  @override
+  String get trackingWeightedBodyweight => 'Bodyweight plus weight';
+
+  @override
+  String get trackingAssistedBodyweight => 'Assisted bodyweight';
+
+  @override
+  String get trackingRepsOnly => 'Reps only';
+
+  @override
+  String get trackingDuration => 'Time';
+
+  @override
+  String get trackingWeightDuration => 'Weight and time';
+
+  @override
+  String get trackingDistanceDuration => 'Distance and time';
+
+  @override
+  String get setTypeWarmup => 'Warm-up';
+
+  @override
+  String get setTypeWorking => 'Working';
+
+  @override
+  String get setTypeDrop => 'Drop set';
+
+  @override
+  String get setTypeFailure => 'To failure';
+
+  @override
+  String get setTypeBackoff => 'Back-off';
+
+  @override
+  String get setBadgeWarmup => 'W';
+
+  @override
+  String get setBadgeDrop => 'D';
+
+  @override
+  String get setBadgeFailure => 'F';
+
+  @override
+  String get setBadgeBackoff => 'B';
+
+  @override
+  String get unitLevel => 'level';
+
+  @override
+  String get unitLevelLong => 'Pin position';
+
+  @override
+  String get unitDefault => 'Default unit';
+
+  @override
+  String get unitSeconds => 's';
+
+  @override
+  String get unitMeters => 'm';
+
+  @override
+  String get unitKm => 'km';
+
+  @override
+  String get pickerTitle => 'Add exercise';
+
+  @override
+  String get pickerPinned => 'Pinned';
+
+  @override
+  String get pickerFavorites => 'Favourites';
+
+  @override
+  String get pickerFrequent => 'Often';
+
+  @override
+  String get pickerRecent => 'Recent';
+
+  @override
+  String get pickerAll => 'All exercises';
+
+  @override
+  String get pickerResults => 'Results';
+
+  @override
+  String pickerNoResults(String query) {
+    return 'No exercise called “$query”';
+  }
+
+  @override
+  String pickerCreate(String name) {
+    return 'Create “$name”';
+  }
+
+  @override
+  String get exerciseArchived => 'Archived';
+
+  @override
+  String get exerciseCustom => 'Your exercise';
+
+  @override
+  String get loadingLabel => 'Loading';
+
+  @override
+  String get genericError => 'Something went wrong reading your data.';
 }

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/navigation/placeholder_screen.dart';
 import '../features/dev_catalog/presentation/catalog_screen.dart';
 import '../features/dev_catalog/presentation/workout_preview_screen.dart';
 import '../features/history/presentation/history_screen.dart';
@@ -11,14 +12,38 @@ import '../features/shell/presentation/app_shell.dart';
 import '../features/train/presentation/train_screen.dart';
 
 /// Route paths in one place, so screens never build path strings by hand.
+///
+/// The four tabs are shell branches. Everything else is a full-screen route pushed above the
+/// shell, so it can be opened from any tab (and from the active workout) the same way.
 abstract final class Routes {
   static const train = '/train';
   static const history = '/history';
   static const progress = '/progress';
   static const library = '/library';
+
+  static const workout = '/workout';
+  static const session = '/session/:id';
+  static String sessionPath(String id) => '/session/$id';
+  static const trash = '/trash';
+
+  static const exercise = '/exercise/:id';
+  static String exercisePath(String id) => '/exercise/$id';
+  static const exerciseNew = '/exercise-new';
+  static const exerciseEdit = '/exercise/:id/edit';
+  static String exerciseEditPath(String id) => '/exercise/$id/edit';
+
+  static const equipment = '/equipment/:id';
+  static String equipmentPath(String id) => '/equipment/$id';
+  static const equipmentNew = '/equipment-new';
+
+  static const settings = '/settings';
+  static const credits = '/settings/credits';
+
   static const catalog = '/dev/catalog';
   static const workoutPreview = '/dev/workout-preview';
 }
+
+String _id(GoRouterState s) => s.pathParameters['id']!;
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -33,6 +58,23 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [GoRoute(path: Routes.library, builder: (_, _) => const LibraryScreen())]),
         ],
       ),
+
+      // Workout and history
+      GoRoute(path: Routes.workout, builder: (_, _) => const PlaceholderScreen(name: 'Workout')),
+      GoRoute(path: Routes.session, builder: (_, s) => PlaceholderScreen(name: 'Session ${_id(s)}')),
+      GoRoute(path: Routes.trash, builder: (_, _) => const PlaceholderScreen(name: 'Trash')),
+
+      // Library
+      GoRoute(path: Routes.exerciseNew, builder: (_, _) => const PlaceholderScreen(name: 'New exercise')),
+      GoRoute(path: Routes.exerciseEdit, builder: (_, s) => PlaceholderScreen(name: 'Edit ${_id(s)}')),
+      GoRoute(path: Routes.exercise, builder: (_, s) => PlaceholderScreen(name: 'Exercise ${_id(s)}')),
+      GoRoute(path: Routes.equipmentNew, builder: (_, _) => const PlaceholderScreen(name: 'New equipment')),
+      GoRoute(path: Routes.equipment, builder: (_, s) => PlaceholderScreen(name: 'Equipment ${_id(s)}')),
+
+      // Settings
+      GoRoute(path: Routes.settings, builder: (_, _) => const PlaceholderScreen(name: 'Settings')),
+      GoRoute(path: Routes.credits, builder: (_, _) => const PlaceholderScreen(name: 'Credits')),
+
       // Developer tools: compiled into debug builds only.
       if (kDebugMode) ...[
         GoRoute(path: Routes.catalog, builder: (_, _) => const CatalogScreen()),

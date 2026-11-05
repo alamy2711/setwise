@@ -327,6 +327,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'lb'**
   String get unitLb;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get actionEdit;
+
+  /// No description provided for @actionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get actionAdd;
+
+  /// No description provided for @actionRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get actionRemove;
+
+  /// No description provided for @actionRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get actionRestore;
+
+  /// No description provided for @actionArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get actionArchive;
+
+  /// No description provided for @actionUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive'**
+  String get actionUnarchive;
+
+  /// No description provided for @actionMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get actionMore;
+
+  /// No description provided for @actionClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get actionClose;
+
+  /// No description provided for @actionCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get actionCreate;
+
+  /// No description provided for @actionSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get actionSettings;
+
+  /// No description provided for @actionFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get actionFilter;
+
+  /// No description provided for @actionClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get actionClearFilters;
+
+  /// No description provided for @searchExercisesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search exercises'**
+  String get searchExercisesHint;
+
+  /// No description provided for @trackingWeightReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight and reps'**
+  String get trackingWeightReps;
+
+  /// No description provided for @trackingBodyweightReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Bodyweight reps'**
+  String get trackingBodyweightReps;
+
+  /// No description provided for @trackingWeightedBodyweight.
+  ///
+  /// In en, this message translates to:
+  /// **'Bodyweight plus weight'**
+  String get trackingWeightedBodyweight;
+
+  /// No description provided for @trackingAssistedBodyweight.
+  ///
+  /// In en, this message translates to:
+  /// **'Assisted bodyweight'**
+  String get trackingAssistedBodyweight;
+
+  /// No description provided for @trackingRepsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps only'**
+  String get trackingRepsOnly;
+
+  /// No description provided for @trackingDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get trackingDuration;
+
+  /// No description provided for @trackingWeightDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight and time'**
+  String get trackingWeightDuration;
+
+  /// No description provided for @trackingDistanceDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance and time'**
+  String get trackingDistanceDuration;
+
+  /// No description provided for @setTypeWarmup.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up'**
+  String get setTypeWarmup;
+
+  /// No description provided for @setTypeWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working'**
+  String get setTypeWorking;
+
+  /// No description provided for @setTypeDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop set'**
+  String get setTypeDrop;
+
+  /// No description provided for @setTypeFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'To failure'**
+  String get setTypeFailure;
+
+  /// No description provided for @setTypeBackoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Back-off'**
+  String get setTypeBackoff;
+
+  /// No description provided for @setBadgeWarmup.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get setBadgeWarmup;
+
+  /// No description provided for @setBadgeDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'D'**
+  String get setBadgeDrop;
+
+  /// No description provided for @setBadgeFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'F'**
+  String get setBadgeFailure;
+
+  /// No description provided for @setBadgeBackoff.
+  ///
+  /// In en, this message translates to:
+  /// **'B'**
+  String get setBadgeBackoff;
+
+  /// No description provided for @unitLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'level'**
+  String get unitLevel;
+
+  /// No description provided for @unitLevelLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin position'**
+  String get unitLevelLong;
+
+  /// No description provided for @unitDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default unit'**
+  String get unitDefault;
+
+  /// No description provided for @unitSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'s'**
+  String get unitSeconds;
+
+  /// No description provided for @unitMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'m'**
+  String get unitMeters;
+
+  /// No description provided for @unitKm.
+  ///
+  /// In en, this message translates to:
+  /// **'km'**
+  String get unitKm;
+
+  /// No description provided for @pickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add exercise'**
+  String get pickerTitle;
+
+  /// No description provided for @pickerPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get pickerPinned;
+
+  /// No description provided for @pickerFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get pickerFavorites;
+
+  /// No description provided for @pickerFrequent.
+  ///
+  /// In en, this message translates to:
+  /// **'Often'**
+  String get pickerFrequent;
+
+  /// No description provided for @pickerRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get pickerRecent;
+
+  /// No description provided for @pickerAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All exercises'**
+  String get pickerAll;
+
+  /// No description provided for @pickerResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get pickerResults;
+
+  /// No description provided for @pickerNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No exercise called “{query}”'**
+  String pickerNoResults(String query);
+
+  /// No description provided for @pickerCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create “{name}”'**
+  String pickerCreate(String name);
+
+  /// No description provided for @exerciseArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get exerciseArchived;
+
+  /// No description provided for @exerciseCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Your exercise'**
+  String get exerciseCustom;
+
+  /// No description provided for @loadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loadingLabel;
+
+  /// No description provided for @genericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong reading your data.'**
+  String get genericError;
 }
 
 class _AppLocalizationsDelegate
