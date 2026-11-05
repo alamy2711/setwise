@@ -2,7 +2,6 @@ import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:setwise/core/design_system/design_system.dart';
 
@@ -50,7 +49,7 @@ void main() {
   });
 
   testWidgets('SwIconButton is 48dp and named', (tester) async {
-    await pumpSw(tester, SwIconButton(icon: Icons.add, semanticLabel: 'Add', onPressed: () {}));
+    await pumpSw(tester, SwIconButton(icon: SwIcons.plus, semanticLabel: 'Add', onPressed: () {}));
     expect(tester.getSize(find.byType(SwIconButton)), const Size(48, 48));
     expect(find.bySemanticsLabel('Add'), findsOneWidget);
   });
@@ -70,7 +69,7 @@ void main() {
           onChanged: (v) => last = v,
         ),
       );
-      await tester.tap(find.byIcon(LucideIcons.plus));
+      await tester.tap(findSwIcon(SwIcons.plus));
       await tester.pump();
       expect(last, 32.5);
       expect(find.textContaining('32.5', findRichText: true), findsOneWidget);
@@ -104,7 +103,7 @@ void main() {
         tester,
         SwNumberStepper(value: 0, label: 'Reps', decreaseLabel: 'Decrease', increaseLabel: 'Increase', onChanged: (v) => last = v),
       );
-      await tester.tap(find.byIcon(LucideIcons.minus));
+      await tester.tap(findSwIcon(SwIcons.minus));
       await tester.pump();
       expect(last, isNull);
     });

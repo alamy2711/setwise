@@ -700,6 +700,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Archivo by Omnibus-Type, used under the SIL Open Font License 1.1.';
 
   @override
+  String get creditsArtSection => 'Body map and icons';
+
+  @override
+  String get creditsArtBody =>
+      'Anatomy illustrations by Ryan Graves, used under CC BY 4.0 (figma.com/community/file/1320468164820924031), via the flutter_body_atlas package. Icons from Hugeicons (MIT), plus Setwise\'s own drawn in the same style.';
+
+  @override
   String get creditsPackages => 'Open-source licences';
 
   @override

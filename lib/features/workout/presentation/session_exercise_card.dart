@@ -2,7 +2,6 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -122,7 +121,7 @@ class SessionExerciseCard extends ConsumerWidget {
                                   ),
                                 ),
                                 const SizedBox(width: SwSpace.xxs),
-                                Icon(LucideIcons.chevronDown, size: 14, color: sw.colors.muted),
+                                SwIcon(SwIcons.chevronDown, size: 14, color: sw.colors.muted),
                               ],
                             ),
                           ),
@@ -132,7 +131,7 @@ class SessionExerciseCard extends ConsumerWidget {
                   ),
                 ),
                 SwIconButton(
-                  icon: LucideIcons.ellipsis,
+                  icon: SwIcons.ellipsis,
                   semanticLabel: l.exerciseOptions,
                   onPressed: () => showExerciseMenu(context, ref, session, entry, index, previous),
                 ),
@@ -153,8 +152,8 @@ class SessionExerciseCard extends ConsumerWidget {
                         children: [
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
-                            child: Icon(
-                              pinned ? LucideIcons.pin : LucideIcons.stickyNote,
+                            child: SwIcon(
+                              pinned ? SwIcons.pin : SwIcons.stickyNote,
                               size: 14,
                               color: sw.colors.muted,
                             ),
@@ -222,7 +221,7 @@ class SessionExerciseCard extends ConsumerWidget {
               children: [
                 SwButton(
                   label: l.workoutAddSet,
-                  icon: LucideIcons.plus,
+                  icon: SwIcons.plus,
                   variant: SwButtonVariant.ghost,
                   size: SwButtonSize.compact,
                   onPressed: () => ref.read(workoutRepositoryProvider).addSet(entry.id),

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/design_system/design_system.dart';
 import '../../../core/units/number_format.dart';
@@ -180,7 +179,7 @@ class _WorkoutPreviewScreenState extends State<WorkoutPreviewScreen> {
               title: 'Upper body',
               subtitle: '${elapsed.inMinutes} min in',
               leading: SwIconButton(
-                icon: LucideIcons.chevronDown,
+                icon: SwIcons.chevronDown,
                 semanticLabel: l.actionBack,
                 onPressed: () => context.pop(),
               ),
@@ -221,7 +220,7 @@ class _WorkoutPreviewScreenState extends State<WorkoutPreviewScreen> {
                       top: SwSpace.lg,
                       child: SwButton(
                         label: 'Add exercise',
-                        icon: LucideIcons.plus,
+                        icon: SwIcons.plus,
                         variant: SwButtonVariant.secondary,
                         expand: true,
                         onPressed: () {},
@@ -297,7 +296,7 @@ class _ExerciseBlock extends StatelessWidget {
                     ],
                   ),
                 ),
-                SwIconButton(icon: LucideIcons.ellipsis, semanticLabel: 'Exercise options', onPressed: () {}),
+                SwIconButton(icon: SwIcons.ellipsis, semanticLabel: 'Exercise options', onPressed: () {}),
               ],
             ),
           ),
@@ -309,7 +308,7 @@ class _ExerciseBlock extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
-                    child: Icon(LucideIcons.pin, size: 14, color: sw.colors.muted),
+                    child: SwIcon(SwIcons.pin, size: 14, color: sw.colors.muted),
                   ),
                   const SizedBox(width: SwSpace.xs + 2),
                   Expanded(child: Text(e.note!, style: sw.text.caption.copyWith(color: sw.colors.muted))),
@@ -349,7 +348,7 @@ class _ExerciseBlock extends StatelessWidget {
               children: [
                 SwButton(
                   label: 'Add set',
-                  icon: LucideIcons.plus,
+                  icon: SwIcons.plus,
                   variant: SwButtonVariant.ghost,
                   size: SwButtonSize.compact,
                   onPressed: onAddSet,

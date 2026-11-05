@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -77,7 +76,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       title: l.libraryTitle,
       actions: [
         SwIconButton(
-          icon: LucideIcons.plus,
+          icon: SwIcons.plus,
           semanticLabel: switch (_segment) {
             LibrarySegment.exercises => l.libraryNewExercise,
             LibrarySegment.equipment => l.libraryNewEquipment,
@@ -176,7 +175,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   label: l.librarySortLabel,
                   child: SwButton(
                     label: librarySortShortName(l, sort),
-                    icon: LucideIcons.arrowUpDown,
+                    icon: SwIcons.arrowUpDown,
                     variant: SwButtonVariant.ghost,
                     size: SwButtonSize.compact,
                     onPressed: () => showLibrarySortSheet(context, ref, sort),
@@ -185,7 +184,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               ),
               SwButton(
                 label: activeFilters == 0 ? l.libraryFilters : l.libraryFiltersActive(activeFilters),
-                icon: LucideIcons.slidersHorizontal,
+                icon: SwIcons.slidersHorizontal,
                 variant: SwButtonVariant.ghost,
                 size: SwButtonSize.compact,
                 onPressed: taxonomy == null ? null : () => _openFilters(taxonomy),
@@ -211,7 +210,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                         title: l.libraryNoMatchesTitle,
                         message: l.libraryNoMatchesMessage,
                         actionLabel: _query.text.trim().isEmpty ? l.libraryNewExercise : l.pickerCreate(_query.text.trim()),
-                        actionIcon: LucideIcons.plus,
+                        actionIcon: SwIcons.plus,
                         onAction: () => _newExercise(_query.text.trim().isEmpty ? null : _query.text.trim()),
                       ),
                     ),
@@ -256,7 +255,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                         title: l.libraryEquipmentEmptyTitle,
                         message: l.libraryEquipmentEmptyMessage,
                         actionLabel: l.libraryNewEquipment,
-                        actionIcon: LucideIcons.plus,
+                        actionIcon: SwIcons.plus,
                         onAction: () => context.push<String>(Routes.equipmentNew),
                       ),
                     ),
@@ -301,7 +300,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                         title: l.collectionsEmptyTitle,
                         message: l.collectionsEmptyMessage,
                         actionLabel: l.collectionNew,
-                        actionIcon: LucideIcons.plus,
+                        actionIcon: SwIcons.plus,
                         onAction: _newCollection,
                       ),
                     ),
@@ -316,7 +315,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     itemBuilder: (context, i) => SwListRow(
                       title: list[i].name,
                       subtitle: l.collectionCount(list[i].count),
-                      trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: faint),
+                      trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: faint),
                       onTap: () => context.push<void>(Routes.collectionPath(list[i].id)),
                     ),
                   ),
@@ -452,7 +451,7 @@ class _FilterSheetState extends State<_FilterSheet> {
             children: [
               SwChip(
                 label: l.libraryShowArchived,
-                icon: LucideIcons.archive,
+                icon: SwIcons.archive,
                 selected: _q.includeArchived,
                 onChanged: (on) => _set(_q.copyWith(includeArchived: on)),
               ),

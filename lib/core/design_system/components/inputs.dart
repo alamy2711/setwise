@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme/setwise_theme.dart';
 import '../tokens/metrics.dart';
 import 'button.dart';
 import 'pressable.dart';
+import '../icons/sw_icons.dart';
 
 /// Text field with a visible label above it, helper or error text below, and an optional unit
 /// suffix. The label is never a placeholder.
@@ -189,7 +189,7 @@ class _SwSearchFieldState extends State<SwSearchField> {
       decoration: BoxDecoration(color: c.raised, borderRadius: SwRadius.mdAll),
       child: Row(
         children: [
-          Icon(LucideIcons.search, size: SwSize.icon, color: c.muted),
+          SwIcon(SwIcons.search, size: SwSize.icon, color: c.muted),
           const SizedBox(width: SwSpace.sm),
           Expanded(
             child: TextField(
@@ -208,7 +208,7 @@ class _SwSearchFieldState extends State<SwSearchField> {
           ),
           if (_controller.text.isNotEmpty)
             SwIconButton(
-              icon: LucideIcons.x,
+              icon: SwIcons.x,
               semanticLabel: widget.clearLabel,
               color: c.muted,
               onPressed: () {
@@ -238,7 +238,7 @@ class SwChip extends StatelessWidget {
   final String label;
   final bool selected;
   final ValueChanged<bool>? onChanged;
-  final IconData? icon;
+  final SwIconData? icon;
   final int? count;
 
   @override
@@ -264,7 +264,7 @@ class SwChip extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (icon != null) ...[Icon(icon, size: SwSize.iconSmall, color: fg), const SizedBox(width: SwSpace.xs + 2)],
+                if (icon != null) ...[SwIcon(icon, size: SwSize.iconSmall, color: fg), const SizedBox(width: SwSpace.xs + 2)],
                 Text(label, style: sw.text.label.copyWith(color: fg)),
                 if (count != null) ...[
                   const SizedBox(width: SwSpace.xs + 2),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/design_system/design_system.dart';
 import '../../../core/time/clock.dart';
@@ -34,9 +33,9 @@ class CheckinsScreen extends ConsumerWidget {
       backgroundColor: sw.colors.ground,
       body: SwScrollPage(
         title: l.checkinListTitle,
-        leading: SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
+        leading: SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
         actions: [
-          SwIconButton(icon: LucideIcons.plus, semanticLabel: l.checkinAction, onPressed: openToday),
+          SwIconButton(icon: SwIcons.plus, semanticLabel: l.checkinAction, onPressed: openToday),
           const SizedBox(width: SwSpace.xs),
         ],
         slivers: [
@@ -62,7 +61,7 @@ class CheckinsScreen extends ConsumerWidget {
                           SwListRow(
                             title: formatDay(dayFromKey(list[i].day), now, l),
                             subtitle: checkinSummary(list[i], taxonomy, l),
-                            trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                            trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                             onTap: () => showCheckinSheet(context, day: list[i].day, existing: list[i]),
                           ),
                         ],

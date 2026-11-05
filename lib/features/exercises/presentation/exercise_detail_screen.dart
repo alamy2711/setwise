@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -30,7 +29,7 @@ class ExerciseDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final detail = ref.watch(exerciseDetailProvider(exerciseId));
-    final back = SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop());
+    final back = SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop());
     Widget page(String title, List<Widget> slivers) =>
         Scaffold(body: SwScrollPage(title: title, leading: back, slivers: slivers));
 
@@ -90,7 +89,7 @@ class _DetailBody extends ConsumerWidget {
       subtitle: subtitle,
       leading: back,
       actions: [
-        SwIconButton(icon: LucideIcons.ellipsis, semanticLabel: l.actionMore, onPressed: () => _openMenu(context, ref)),
+        SwIconButton(icon: SwIcons.ellipsis, semanticLabel: l.actionMore, onPressed: () => _openMenu(context, ref)),
         const SizedBox(width: SwSpace.xs),
       ],
       slivers: [
@@ -112,13 +111,13 @@ class _DetailBody extends ConsumerWidget {
               children: [
                 SwChip(
                   label: l.exerciseFavorite,
-                  icon: LucideIcons.star,
+                  icon: SwIcons.star,
                   selected: favorite,
                   onChanged: (on) => org.setFavorite(e.id, favorite: on),
                 ),
                 SwChip(
                   label: l.exercisePinned,
-                  icon: LucideIcons.pin,
+                  icon: SwIcons.pin,
                   selected: pinned,
                   onChanged: (on) => org.setPinned(e.id, pinned: on),
                 ),
@@ -138,8 +137,8 @@ class _DetailBody extends ConsumerWidget {
                     l.progressWorkoutsCount({for (final s in progress.sessions) s.sessionId}.length),
                     formatShortDate(progress.sessions.last.localStart, ref.watch(clockProvider).now(), l),
                   ),
-                  leading: Icon(LucideIcons.chartLine, size: SwSize.icon, color: sw.colors.accent),
-                  trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                  leading: SwIcon(SwIcons.chartLine, size: SwSize.icon, color: sw.colors.accent),
+                  trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                   onTap: () => context.push(Routes.exerciseProgressPath(e.id)),
                 ),
               ),
@@ -187,7 +186,7 @@ class _DetailBody extends ConsumerWidget {
                         title: l.exerciseMachines,
                         message: l.exerciseMachinesEmpty,
                         actionLabel: l.exerciseNewMachine,
-                        actionIcon: LucideIcons.plus,
+                        actionIcon: SwIcons.plus,
                         onAction: () => context.push<String>(Routes.equipmentNew, extra: e.id),
                       )
                     : Column(
@@ -197,8 +196,8 @@ class _DetailBody extends ConsumerWidget {
                             SwListRow(
                               title: machines[i].equipment.name,
                               subtitle: machines[i].setupNotes,
-                              leading: Icon(LucideIcons.pin, size: SwSize.iconSmall, color: sw.colors.faint),
-                              trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                              leading: SwIcon(SwIcons.pin, size: SwSize.iconSmall, color: sw.colors.faint),
+                              trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                               onTap: () => _openMachineSheet(context, ref, machines[i]),
                             ),
                           ],
@@ -222,7 +221,7 @@ class _DetailBody extends ConsumerWidget {
                       SwListRow(
                         title: detail.variationOf!.displayName,
                         subtitle: l.exerciseVariationOf,
-                        trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                        trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                         onTap: () => context.push<void>(Routes.exercisePath(detail.variationOf!.id)),
                       ),
                     for (var i = 0; i < detail.variations.length; i++) ...[
@@ -310,18 +309,18 @@ class _DetailBody extends ConsumerWidget {
           children: [
             SwListRow(
               title: l.actionEdit,
-              leading: const Icon(LucideIcons.pencil, size: SwSize.icon),
+              leading: const SwIcon(SwIcons.pencil, size: SwSize.icon),
               onTap: () => Navigator.of(sheet).pop('edit'),
             ),
             SwListRow(
               title: e.archived ? l.actionUnarchive : l.actionArchive,
-              leading: Icon(e.archived ? LucideIcons.archiveRestore : LucideIcons.archive, size: SwSize.icon),
+              leading: SwIcon(e.archived ? SwIcons.archiveRestore : SwIcons.archive, size: SwSize.icon),
               onTap: () => Navigator.of(sheet).pop('archive'),
             ),
             if (e.source == ExerciseSource.custom)
               SwListRow(
                 title: l.actionDelete,
-                leading: Icon(LucideIcons.trash2, size: SwSize.icon, color: sheet.sw.colors.negative),
+                leading: SwIcon(SwIcons.trash2, size: SwSize.icon, color: sheet.sw.colors.negative),
                 onTap: () => Navigator.of(sheet).pop('delete'),
               ),
           ],
@@ -398,7 +397,7 @@ class _DetailBody extends ConsumerWidget {
                   top: SwSpace.sm,
                   child: SwButton(
                     label: l.exerciseNewMachine,
-                    icon: LucideIcons.plus,
+                    icon: SwIcons.plus,
                     variant: SwButtonVariant.secondary,
                     expand: true,
                     onPressed: () => Navigator.of(sheet).pop(''),

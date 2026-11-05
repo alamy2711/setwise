@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -61,7 +60,7 @@ class _ExerciseProgressScreenState extends ConsumerState<ExerciseProgressScreen>
     final l = AppLocalizations.of(context);
     final progress = ref.watch(exerciseProgressProvider(widget.exerciseId));
     final name = ref.watch(exerciseDetailProvider(widget.exerciseId)).value?.exercise.displayName;
-    final back = SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop());
+    final back = SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop());
 
     Widget page(List<Widget> slivers, {String? title}) => Scaffold(
           body: SwScrollPage(
@@ -426,7 +425,7 @@ class _ExerciseProgressScreenState extends ConsumerState<ExerciseProgressScreen>
                 if (showMachine) shown[i].equipmentName ?? l.noMachine,
               ].join(' · '),
               subtitle: [for (final s in shown[i].workSets) formatSetNotation(s, shown[i].trackingType, l)].join(', '),
-              trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+              trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
               onTap: () => context.push(Routes.sessionPath(shown[i].sessionId)),
             ),
           ],

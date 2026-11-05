@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/design_system/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -79,7 +78,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
       body: SwScrollPage(
         title: l.designSystem,
         leading: SwIconButton(
-          icon: LucideIcons.arrowLeft,
+          icon: SwIcons.arrowLeft,
           semanticLabel: l.actionBack,
           onPressed: () => context.pop(),
         ),
@@ -147,13 +146,13 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                 ),
               ]),
               section('Buttons', [
-                SwButton(label: 'Start workout', icon: LucideIcons.play, expand: true, onPressed: () {}),
+                SwButton(label: 'Start workout', icon: SwIcons.play, expand: true, onPressed: () {}),
                 SwButton(label: 'Finish workout', variant: SwButtonVariant.accent, expand: true, onPressed: () {}),
                 Wrap(
                   spacing: SwSpace.sm,
                   runSpacing: SwSpace.sm,
                   children: [
-                    SwButton(label: 'Add set', variant: SwButtonVariant.secondary, size: SwButtonSize.compact, icon: LucideIcons.plus, onPressed: () {}),
+                    SwButton(label: 'Add set', variant: SwButtonVariant.secondary, size: SwButtonSize.compact, icon: SwIcons.plus, onPressed: () {}),
                     SwButton(label: 'Copy last time', variant: SwButtonVariant.ghost, size: SwButtonSize.compact, onPressed: () {}),
                     SwButton(label: 'Delete', variant: SwButtonVariant.destructive, size: SwButtonSize.compact, onPressed: () {}),
                     const SwButton(label: 'Disabled', size: SwButtonSize.compact, onPressed: null),
@@ -162,9 +161,9 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                 ),
                 Row(
                   children: [
-                    SwIconButton(icon: LucideIcons.ellipsisVertical, semanticLabel: 'More', onPressed: () {}),
-                    SwIconButton(icon: LucideIcons.pin, semanticLabel: 'Pin', filled: true, onPressed: () {}),
-                    SwIconButton(icon: LucideIcons.star, semanticLabel: 'Favourite', color: sw.colors.accent, onPressed: () {}),
+                    SwIconButton(icon: SwIcons.ellipsisVertical, semanticLabel: 'More', onPressed: () {}),
+                    SwIconButton(icon: SwIcons.pin, semanticLabel: 'Pin', filled: true, onPressed: () {}),
+                    SwIconButton(icon: SwIcons.star, semanticLabel: 'Favourite', color: sw.colors.accent, onPressed: () {}),
                   ],
                 ),
               ]),
@@ -354,7 +353,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                   title: 'No sets on this machine yet',
                   message: 'Log a set and it will show here next time.',
                   actionLabel: 'Add set',
-                  actionIcon: LucideIcons.plus,
+                  actionIcon: SwIcons.plus,
                   onAction: () {},
                 ),
                 const Row(

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -149,13 +148,13 @@ class _HealthSettingsGroupState extends ConsumerState<HealthSettingsGroup> {
                   )
                 : Semantics(
                     label: l.healthSyncNow,
-                    child: Icon(LucideIcons.refreshCw, size: SwSize.icon, color: sw.colors.faint),
+                    child: SwIcon(SwIcons.refreshCw, size: SwSize.icon, color: sw.colors.faint),
                   ),
             onTap: _busy ? null : onTap,
           ),
           SwListRow(
             title: l.healthPrivacyRow,
-            trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+            trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
             onTap: () => context.push(Routes.healthPrivacy),
           ),
         ],

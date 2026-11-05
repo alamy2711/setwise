@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../units/number_format.dart';
 import '../theme/setwise_theme.dart';
@@ -10,6 +9,7 @@ import '../tokens/metrics.dart';
 import 'button.dart';
 import 'overlays.dart';
 import 'pressable.dart';
+import '../icons/sw_icons.dart';
 
 /// −  value  +  stepper. Holding a button repeats, speeding up the longer it is held.
 /// Exposed to screen readers as an adjustable value (swipe up/down).
@@ -85,7 +85,7 @@ class _SwNumberStepperState extends State<SwNumberStepper> {
     _repeat = null;
   }
 
-  Widget _button(IconData icon, String label, int direction, bool enabled) {
+  Widget _button(SwIconData icon, String label, int direction, bool enabled) {
     final c = context.sw.colors;
     return GestureDetector(
       onLongPressStart: enabled ? (_) => _startRepeat(direction) : null,
@@ -100,7 +100,7 @@ class _SwNumberStepperState extends State<SwNumberStepper> {
           width: SwSize.touch,
           height: SwSize.touch,
           decoration: BoxDecoration(color: c.raised, borderRadius: SwRadius.mdAll),
-          child: Icon(icon, size: SwSize.icon, color: enabled ? c.ink : c.faint),
+          child: SwIcon(icon, size: SwSize.icon, color: enabled ? c.ink : c.faint),
         ),
       ),
     );
@@ -122,7 +122,7 @@ class _SwNumberStepperState extends State<SwNumberStepper> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ExcludeSemantics(child: _button(LucideIcons.minus, widget.decreaseLabel, -1, canDec)),
+          ExcludeSemantics(child: _button(SwIcons.minus, widget.decreaseLabel, -1, canDec)),
           SwPressable(
             onTap: widget.onTapValue,
             borderRadius: SwRadius.smAll,
@@ -140,7 +140,7 @@ class _SwNumberStepperState extends State<SwNumberStepper> {
               ),
             ),
           ),
-          ExcludeSemantics(child: _button(LucideIcons.plus, widget.increaseLabel, 1, canInc)),
+          ExcludeSemantics(child: _button(SwIcons.plus, widget.increaseLabel, 1, canInc)),
         ],
       ),
     );
@@ -254,7 +254,7 @@ class _NumberPadState extends State<_NumberPad> {
     });
   }
 
-  Widget _keyCell(String label, {VoidCallback? onTap, IconData? icon, String? semantic}) {
+  Widget _keyCell(String label, {VoidCallback? onTap, SwIconData? icon, String? semantic}) {
     final sw = context.sw;
     return Expanded(
       child: Padding(
@@ -269,7 +269,7 @@ class _NumberPadState extends State<_NumberPad> {
             decoration: BoxDecoration(color: sw.colors.raised, borderRadius: SwRadius.mdAll),
             alignment: Alignment.center,
             child: icon != null
-                ? Icon(icon, size: 22, color: sw.colors.ink)
+                ? SwIcon(icon, size: 22, color: sw.colors.ink)
                 : Text(label, style: sw.text.numberL.copyWith(fontSize: 24)),
           ),
         ),
@@ -306,7 +306,7 @@ class _NumberPadState extends State<_NumberPad> {
                   child: Row(
                     children: [
                       SwIconButton(
-                        icon: LucideIcons.minus,
+                        icon: SwIcons.minus,
                         semanticLabel: widget.labels.decrease,
                         filled: true,
                         onPressed: () => _nudge(-1),
@@ -335,7 +335,7 @@ class _NumberPadState extends State<_NumberPad> {
                         ),
                       ),
                       SwIconButton(
-                        icon: LucideIcons.plus,
+                        icon: SwIcons.plus,
                         semanticLabel: widget.labels.increase,
                         filled: true,
                         onPressed: () => _nudge(1),
@@ -353,7 +353,7 @@ class _NumberPadState extends State<_NumberPad> {
                   children: [
                     if (widget.allowDecimal) _keyCell('.') else const Expanded(child: SizedBox()),
                     _keyCell('0'),
-                    _keyCell('', icon: LucideIcons.delete, onTap: _backspace, semantic: widget.labels.backspace),
+                    _keyCell('', icon: SwIcons.delete, onTap: _backspace, semantic: widget.labels.backspace),
                   ],
                 ),
                 const SizedBox(height: SwSpace.md),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -30,7 +29,7 @@ RestNotificationText restNotificationText(AppLocalizations l) => RestNotificatio
 Future<T?> showActionSheet<T>(
   BuildContext context, {
   required String title,
-  required List<({T value, String label, IconData icon, bool destructive})> actions,
+  required List<({T value, String label, SwIconData icon, bool destructive})> actions,
 }) {
   return showSwSheet<T>(
     context: context,
@@ -45,7 +44,7 @@ Future<T?> showActionSheet<T>(
             for (final a in actions)
               SwListRow(
                 title: a.label,
-                leading: Icon(a.icon, size: SwSize.icon, color: a.destructive ? sw.colors.negative : sw.colors.muted),
+                leading: SwIcon(a.icon, size: SwSize.icon, color: a.destructive ? sw.colors.negative : sw.colors.muted),
                 onTap: () => Navigator.of(context).pop(a.value),
               ),
           ],
@@ -55,10 +54,10 @@ Future<T?> showActionSheet<T>(
   );
 }
 
-({T value, String label, IconData icon, bool destructive}) _a<T>(
+({T value, String label, SwIconData icon, bool destructive}) _a<T>(
   T value,
   String label,
-  IconData icon, {
+  SwIconData icon, {
   bool destructive = false,
 }) => (value: value, label: label, icon: icon, destructive: destructive);
 
@@ -81,7 +80,7 @@ Future<void> pickMachine(BuildContext context, WidgetRef ref, SessionExercise en
         final all = ref.watch(equipmentListProvider(false)).value ?? const [];
         final linkedIds = {for (final m in linked) m.equipment.id};
         Widget check(String? id) => id == entry.equipmentId || (id == none && entry.equipmentId == null)
-            ? Icon(LucideIcons.check, size: SwSize.icon, color: sw.colors.accent)
+            ? SwIcon(SwIcons.check, size: SwSize.icon, color: sw.colors.accent)
             : const SizedBox(width: SwSize.icon);
         return ListView(
           shrinkWrap: true,
@@ -99,7 +98,7 @@ Future<void> pickMachine(BuildContext context, WidgetRef ref, SessionExercise en
             SwListRow(title: l.noMachine, trailing: check(none), onTap: () => Navigator.of(context).pop(none)),
             SwListRow(
               title: l.exerciseMenuNewMachine,
-              leading: Icon(LucideIcons.plus, size: SwSize.icon, color: sw.colors.muted),
+              leading: SwIcon(SwIcons.plus, size: SwSize.icon, color: sw.colors.muted),
               onTap: () => Navigator.of(context).pop(create),
             ),
           ],
@@ -142,22 +141,22 @@ Future<void> showExerciseMenu(
     context,
     title: entry.exerciseName,
     actions: [
-      _a(_ExerciseAction.machine, l.exerciseMenuChangeMachine, LucideIcons.settings2),
-      if (previous != null) _a(_ExerciseAction.copyLast, l.exerciseMenuCopyLast, LucideIcons.copy),
+      _a(_ExerciseAction.machine, l.exerciseMenuChangeMachine, SwIcons.settings2),
+      if (previous != null) _a(_ExerciseAction.copyLast, l.exerciseMenuCopyLast, SwIcons.copy),
       _a(
         _ExerciseAction.rest,
         '${l.exerciseMenuRest} · ${formatClock(Duration(seconds: restSeconds))}',
-        LucideIcons.timer,
+        SwIcons.timer,
       ),
       if (entry.restSeconds != null)
-        _a(_ExerciseAction.restDefault, l.restUseDefault(settings.restSeconds), LucideIcons.timerReset),
-      _a(_ExerciseAction.notes, l.exerciseMenuNotes, LucideIcons.stickyNote),
-      if (index < count - 1) _a(_ExerciseAction.superset, l.exerciseMenuSuperset, LucideIcons.link),
-      if (entry.supersetKey != null) _a(_ExerciseAction.leaveSuperset, l.exerciseMenuLeaveSuperset, LucideIcons.unlink),
-      if (index > 0) _a(_ExerciseAction.up, l.exerciseMenuMoveUp, LucideIcons.arrowUp),
-      if (index < count - 1) _a(_ExerciseAction.down, l.exerciseMenuMoveDown, LucideIcons.arrowDown),
-      _a(_ExerciseAction.details, l.exerciseMenuDetails, LucideIcons.info),
-      _a(_ExerciseAction.remove, l.exerciseMenuRemove, LucideIcons.trash2, destructive: true),
+        _a(_ExerciseAction.restDefault, l.restUseDefault(settings.restSeconds), SwIcons.timerReset),
+      _a(_ExerciseAction.notes, l.exerciseMenuNotes, SwIcons.stickyNote),
+      if (index < count - 1) _a(_ExerciseAction.superset, l.exerciseMenuSuperset, SwIcons.link),
+      if (entry.supersetKey != null) _a(_ExerciseAction.leaveSuperset, l.exerciseMenuLeaveSuperset, SwIcons.unlink),
+      if (index > 0) _a(_ExerciseAction.up, l.exerciseMenuMoveUp, SwIcons.arrowUp),
+      if (index < count - 1) _a(_ExerciseAction.down, l.exerciseMenuMoveDown, SwIcons.arrowDown),
+      _a(_ExerciseAction.details, l.exerciseMenuDetails, SwIcons.info),
+      _a(_ExerciseAction.remove, l.exerciseMenuRemove, SwIcons.trash2, destructive: true),
     ],
   );
   if (action == null || !context.mounted) return;
@@ -384,17 +383,17 @@ Future<void> showSetMenu(
             SwListRow(
               title: l.setMenuNote,
               subtitle: set.notes,
-              leading: Icon(LucideIcons.stickyNote, size: SwSize.icon, color: sw.colors.muted),
+              leading: SwIcon(SwIcons.stickyNote, size: SwSize.icon, color: sw.colors.muted),
               onTap: () => Navigator.of(context).pop('note'),
             ),
             SwListRow(
               title: l.setMenuDuplicate,
-              leading: Icon(LucideIcons.copyPlus, size: SwSize.icon, color: sw.colors.muted),
+              leading: SwIcon(SwIcons.copyPlus, size: SwSize.icon, color: sw.colors.muted),
               onTap: () => Navigator.of(context).pop('duplicate'),
             ),
             SwListRow(
               title: l.setMenuDelete,
-              leading: Icon(LucideIcons.trash2, size: SwSize.icon, color: sw.colors.negative),
+              leading: SwIcon(SwIcons.trash2, size: SwSize.icon, color: sw.colors.negative),
               onTap: () => Navigator.of(context).pop('delete'),
             ),
           ],

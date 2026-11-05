@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme/setwise_theme.dart';
 import '../tokens/metrics.dart';
 import 'button.dart';
+import '../icons/sw_icons.dart';
 
 /// An empty block keeps its frame: one sentence of direction and, usually, the first action.
 /// No illustrations.
@@ -22,7 +22,7 @@ class SwEmptyState extends StatelessWidget {
   final String message;
   final String? actionLabel;
   final VoidCallback? onAction;
-  final IconData? actionIcon;
+  final SwIconData? actionIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +86,7 @@ class SwErrorBlock extends StatelessWidget {
         padding: const EdgeInsets.all(SwSpace.lg),
         child: Row(
           children: [
-            Icon(LucideIcons.circleAlert, size: SwSize.iconSmall, color: sw.colors.negative),
+            SwIcon(SwIcons.circleAlert, size: SwSize.iconSmall, color: sw.colors.negative),
             const SizedBox(width: SwSpace.sm),
             Expanded(child: Text(message, style: sw.text.body)),
             if (retryLabel != null)

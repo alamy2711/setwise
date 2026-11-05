@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
@@ -31,7 +30,7 @@ class HealthPrivacyScreen extends StatelessWidget {
       body: SwScrollPage(
         title: l.healthPrivacyTitle,
         leading: SwIconButton(
-          icon: LucideIcons.arrowLeft,
+          icon: SwIcons.arrowLeft,
           semanticLabel: l.actionBack,
           onPressed: () => context.canPop() ? context.pop() : context.go(Routes.train),
         ),

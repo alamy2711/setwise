@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
@@ -174,7 +173,7 @@ class MeasurementSummaryRow extends StatelessWidget {
                 ],
               ),
               const SizedBox(width: SwSpace.sm),
-              Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+              SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
             ],
           ),
         ),
@@ -197,7 +196,7 @@ class _PhotosSection extends ConsumerWidget {
     final list = photos.value ?? const <ProgressPhoto>[];
     final add = SwButton(
       label: l.photoAdd,
-      icon: LucideIcons.camera,
+      icon: SwIcons.camera,
       variant: SwButtonVariant.secondary,
       size: SwButtonSize.compact,
       onPressed: () => addPhotoFlow(context, ref),
@@ -235,7 +234,7 @@ class _PhotosSection extends ConsumerWidget {
                         if (list.length >= 2)
                           SwButton(
                             label: l.photoCompare,
-                            icon: LucideIcons.columns2,
+                            icon: SwIcons.columns2,
                             variant: SwButtonVariant.secondary,
                             size: SwButtonSize.compact,
                             onPressed: () => context.push(Routes.bodyCompare),

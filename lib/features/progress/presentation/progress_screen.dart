@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
@@ -117,7 +116,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                       title: shown[i].name,
                       subtitle: '${l.progressWorkoutsCount(shown[i].sessions)} · '
                           '${l.progressLastTrained(formatShortDate(shown[i].lastLocal, now, l))}',
-                      trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                      trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                       onTap: () => context.push(Routes.exerciseProgressPath(shown[i].exerciseId)),
                     ),
                   ],

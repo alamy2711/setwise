@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -37,18 +36,18 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
       body: SwScrollPage(
         title: l.templatesTitle,
         leading: SwIconButton(
-          icon: LucideIcons.arrowLeft,
+          icon: SwIcons.arrowLeft,
           semanticLabel: l.actionBack,
           onPressed: () => context.canPop() ? context.pop() : context.go(Routes.train),
         ),
         actions: [
           SwIconButton(
-            icon: LucideIcons.folderPlus,
+            icon: SwIcons.folderPlus,
             semanticLabel: l.templateNewFolder,
             onPressed: () => createFolderFlow(context, ref),
           ),
           SwIconButton(
-              icon: LucideIcons.plus, semanticLabel: l.templateNew, onPressed: () => createTemplateFlow(context, ref)),
+              icon: SwIcons.plus, semanticLabel: l.templateNew, onPressed: () => createTemplateFlow(context, ref)),
           const SizedBox(width: SwSpace.xs),
         ],
         slivers: switch ((templates, folders)) {
@@ -93,7 +92,7 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
                 title: l.templateEmptyTitle,
                 message: l.templateEmptyMessage,
                 actionLabel: l.templateNew,
-                actionIcon: LucideIcons.plus,
+                actionIcon: SwIcons.plus,
                 onAction: () => createTemplateFlow(context, ref),
               ),
             ),
@@ -156,7 +155,7 @@ class _FolderHeader extends ConsumerWidget {
         children: [
           Expanded(child: Semantics(header: true, child: Text(folder.name, style: sw.text.subheading))),
           SwIconButton(
-            icon: LucideIcons.ellipsis,
+            icon: SwIcons.ellipsis,
             semanticLabel: l.templateFolderOptions(folder.name),
             onPressed: () => _menu(context, ref),
           ),
@@ -172,11 +171,11 @@ class _FolderHeader extends ConsumerWidget {
       context,
       title: folder.name,
       actions: [
-        (value: 'rename', label: l.templateFolderRename, icon: LucideIcons.pencil, destructive: false),
-        if (index > 0) (value: 'up', label: l.exerciseMenuMoveUp, icon: LucideIcons.arrowUp, destructive: false),
+        (value: 'rename', label: l.templateFolderRename, icon: SwIcons.pencil, destructive: false),
+        if (index > 0) (value: 'up', label: l.exerciseMenuMoveUp, icon: SwIcons.arrowUp, destructive: false),
         if (index < count - 1)
-          (value: 'down', label: l.exerciseMenuMoveDown, icon: LucideIcons.arrowDown, destructive: false),
-        (value: 'delete', label: l.templateFolderDelete, icon: LucideIcons.trash2, destructive: true),
+          (value: 'down', label: l.exerciseMenuMoveDown, icon: SwIcons.arrowDown, destructive: false),
+        (value: 'delete', label: l.templateFolderDelete, icon: SwIcons.trash2, destructive: true),
       ],
     );
     if (action == null || !context.mounted) return;
@@ -237,7 +236,7 @@ class _TemplateGroup extends ConsumerWidget {
                       subtitle: templateMeta(templates[i], now, l),
                       padding: const EdgeInsets.fromLTRB(SwSpace.lg, SwSpace.md, SwSpace.xs, SwSpace.md),
                       trailing: SwIconButton(
-                        icon: LucideIcons.ellipsis,
+                        icon: SwIcons.ellipsis,
                         semanticLabel: l.templateOptionsFor(templates[i].name),
                         onPressed: () => _menu(context, ref, i),
                       ),
@@ -263,13 +262,13 @@ class _TemplateGroup extends ConsumerWidget {
       context,
       title: t.name,
       actions: [
-        if (i > 0) (value: 'up', label: l.exerciseMenuMoveUp, icon: LucideIcons.arrowUp, destructive: false),
+        if (i > 0) (value: 'up', label: l.exerciseMenuMoveUp, icon: SwIcons.arrowUp, destructive: false),
         if (i < templates.length - 1)
-          (value: 'down', label: l.exerciseMenuMoveDown, icon: LucideIcons.arrowDown, destructive: false),
-        (value: 'folder', label: l.templateMoveToFolder, icon: LucideIcons.folderInput, destructive: false),
+          (value: 'down', label: l.exerciseMenuMoveDown, icon: SwIcons.arrowDown, destructive: false),
+        (value: 'folder', label: l.templateMoveToFolder, icon: SwIcons.folderInput, destructive: false),
         t.archived
-            ? (value: 'unarchive', label: l.actionUnarchive, icon: LucideIcons.archiveRestore, destructive: false)
-            : (value: 'archive', label: l.actionArchive, icon: LucideIcons.archive, destructive: false),
+            ? (value: 'unarchive', label: l.actionUnarchive, icon: SwIcons.archiveRestore, destructive: false)
+            : (value: 'archive', label: l.actionArchive, icon: SwIcons.archive, destructive: false),
       ],
     );
     if (action == null || !context.mounted) return;

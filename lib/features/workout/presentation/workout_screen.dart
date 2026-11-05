@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../app/providers.dart';
@@ -67,7 +66,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     _applyWakelock(ref.read(settingsProvider).value?.keepScreenOn ?? false);
 
     final back = SwIconButton(
-      icon: LucideIcons.chevronDown,
+      icon: SwIcons.chevronDown,
       semanticLabel: l.workoutMinimize,
       onPressed: () => context.canPop() ? context.pop() : context.go(Routes.train),
     );
@@ -130,7 +129,7 @@ class _ActiveWorkout extends ConsumerWidget {
             leading: back,
             actions: [
               SwIconButton(
-                icon: LucideIcons.ellipsis,
+                icon: SwIcons.ellipsis,
                 semanticLabel: l.workoutOptions,
                 onPressed: () => _workoutMenu(context, ref),
               ),
@@ -179,7 +178,7 @@ class _ActiveWorkout extends ConsumerWidget {
                   top: SwSpace.lg,
                   child: SwButton(
                     label: l.workoutAddExercise,
-                    icon: LucideIcons.plus,
+                    icon: SwIcons.plus,
                     variant: exercises.isEmpty ? SwButtonVariant.primary : SwButtonVariant.secondary,
                     expand: true,
                     onPressed: () => addExerciseFlow(context, ref, session.id),
@@ -236,10 +235,10 @@ class _ActiveWorkout extends ConsumerWidget {
       context,
       title: l.workoutOptions,
       actions: [
-        (value: 'rename', label: l.workoutRename, icon: LucideIcons.pencil, destructive: false),
-        (value: 'notes', label: l.workoutNotes, icon: LucideIcons.stickyNote, destructive: false),
-        (value: 'template', label: l.templateSaveAs, icon: LucideIcons.layoutTemplate, destructive: false),
-        (value: 'discard', label: l.workoutDiscard, icon: LucideIcons.trash2, destructive: true),
+        (value: 'rename', label: l.workoutRename, icon: SwIcons.pencil, destructive: false),
+        (value: 'notes', label: l.workoutNotes, icon: SwIcons.stickyNote, destructive: false),
+        (value: 'template', label: l.templateSaveAs, icon: SwIcons.layoutTemplate, destructive: false),
+        (value: 'discard', label: l.workoutDiscard, icon: SwIcons.trash2, destructive: true),
       ],
     );
     if (action == null || !context.mounted) return;
@@ -301,7 +300,7 @@ class _SupersetLabel extends StatelessWidget {
       padding: const EdgeInsets.only(left: SwSpace.sm, bottom: SwSpace.xs),
       child: Row(
         children: [
-          Icon(LucideIcons.link, size: 14, color: sw.colors.muted),
+          SwIcon(SwIcons.link, size: 14, color: sw.colors.muted),
           const SizedBox(width: SwSpace.xs),
           Text(label, style: sw.text.caption.copyWith(color: sw.colors.muted)),
         ],

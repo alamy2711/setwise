@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/design_system/design_system.dart';
@@ -33,8 +32,8 @@ class MeasurementScreen extends ConsumerWidget {
       context,
       title: title,
       actions: [
-        (value: _ReadingAction.edit, label: l.actionEdit, icon: LucideIcons.pencil, destructive: false),
-        (value: _ReadingAction.delete, label: l.actionDelete, icon: LucideIcons.trash2, destructive: true),
+        (value: _ReadingAction.edit, label: l.actionEdit, icon: SwIcons.pencil, destructive: false),
+        (value: _ReadingAction.delete, label: l.actionDelete, icon: SwIcons.trash2, destructive: true),
       ],
     );
     if (action == null || !context.mounted) return;
@@ -126,11 +125,11 @@ class MeasurementScreen extends ConsumerWidget {
       body: SwScrollPage(
         title: type?.label(l) ?? '',
         subtitle: l.bodyMeasurementsTitle,
-        leading: SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
+        leading: SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
         actions: [
           if (type != null)
             SwIconButton(
-              icon: LucideIcons.plus,
+              icon: SwIcons.plus,
               semanticLabel: l.bodyLogType(type.label(l)),
               onPressed: () => showMeasurementSheet(context, typeId: type.id),
             ),

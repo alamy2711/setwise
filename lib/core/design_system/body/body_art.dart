@@ -85,12 +85,29 @@ class BodyArt {
       if (d == null) continue;
       final id = el.getAttribute('id');
       final base = id?.replaceFirst(RegExp(r'_[lr]$'), '');
-      final fill = (el.getAttribute('fill') ?? '').trim().toUpperCase();
+      final fill = (_inherited(el, 'fill') ?? '').trim().toUpperCase();
+      // Unfilled paths are stroked outlines in the artwork; filling them would cover the figure.
+      if (fill == 'NONE') continue;
       final path = parseSvgPathData(d);
-      if (el.getAttribute('fill-rule') == 'evenodd') path.fillType = PathFillType.evenOdd;
+      if (_inherited(el, 'fill-rule') == 'evenodd') path.fillType = PathFillType.evenOdd;
       pieces.add(BodyPiece(path: path, muscleId: base == null ? null : table[base], isMuscle: fill == '#BDBDBD'));
     }
     return BodyArtSide(viewBox: Rect.fromLTWH(box[0], box[1], box[2], box[3]), pieces: pieces);
+  }
+
+  /// Muscles best seen from behind. Everything else is shown from the front.
+  static const backMusclesHome = {'lats', 'middle_back', 'lower_back', 'triceps', 'glutes', 'hamstrings'};
+
+  /// The side that shows [muscle] best.
+  static BodySide homeSide(String muscle) => backMusclesHome.contains(muscle) ? BodySide.back : BodySide.front;
+
+  /// An attribute on [el] or the nearest ancestor that sets it, as SVG inherits paint.
+  static String? _inherited(XmlElement el, String name) {
+    for (XmlNode? n = el; n is XmlElement; n = n.parent) {
+      final v = n.getAttribute(name);
+      if (v != null) return v;
+    }
+    return null;
   }
 
   /// Art element (without `_l`/`_r`) → Setwise muscle id (assets/dataset muscles), front view.

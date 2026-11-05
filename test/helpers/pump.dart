@@ -20,3 +20,6 @@ Future<void> pumpSw(WidgetTester tester, Widget child, {bool dark = false}) asyn
   );
   await tester.pump();
 }
+
+/// Finds an [SwIcon] drawing [icon] (the app's icons aren't `Icon`s, so `find.byIcon` can't).
+Finder findSwIcon(SwIconData icon) => find.byWidgetPredicate((w) => w is SwIcon && identical(w.icon, icon));

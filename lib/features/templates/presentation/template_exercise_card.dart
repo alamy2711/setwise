@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/design_system/design_system.dart';
@@ -79,7 +78,7 @@ class TemplateExerciseCard extends ConsumerWidget {
                                   ),
                                 ),
                                 const SizedBox(width: SwSpace.xxs),
-                                Icon(LucideIcons.chevronDown, size: 14, color: sw.colors.muted),
+                                SwIcon(SwIcons.chevronDown, size: 14, color: sw.colors.muted),
                               ],
                             ),
                           ),
@@ -89,7 +88,7 @@ class TemplateExerciseCard extends ConsumerWidget {
                   ),
                 ),
                 SwIconButton(
-                  icon: LucideIcons.ellipsis,
+                  icon: SwIcons.ellipsis,
                   semanticLabel: l.exerciseOptions,
                   onPressed: () => _menu(context, ref, settings),
                 ),
@@ -98,15 +97,15 @@ class TemplateExerciseCard extends ConsumerWidget {
           ),
           for (final (icon, text) in [
             if (entry.restSeconds != null)
-              (LucideIcons.timer, l.templateRestLine(formatClock(Duration(seconds: entry.restSeconds!)))),
-            if (entry.notes != null) (LucideIcons.stickyNote, entry.notes!),
+              (SwIcons.timer, l.templateRestLine(formatClock(Duration(seconds: entry.restSeconds!)))),
+            if (entry.notes != null) (SwIcons.stickyNote, entry.notes!),
           ])
             Padding(
               padding: const EdgeInsets.fromLTRB(SwSpace.sm, 0, SwSpace.sm, SwSpace.xxs),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(padding: const EdgeInsets.only(top: 2), child: Icon(icon, size: 14, color: sw.colors.muted)),
+                  Padding(padding: const EdgeInsets.only(top: 2), child: SwIcon(icon, size: 14, color: sw.colors.muted)),
                   const SizedBox(width: SwSpace.xs + 2),
                   Expanded(child: Text(text, style: sw.text.caption.copyWith(color: sw.colors.muted))),
                 ],
@@ -178,7 +177,7 @@ class TemplateExerciseCard extends ConsumerWidget {
               children: [
                 SwButton(
                   label: l.workoutAddSet,
-                  icon: LucideIcons.plus,
+                  icon: SwIcons.plus,
                   variant: SwButtonVariant.ghost,
                   size: SwButtonSize.compact,
                   onPressed: () => ref.read(templateRepositoryProvider).addSet(entry.id),
@@ -288,7 +287,7 @@ class TemplateExerciseCard extends ConsumerWidget {
           final sw = context.sw;
           final linked = ref.watch(linkedEquipmentProvider(entry.exerciseId)).value ?? const [];
           Widget check(String? id) => id == entry.equipmentId
-              ? Icon(LucideIcons.check, size: SwSize.icon, color: sw.colors.accent)
+              ? SwIcon(SwIcons.check, size: SwSize.icon, color: sw.colors.accent)
               : const SizedBox(width: SwSize.icon);
           return ListView(
             shrinkWrap: true,
@@ -326,24 +325,24 @@ class TemplateExerciseCard extends ConsumerWidget {
       context,
       title: entry.exerciseName,
       actions: [
-        (value: 'machine', label: l.exerciseMenuChangeMachine, icon: LucideIcons.settings2, destructive: false),
-        (value: 'rest', label: restLabel, icon: LucideIcons.timer, destructive: false),
+        (value: 'machine', label: l.exerciseMenuChangeMachine, icon: SwIcons.settings2, destructive: false),
+        (value: 'rest', label: restLabel, icon: SwIcons.timer, destructive: false),
         if (entry.restSeconds != null)
           (
             value: 'restDefault',
             label: l.restUseDefault(fallbackRest),
-            icon: LucideIcons.timerReset,
+            icon: SwIcons.timerReset,
             destructive: false
           ),
-        (value: 'notes', label: l.exerciseMenuNotes, icon: LucideIcons.stickyNote, destructive: false),
+        (value: 'notes', label: l.exerciseMenuNotes, icon: SwIcons.stickyNote, destructive: false),
         if (index < count - 1)
-          (value: 'superset', label: l.exerciseMenuSuperset, icon: LucideIcons.link, destructive: false),
+          (value: 'superset', label: l.exerciseMenuSuperset, icon: SwIcons.link, destructive: false),
         if (entry.supersetKey != null)
-          (value: 'leave', label: l.exerciseMenuLeaveSuperset, icon: LucideIcons.unlink, destructive: false),
-        if (index > 0) (value: 'up', label: l.exerciseMenuMoveUp, icon: LucideIcons.arrowUp, destructive: false),
+          (value: 'leave', label: l.exerciseMenuLeaveSuperset, icon: SwIcons.unlink, destructive: false),
+        if (index > 0) (value: 'up', label: l.exerciseMenuMoveUp, icon: SwIcons.arrowUp, destructive: false),
         if (index < count - 1)
-          (value: 'down', label: l.exerciseMenuMoveDown, icon: LucideIcons.arrowDown, destructive: false),
-        (value: 'remove', label: l.templateRemoveExercise, icon: LucideIcons.trash2, destructive: true),
+          (value: 'down', label: l.exerciseMenuMoveDown, icon: SwIcons.arrowDown, destructive: false),
+        (value: 'remove', label: l.templateRemoveExercise, icon: SwIcons.trash2, destructive: true),
       ],
     );
     if (action == null || !context.mounted) return;
@@ -432,12 +431,12 @@ class TemplateExerciseCard extends ConsumerWidget {
               if (set.hasTargets)
                 SwListRow(
                   title: l.templateClearTargets,
-                  leading: Icon(LucideIcons.eraser, size: SwSize.icon, color: sw.colors.muted),
+                  leading: SwIcon(SwIcons.eraser, size: SwSize.icon, color: sw.colors.muted),
                   onTap: () => Navigator.of(context).pop('clear'),
                 ),
               SwListRow(
                 title: l.templateRemoveSet,
-                leading: Icon(LucideIcons.trash2, size: SwSize.icon, color: sw.colors.negative),
+                leading: SwIcon(SwIcons.trash2, size: SwSize.icon, color: sw.colors.negative),
                 onTap: () => Navigator.of(context).pop('remove'),
               ),
             ],

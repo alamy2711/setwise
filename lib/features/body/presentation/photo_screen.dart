@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/design_system/design_system.dart';
@@ -60,7 +59,7 @@ class PhotoScreen extends ConsumerWidget {
     final photos = ref.watch(progressPhotosProvider);
     final now = ref.watch(clockProvider).now();
     final photo = photos.value?.where((p) => p.id == photoId).firstOrNull;
-    final back = SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop());
+    final back = SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop());
 
     if (photo == null) {
       return Scaffold(
@@ -86,7 +85,7 @@ class PhotoScreen extends ConsumerWidget {
         subtitle: formatTime(photo.takenAt, l),
         leading: back,
         actions: [
-          SwIconButton(icon: LucideIcons.trash2, semanticLabel: l.photoDelete, onPressed: () => _delete(context, ref)),
+          SwIconButton(icon: SwIcons.trash2, semanticLabel: l.photoDelete, onPressed: () => _delete(context, ref)),
           const SizedBox(width: SwSpace.xs),
         ],
         slivers: [
@@ -130,7 +129,7 @@ class PhotoScreen extends ConsumerWidget {
                 padding: EdgeInsets.zero,
                 child: SwListRow(
                   title: photo.note ?? l.photoNoteHint,
-                  trailing: Icon(LucideIcons.pencil, size: SwSize.icon, color: sw.colors.faint),
+                  trailing: SwIcon(SwIcons.pencil, size: SwSize.icon, color: sw.colors.faint),
                   onTap: () => _editNote(context, ref, photo),
                 ),
               ),

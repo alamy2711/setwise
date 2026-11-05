@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -33,7 +32,7 @@ class SessionScreen extends ConsumerWidget {
     final sw = context.sw;
     final session = ref.watch(sessionProvider(sessionId));
     final back = SwIconButton(
-      icon: LucideIcons.arrowLeft,
+      icon: SwIcons.arrowLeft,
       semanticLabel: l.actionBack,
       onPressed: () => context.canPop() ? context.pop() : context.go(Routes.history),
     );
@@ -109,7 +108,7 @@ class _SessionBody extends ConsumerWidget {
       title: sessionTitle(session.title, categories, taxonomy, l),
       leading: back,
       actions: [
-        SwIconButton(icon: LucideIcons.ellipsis, semanticLabel: l.workoutOptions, onPressed: () => _menu(context, ref)),
+        SwIconButton(icon: SwIcons.ellipsis, semanticLabel: l.workoutOptions, onPressed: () => _menu(context, ref)),
         const SizedBox(width: SwSpace.xs),
       ],
       slivers: [
@@ -139,7 +138,7 @@ class _SessionBody extends ConsumerWidget {
             top: SwSpace.lg,
             child: SwButton(
               label: l.workoutAddExercise,
-              icon: LucideIcons.plus,
+              icon: SwIcons.plus,
               variant: SwButtonVariant.secondary,
               expand: true,
               onPressed: () => addExerciseFlow(context, ref, session.id),
@@ -157,11 +156,11 @@ class _SessionBody extends ConsumerWidget {
       context,
       title: l.workoutOptions,
       actions: [
-        (value: 'rename', label: l.workoutRename, icon: LucideIcons.pencil, destructive: false),
-        (value: 'notes', label: l.workoutNotes, icon: LucideIcons.stickyNote, destructive: false),
-        (value: 'times', label: l.sessionEditTimes, icon: LucideIcons.clock, destructive: false),
-        (value: 'template', label: l.templateSaveAs, icon: LucideIcons.layoutTemplate, destructive: false),
-        (value: 'delete', label: l.sessionDelete, icon: LucideIcons.trash2, destructive: true),
+        (value: 'rename', label: l.workoutRename, icon: SwIcons.pencil, destructive: false),
+        (value: 'notes', label: l.workoutNotes, icon: SwIcons.stickyNote, destructive: false),
+        (value: 'times', label: l.sessionEditTimes, icon: SwIcons.clock, destructive: false),
+        (value: 'template', label: l.templateSaveAs, icon: SwIcons.layoutTemplate, destructive: false),
+        (value: 'delete', label: l.sessionDelete, icon: SwIcons.trash2, destructive: true),
       ],
     );
     if (action == null || !context.mounted) return;

@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import '../theme/setwise_theme.dart';
 import '../tokens/metrics.dart';
 import 'pressable.dart';
+import '../icons/sw_icons.dart';
 
 class SwNavItem {
   const SwNavItem({required this.icon, required this.label});
 
-  final IconData icon;
+  final SwIconData icon;
   final String label;
 }
 
@@ -46,7 +47,7 @@ class SwBottomNav extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
+                        SwIcon(
                           items[i].icon,
                           size: 22,
                           color: i == currentIndex ? sw.colors.ink : sw.colors.faint,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/design_system/design_system.dart';
 import '../../../core/time/clock.dart';
@@ -30,7 +29,7 @@ class PeriodBar extends ConsumerWidget {
     return Row(
       children: [
         SwIconButton(
-          icon: LucideIcons.chevronLeft,
+          icon: SwIcons.chevronLeft,
           semanticLabel: l.periodPrevious,
           onPressed: prev == null ? null : () => controller.select(prev),
         ),
@@ -48,14 +47,14 @@ class PeriodBar extends ConsumerWidget {
                     child: Text(label, style: sw.text.heading, maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
                   const SizedBox(width: SwSpace.xs),
-                  Icon(LucideIcons.chevronDown, size: SwSize.iconSmall, color: sw.colors.muted),
+                  SwIcon(SwIcons.chevronDown, size: SwSize.iconSmall, color: sw.colors.muted),
                 ],
               ),
             ),
           ),
         ),
         SwIconButton(
-          icon: LucideIcons.chevronRight,
+          icon: SwIcons.chevronRight,
           semanticLabel: l.periodNext,
           onPressed: canNext ? () => controller.select(next) : null,
         ),
@@ -88,7 +87,7 @@ class PeriodBar extends ConsumerWidget {
               SwListRow(
                 title: options[i].$1,
                 trailing: _isCurrent(i, current, now)
-                    ? Icon(LucideIcons.check, size: SwSize.icon, color: sheet.sw.colors.ink)
+                    ? SwIcon(SwIcons.check, size: SwSize.icon, color: sheet.sw.colors.ink)
                     : null,
                 onTap: () => Navigator.of(sheet).pop(i),
               ),

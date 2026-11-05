@@ -49,3 +49,4 @@ app.*.map.json
 tool/dataset/cache/
 .claude/worktrees/
 android/.kotlin/
+test/_scratch/

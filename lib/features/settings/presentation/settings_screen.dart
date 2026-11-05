@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -150,7 +149,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       backgroundColor: sw.colors.ground,
       body: SwScrollPage(
         title: l.settingsTitle,
-        leading: SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
+        leading: SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
         slivers: [
           settings.when(
             loading: () => const SliverToBoxAdapter(child: SizedBox.shrink()),
@@ -166,7 +165,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   List<Widget> _sections(AppLocalizations l, SetwiseTheme sw, Settings s) {
     Widget value(String text) => Text(text, style: sw.text.numberM.copyWith(color: sw.colors.muted));
-    Widget chevron() => Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint);
+    Widget chevron() => SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint);
     Widget busyOr(_Busy which, Widget other) => _busy == which
         ? SizedBox.square(
             dimension: SwSize.icon,
@@ -298,13 +297,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         SwListRow(
           title: l.backupExport,
           subtitle: l.backupExportHelp,
-          trailing: busyOr(_Busy.export, Icon(LucideIcons.share, size: SwSize.icon, color: sw.colors.faint)),
+          trailing: busyOr(_Busy.export, SwIcon(SwIcons.share, size: SwSize.icon, color: sw.colors.faint)),
           onTap: _busy == null ? () => _export(l) : null,
         ),
         SwListRow(
           title: l.backupRestore,
           subtitle: l.backupRestoreHelp,
-          trailing: busyOr(_Busy.restore, Icon(LucideIcons.archiveRestore, size: SwSize.icon, color: sw.colors.faint)),
+          trailing: busyOr(_Busy.restore, SwIcon(SwIcons.archiveRestore, size: SwSize.icon, color: sw.colors.faint)),
           onTap: _busy == null ? () => _restore(l) : null,
         ),
         SwListRow(

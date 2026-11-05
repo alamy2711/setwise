@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/design_system/design_system.dart';
@@ -27,7 +26,7 @@ class TrashScreen extends ConsumerWidget {
       backgroundColor: sw.colors.ground,
       body: SwScrollPage(
         title: l.trashTitle,
-        leading: SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
+        leading: SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
         slivers: [
           ...trash.when(
             loading: () => [const SliverToBoxAdapter(child: SizedBox.shrink())],
@@ -89,8 +88,8 @@ class TrashScreen extends ConsumerWidget {
       context,
       title: l.trashTitle,
       actions: [
-        (value: 'restore', label: l.trashRestore, icon: LucideIcons.undo2, destructive: false),
-        (value: 'delete', label: l.trashDeleteForever, icon: LucideIcons.trash2, destructive: true),
+        (value: 'restore', label: l.trashRestore, icon: SwIcons.undo2, destructive: false),
+        (value: 'delete', label: l.trashDeleteForever, icon: SwIcons.trash2, destructive: true),
       ],
     );
     if (action == null || !context.mounted) return;

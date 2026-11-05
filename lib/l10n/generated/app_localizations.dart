@@ -1252,6 +1252,18 @@ abstract class AppLocalizations {
   /// **'Archivo by Omnibus-Type, used under the SIL Open Font License 1.1.'**
   String get creditsFontBody;
 
+  /// No description provided for @creditsArtSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Body map and icons'**
+  String get creditsArtSection;
+
+  /// No description provided for @creditsArtBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Anatomy illustrations by Ryan Graves, used under CC BY 4.0 (figma.com/community/file/1320468164820924031), via the flutter_body_atlas package. Icons from Hugeicons (MIT), plus Setwise\'s own drawn in the same style.'**
+  String get creditsArtBody;
+
   /// No description provided for @creditsPackages.
   ///
   /// In en, this message translates to:

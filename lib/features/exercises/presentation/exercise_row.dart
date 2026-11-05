@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/design_system/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -43,9 +42,9 @@ class ExerciseRow extends StatelessWidget {
           ? Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (pinned) Icon(LucideIcons.pin, size: SwSize.iconSmall, color: faint, semanticLabel: l.exercisePinned),
+                if (pinned) SwIcon(SwIcons.pin, size: SwSize.iconSmall, color: faint, semanticLabel: l.exercisePinned),
                 if (pinned && favorite) const SizedBox(width: SwSpace.xs),
-                if (favorite) Icon(LucideIcons.star, size: SwSize.iconSmall, color: faint, semanticLabel: l.exerciseFavorite),
+                if (favorite) SwIcon(SwIcons.star, size: SwSize.iconSmall, color: faint, semanticLabel: l.exerciseFavorite),
               ],
             )
           : null,

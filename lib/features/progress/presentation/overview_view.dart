@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -456,7 +455,7 @@ class _MostTrained extends StatelessWidget {
             SwListRow(
               title: data.mostTrained[i].name,
               subtitle: '${l.workoutSetsCount(data.mostTrained[i].sets)} · ${l.progressWorkoutsCount(data.mostTrained[i].sessions)}',
-              trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+              trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
               onTap: () => context.push(Routes.exerciseProgressPath(data.mostTrained[i].exerciseId)),
             ),
           ],
@@ -587,7 +586,7 @@ class RecordRow extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+            SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
           ],
         ),
       ),

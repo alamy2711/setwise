@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/database/database_providers.dart';
 import '../../../core/design_system/design_system.dart';
@@ -65,7 +64,7 @@ class CreditsScreen extends ConsumerWidget {
       backgroundColor: sw.colors.ground,
       body: SwScrollPage(
         title: l.creditsTitle,
-        leading: SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
+        leading: SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
         slivers: [
           SliverList.list(
             children: [
@@ -80,6 +79,7 @@ class CreditsScreen extends ConsumerWidget {
                 ],
               ]),
               block(l.creditsFontSection, [Text(l.creditsFontBody, style: sw.text.body)]),
+              block(l.creditsArtSection, [Text(l.creditsArtBody, style: sw.text.body)]),
               SwSectionHeader(title: l.creditsPackages),
               SwGutter(
                 child: SwCard(
@@ -87,7 +87,7 @@ class CreditsScreen extends ConsumerWidget {
                   child: SwListRow(
                     title: l.creditsPackages,
                     subtitle: l.creditsPackagesHelp,
-                    trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                    trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                     onTap: () => showLicensePage(context: context, applicationName: l.appName),
                   ),
                 ),

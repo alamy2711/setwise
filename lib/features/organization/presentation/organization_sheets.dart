@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -216,7 +215,7 @@ class _TagSheetState extends ConsumerState<_TagSheet> {
               alignment: Alignment.centerLeft,
               child: SwButton(
                 label: l.tagManage,
-                icon: LucideIcons.tags,
+                icon: SwIcons.tags,
                 variant: SwButtonVariant.ghost,
                 size: SwButtonSize.compact,
                 onPressed: () => Navigator.of(context).pop(true),
@@ -279,7 +278,7 @@ class _CollectionsSheet extends ConsumerWidget {
             top: SwSpace.sm,
             child: SwButton(
               label: l.collectionNew,
-              icon: LucideIcons.plus,
+              icon: SwIcons.plus,
               variant: SwButtonVariant.secondary,
               expand: true,
               onPressed: () => Navigator.of(context).pop(true),
@@ -322,7 +321,7 @@ Future<void> showLibrarySortSheet(BuildContext context, WidgetRef ref, ExerciseS
               selected: s == current,
               child: SwListRow(
                 title: librarySortName(l, s),
-                trailing: s == current ? Icon(LucideIcons.check, size: SwSize.icon, color: sheet.sw.colors.ink) : null,
+                trailing: s == current ? SwIcon(SwIcons.check, size: SwSize.icon, color: sheet.sw.colors.ink) : null,
                 onTap: () => Navigator.of(sheet).pop(s),
               ),
             ),

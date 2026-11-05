@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -35,8 +34,8 @@ Future<void> addPhotoFlow(BuildContext context, WidgetRef ref) async {
     context,
     title: l.photoSourceTitle,
     actions: [
-      (value: PhotoSource.camera, label: l.photoSourceCamera, icon: LucideIcons.camera, destructive: false),
-      (value: PhotoSource.gallery, label: l.photoSourceGallery, icon: LucideIcons.images, destructive: false),
+      (value: PhotoSource.camera, label: l.photoSourceCamera, icon: SwIcons.camera, destructive: false),
+      (value: PhotoSource.gallery, label: l.photoSourceGallery, icon: SwIcons.images, destructive: false),
     ],
   );
   if (source == null) return;
@@ -72,7 +71,7 @@ class PhotoMissing extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(LucideIcons.imageOff, size: SwSize.icon, color: sw.colors.faint),
+                  SwIcon(SwIcons.imageOff, size: SwSize.icon, color: sw.colors.faint),
                   if (!compact) ...[
                     const SizedBox(height: SwSpace.xs),
                     Text(l.photoMissing,

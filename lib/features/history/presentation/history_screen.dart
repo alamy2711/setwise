@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
@@ -25,7 +24,7 @@ class HistoryScreen extends ConsumerWidget {
     return SwScrollPage(
       title: l.historyTitle,
       actions: [
-        SwIconButton(icon: LucideIcons.trash2, semanticLabel: l.historyTrash, onPressed: () => context.push(Routes.trash)),
+        SwIconButton(icon: SwIcons.trash2, semanticLabel: l.historyTrash, onPressed: () => context.push(Routes.trash)),
         const SizedBox(width: SwSpace.xs),
       ],
       slivers: [
@@ -146,7 +145,7 @@ class SessionSummaryRow extends ConsumerWidget {
                 ],
               ),
             ),
-            trailing ?? Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+            trailing ?? SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
           ],
         ),
       ),

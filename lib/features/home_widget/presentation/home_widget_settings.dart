@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/design_system/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -27,7 +26,7 @@ class HomeWidgetSettingsGroup extends ConsumerWidget {
         SwListRow(
           title: l.homeWidgetAdd,
           subtitle: canPin ? l.homeWidgetAddHelp : l.homeWidgetAddSteps,
-          trailing: canPin ? Icon(LucideIcons.plus, size: SwSize.icon, color: sw.colors.faint) : null,
+          trailing: canPin ? SwIcon(SwIcons.plus, size: SwSize.icon, color: sw.colors.faint) : null,
           onTap: canPin ? () => unawaited(_pin(ref)) : null,
         ),
       ],

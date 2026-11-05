@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/design_system/design_system.dart';
@@ -55,7 +54,7 @@ class NoteRow extends StatelessWidget {
                 const SizedBox(width: SwSpace.md),
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
-                  child: Icon(LucideIcons.pin,
+                  child: SwIcon(SwIcons.pin,
                       size: SwSize.iconSmall, color: sw.colors.faint, semanticLabel: l.notePinned),
                 ),
               ],
@@ -170,7 +169,7 @@ class _NoteSheetState extends State<_NoteSheet> {
               top: SwSpace.sm,
               child: SwButton(
                 label: l.noteDelete,
-                icon: LucideIcons.trash2,
+                icon: SwIcons.trash2,
                 variant: SwButtonVariant.ghost,
                 expand: true,
                 onPressed: () => Navigator.of(context).pop(const _NoteResult(delete: true)),

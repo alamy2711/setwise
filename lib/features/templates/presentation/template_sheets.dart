@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -142,7 +141,7 @@ Future<({String? id})?> pickTemplateFolder(BuildContext context, WidgetRef ref, 
         final sw = context.sw;
         final folders = ref.watch(templateFoldersProvider).value ?? const [];
         Widget check(String? id) => id == current
-            ? Icon(LucideIcons.check, size: SwSize.icon, color: sw.colors.accent)
+            ? SwIcon(SwIcons.check, size: SwSize.icon, color: sw.colors.accent)
             : const SizedBox(width: SwSize.icon);
         return ListView(
           shrinkWrap: true,
@@ -153,7 +152,7 @@ Future<({String? id})?> pickTemplateFolder(BuildContext context, WidgetRef ref, 
               SwListRow(title: f.name, trailing: check(f.id), onTap: () => Navigator.of(context).pop(f.id)),
             SwListRow(
               title: l.templateNewFolder,
-              leading: Icon(LucideIcons.folderPlus, size: SwSize.icon, color: sw.colors.muted),
+              leading: SwIcon(SwIcons.folderPlus, size: SwSize.icon, color: sw.colors.muted),
               onTap: () => Navigator.of(context).pop(create),
             ),
           ],
@@ -245,7 +244,7 @@ class _SaveAsTemplateSheetState extends ConsumerState<_SaveAsTemplateSheet> {
           SwListRow(
             title: l.templateFolder,
             subtitle: folderName,
-            trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+            trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
             onTap: () async {
               final picked = await pickTemplateFolder(context, ref, current: _folderId);
               if (picked != null && mounted) setState(() => _folderId = picked.id);

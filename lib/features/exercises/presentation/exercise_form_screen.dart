@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/design_system/design_system.dart';
@@ -165,7 +164,7 @@ class _ExerciseFormScreenState extends ConsumerState<ExerciseFormScreen> {
     return Scaffold(
       body: SwScrollPage(
         title: _isEdit ? l.exerciseFormEditTitle : l.exerciseFormNewTitle,
-        leading: SwIconButton(icon: LucideIcons.x, semanticLabel: l.actionCancel, onPressed: () => context.pop()),
+        leading: SwIconButton(icon: SwIcons.x, semanticLabel: l.actionCancel, onPressed: () => context.pop()),
         slivers: [
           if (_loading || taxonomy == null)
             const SliverToBoxAdapter(child: SwGutter(top: SwSpace.lg, child: SwSkeleton(width: double.infinity, height: 48)))
@@ -269,7 +268,7 @@ class _ExerciseFormScreenState extends ConsumerState<ExerciseFormScreen> {
                         onTap: locked ? null : _pickVariation,
                         trailing: !locked && _variationOf != null
                             ? SwIconButton(
-                                icon: LucideIcons.x,
+                                icon: SwIcons.x,
                                 semanticLabel: l.libraryClearValue,
                                 onPressed: () => setState(() => _variationOf = null),
                               )
@@ -285,7 +284,7 @@ class _ExerciseFormScreenState extends ConsumerState<ExerciseFormScreen> {
                         onTap: _pickRest,
                         trailing: _rest != null
                             ? SwIconButton(
-                                icon: LucideIcons.x,
+                                icon: SwIcons.x,
                                 semanticLabel: l.libraryClearValue,
                                 onPressed: () => setState(() => _rest = null),
                               )

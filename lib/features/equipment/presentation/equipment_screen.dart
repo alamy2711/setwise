@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -210,7 +209,7 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
             onTap: onTap,
             trailing: value == null
                 ? null
-                : SwIconButton(icon: LucideIcons.x, semanticLabel: l.libraryClearValue, onPressed: onClear),
+                : SwIconButton(icon: SwIcons.x, semanticLabel: l.libraryClearValue, onPressed: onClear),
           ),
         );
 
@@ -218,14 +217,14 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
       body: SwScrollPage(
         title: _isEdit ? (_existing?.name ?? l.equipmentEditTitle) : l.equipmentNewTitle,
         leading: SwIconButton(
-          icon: _isEdit ? LucideIcons.arrowLeft : LucideIcons.x,
+          icon: _isEdit ? SwIcons.arrowLeft : SwIcons.x,
           semanticLabel: _isEdit ? l.actionBack : l.actionCancel,
           onPressed: () => context.pop(),
         ),
         actions: [
           if (_existing != null)
             SwIconButton(
-              icon: _existing!.archived ? LucideIcons.archiveRestore : LucideIcons.archive,
+              icon: _existing!.archived ? SwIcons.archiveRestore : SwIcons.archive,
               semanticLabel: _existing!.archived ? l.actionUnarchive : l.actionArchive,
               onPressed: _toggleArchive,
             ),
@@ -298,7 +297,7 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
                             selected: _gymId == g.id,
                             onChanged: (on) => setState(() => _gymId = on ? g.id : null),
                           ),
-                        SwChip(label: l.gymNew, icon: LucideIcons.plus, selected: false, onChanged: (_) => _newGym()),
+                        SwChip(label: l.gymNew, icon: SwIcons.plus, selected: false, onChanged: (_) => _newGym()),
                       ],
                     ),
                     label(l.equipmentUnit),
@@ -420,7 +419,7 @@ class _LinkedExerciseRow extends ConsumerWidget {
     return SwListRow(
       title: name ?? '',
       subtitle: note,
-      trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: context.sw.colors.faint),
+      trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: context.sw.colors.faint),
       onTap: () => context.push<void>(Routes.exercisePath(exerciseId)),
     );
   }

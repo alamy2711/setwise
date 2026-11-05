@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/design_system/design_system.dart';
@@ -129,7 +128,7 @@ class _TimeChip extends StatelessWidget {
     return _Chip(
       label: time,
       semanticLabel: AppLocalizations.of(context).reminderTimeSemantics(time),
-      icon: LucideIcons.clock,
+      icon: SwIcons.clock,
       selected: false,
       numeric: true,
       onTap: onTap,
@@ -153,7 +152,7 @@ class _Chip extends StatelessWidget {
   final String semanticLabel;
   final bool selected;
   final VoidCallback onTap;
-  final IconData? icon;
+  final SwIconData? icon;
   final bool numeric;
 
   @override
@@ -182,7 +181,7 @@ class _Chip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (icon != null) ...[
-                  Icon(icon, size: SwSize.iconSmall, color: fg),
+                  SwIcon(icon, size: SwSize.iconSmall, color: fg),
                   const SizedBox(width: SwSpace.xs + 2),
                 ],
                 Text(label, style: (numeric ? sw.text.numberS : sw.text.label).copyWith(color: fg)),

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme/setwise_theme.dart';
 import '../tokens/metrics.dart';
 import 'pressable.dart';
+import '../icons/sw_icons.dart';
 
 /// Visual tone of a set's badge.
 enum SwSetTone { working, warmup, drop, failure }
@@ -337,8 +337,8 @@ class _CompleteToggle extends StatelessWidget {
             child: AnimatedSwitcher(
               duration: duration,
               transitionBuilder: (child, a) => ScaleTransition(scale: a, child: child),
-              child: Icon(
-                LucideIcons.check,
+              child: SwIcon(
+                SwIcons.check,
                 key: ValueKey(completed),
                 size: SwSize.icon,
                 color: completed ? c.onAccent : c.faint,

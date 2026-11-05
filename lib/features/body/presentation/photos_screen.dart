@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
@@ -24,15 +23,15 @@ class PhotosScreen extends ConsumerWidget {
       backgroundColor: sw.colors.ground,
       body: SwScrollPage(
         title: l.photoAll,
-        leading: SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
+        leading: SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
         actions: [
           if (count >= 2)
             SwIconButton(
-              icon: LucideIcons.columns2,
+              icon: SwIcons.columns2,
               semanticLabel: l.photoCompare,
               onPressed: () => context.push(Routes.bodyCompare),
             ),
-          SwIconButton(icon: LucideIcons.plus, semanticLabel: l.photoAdd, onPressed: () => addPhotoFlow(context, ref)),
+          SwIconButton(icon: SwIcons.plus, semanticLabel: l.photoAdd, onPressed: () => addPhotoFlow(context, ref)),
           const SizedBox(width: SwSpace.xs),
         ],
         slivers: [
@@ -48,7 +47,7 @@ class PhotosScreen extends ConsumerWidget {
                         const SizedBox(height: SwSpace.md),
                         SwButton(
                           label: l.photoAdd,
-                          icon: LucideIcons.camera,
+                          icon: SwIcons.camera,
                           variant: SwButtonVariant.secondary,
                           size: SwButtonSize.compact,
                           onPressed: () => addPhotoFlow(context, ref),

@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
@@ -58,8 +57,8 @@ class TrainScreen extends ConsumerWidget {
         child: SetwiseMark(size: 28, semanticLabel: l.appName),
       ),
       actions: [
-        SwIconButton(icon: LucideIcons.notebookPen, semanticLabel: l.noteNotebook, onPressed: () => context.push(Routes.notes)),
-        SwIconButton(icon: LucideIcons.settings, semanticLabel: l.actionSettings, onPressed: () => context.push(Routes.settings)),
+        SwIconButton(icon: SwIcons.notebookPen, semanticLabel: l.noteNotebook, onPressed: () => context.push(Routes.notes)),
+        SwIconButton(icon: SwIcons.settings, semanticLabel: l.actionSettings, onPressed: () => context.push(Routes.settings)),
         const SizedBox(width: SwSpace.xs),
       ],
       slivers: [
@@ -88,7 +87,7 @@ class TrainScreen extends ConsumerWidget {
                       if (i > 0) const SwDivider(),
                       SwListRow(
                         title: pinnedExercises[i].displayName,
-                        trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                        trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                         onTap: () => context.push(Routes.exercisePath(pinnedExercises[i].id)),
                       ),
                     ],
@@ -133,14 +132,14 @@ class TrainScreen extends ConsumerWidget {
                     SwListRow(
                       title: l.designSystem,
                       subtitle: l.designSystemSubtitle,
-                      trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                      trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                       onTap: () => context.push(Routes.catalog),
                     ),
                     const SwDivider(),
                     SwListRow(
                       title: 'Workout logging preview',
                       subtitle: 'Fixture data, not saved',
-                      trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                      trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                       onTap: () => context.push(Routes.workoutPreview),
                     ),
                     const SwDivider(),
@@ -178,7 +177,7 @@ class _StartCard extends ConsumerWidget {
             padding: EdgeInsets.fromLTRB(SwSpace.xl, firstTime ? 0 : SwSpace.xl, SwSpace.xl, SwSpace.xl),
             child: SwButton(
               label: l.startWorkout,
-              icon: LucideIcons.play,
+              icon: SwIcons.play,
               expand: true,
               onPressed: () async {
                 await ref.read(workoutActionsProvider).startOrResume();
@@ -221,7 +220,7 @@ class _ActiveCard extends ConsumerWidget {
           const SizedBox(height: SwSpace.lg),
           SwButton(
             label: l.workoutResume,
-            icon: LucideIcons.play,
+            icon: SwIcons.play,
             expand: true,
             onPressed: () => context.push(Routes.workout),
           ),

@@ -69,11 +69,13 @@ class _SwBodyMapState extends State<SwBodyMap> {
       case BodyMapView.both:
         return const [BodySide.front, BodySide.back];
       case BodyMapView.auto:
-        // Primary muscles decide; secondary ones break a tie.
-        int score(BodySide s, Set<String> ids) => art.side(s).muscles.intersection(ids).length;
-        final p = score(BodySide.back, widget.primary) - score(BodySide.front, widget.primary);
-        final q = score(BodySide.back, _lit) - score(BodySide.front, _lit);
-        return [p > 0 || (p == 0 && q > 0) ? BodySide.back : BodySide.front];
+        // The first primary muscle leads (exercises list their main muscle first); with no primary,
+        // the majority of what is lit decides.
+        final lead = widget.primary.isNotEmpty ? widget.primary.first : null;
+        if (lead != null) return [BodyArt.homeSide(lead)];
+        final lit = _lit;
+        final back = lit.where((m) => BodyArt.homeSide(m) == BodySide.back).length;
+        return [back * 2 > lit.length ? BodySide.back : BodySide.front];
     }
   }
 

@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/design_system/design_system.dart';
 import '../../../core/l10n/labels.dart';
@@ -119,14 +118,14 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                   SwListRow(
                     title: l.photoCompareBefore,
                     subtitle: caption(before),
-                    trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                    trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                     onTap: () => _pick(list, before: true, currentId: before.id),
                   ),
                   const SwDivider(),
                   SwListRow(
                     title: l.photoCompareAfter,
                     subtitle: caption(after),
-                    trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                    trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                     onTap: () => _pick(list, before: false, currentId: after.id),
                   ),
                 ],
@@ -141,7 +140,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       backgroundColor: sw.colors.ground,
       body: SwScrollPage(
         title: l.photoCompareTitle,
-        leading: SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
+        leading: SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
         slivers: slivers,
       ),
     );
@@ -284,7 +283,7 @@ class _SliderState extends State<_Slider> {
                                     width: 36,
                                     height: 36,
                                     decoration: BoxDecoration(color: sw.colors.surface, borderRadius: SwRadius.fullAll),
-                                    child: Icon(LucideIcons.chevronsLeftRight,
+                                    child: SwIcon(SwIcons.chevronsLeftRight,
                                         size: SwSize.iconSmall, color: sw.colors.ink),
                                   ),
                                 ),

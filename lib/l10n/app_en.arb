@@ -367,6 +367,8 @@
   "creditsDatasetMissing": "The exercise library hasn't been loaded yet.",
   "creditsFontSection": "Typeface",
   "creditsFontBody": "Archivo by Omnibus-Type, used under the SIL Open Font License 1.1.",
+  "creditsArtSection": "Body map and icons",
+  "creditsArtBody": "Anatomy illustrations by Ryan Graves, used under CC BY 4.0 (figma.com/community/file/1320468164820924031), via the flutter_body_atlas package. Icons from Hugeicons (MIT), plus Setwise's own drawn in the same style.",
   "creditsPackages": "Open-source licences",
   "creditsPackagesHelp": "The packages Setwise is built with",
   "actionSave": "Save",

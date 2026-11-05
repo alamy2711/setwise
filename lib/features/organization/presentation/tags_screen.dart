@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/design_system/design_system.dart';
@@ -24,9 +23,9 @@ class TagsScreen extends ConsumerWidget {
     return Scaffold(
       body: SwScrollPage(
         title: l.tagsTitle,
-        leading: SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
+        leading: SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
         actions: [
-          SwIconButton(icon: LucideIcons.plus, semanticLabel: l.tagNew, onPressed: () => _new(context, ref)),
+          SwIconButton(icon: SwIcons.plus, semanticLabel: l.tagNew, onPressed: () => _new(context, ref)),
           const SizedBox(width: SwSpace.xs),
         ],
         slivers: [
@@ -43,7 +42,7 @@ class TagsScreen extends ConsumerWidget {
                           title: l.tagsEmptyTitle,
                           message: l.tagsEmptyMessage,
                           actionLabel: l.tagNew,
-                          actionIcon: LucideIcons.plus,
+                          actionIcon: SwIcons.plus,
                           onAction: () => _new(context, ref),
                         )
                       : Column(
@@ -53,7 +52,7 @@ class TagsScreen extends ConsumerWidget {
                               SwListRow(
                                 title: list[i].name,
                                 subtitle: l.tagCount(list[i].count),
-                                trailing: Icon(LucideIcons.ellipsis, size: SwSize.icon, color: context.sw.colors.faint),
+                                trailing: SwIcon(SwIcons.ellipsis, size: SwSize.icon, color: context.sw.colors.faint),
                                 onTap: () => _openMenu(context, ref, list[i]),
                               ),
                             ],
@@ -91,8 +90,8 @@ class TagsScreen extends ConsumerWidget {
       context,
       title: tag.name,
       actions: [
-        (value: _TagAction.rename, label: l.tagRename, icon: LucideIcons.pencil, destructive: false),
-        (value: _TagAction.delete, label: l.tagDelete, icon: LucideIcons.trash2, destructive: true),
+        (value: _TagAction.rename, label: l.tagRename, icon: SwIcons.pencil, destructive: false),
+        (value: _TagAction.delete, label: l.tagDelete, icon: SwIcons.trash2, destructive: true),
       ],
     );
     if (action == null || !context.mounted) return;

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/design_system/design_system.dart';
@@ -26,16 +25,16 @@ class MeasurementTypesScreen extends ConsumerWidget {
       context,
       title: name,
       actions: [
-        (value: _TypeAction.rename, label: l.bodyTypeRename, icon: LucideIcons.pencil, destructive: false),
+        (value: _TypeAction.rename, label: l.bodyTypeRename, icon: SwIcons.pencil, destructive: false),
         if (index > 0)
-          (value: _TypeAction.moveUp, label: l.bodyTypeMoveUp, icon: LucideIcons.arrowUp, destructive: false),
+          (value: _TypeAction.moveUp, label: l.bodyTypeMoveUp, icon: SwIcons.arrowUp, destructive: false),
         if (index < all.length - 1)
-          (value: _TypeAction.moveDown, label: l.bodyTypeMoveDown, icon: LucideIcons.arrowDown, destructive: false),
+          (value: _TypeAction.moveDown, label: l.bodyTypeMoveDown, icon: SwIcons.arrowDown, destructive: false),
         if (t.archived)
-          (value: _TypeAction.unarchive, label: l.actionUnarchive, icon: LucideIcons.archiveRestore, destructive: false)
+          (value: _TypeAction.unarchive, label: l.actionUnarchive, icon: SwIcons.archiveRestore, destructive: false)
         else
-          (value: _TypeAction.archive, label: l.actionArchive, icon: LucideIcons.archive, destructive: false),
-        if (t.isCustom) (value: _TypeAction.delete, label: l.actionDelete, icon: LucideIcons.trash2, destructive: true),
+          (value: _TypeAction.archive, label: l.actionArchive, icon: SwIcons.archive, destructive: false),
+        if (t.isCustom) (value: _TypeAction.delete, label: l.actionDelete, icon: SwIcons.trash2, destructive: true),
       ],
     );
     if (action == null || !context.mounted) return;
@@ -96,9 +95,9 @@ class MeasurementTypesScreen extends ConsumerWidget {
       backgroundColor: sw.colors.ground,
       body: SwScrollPage(
         title: l.bodyTypesTitle,
-        leading: SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
+        leading: SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
         actions: [
-          SwIconButton(icon: LucideIcons.plus, semanticLabel: l.bodyTypeAdd, onPressed: () => _add(context, ref)),
+          SwIconButton(icon: SwIcons.plus, semanticLabel: l.bodyTypeAdd, onPressed: () => _add(context, ref)),
           const SizedBox(width: SwSpace.xs),
         ],
         slivers: [
@@ -125,7 +124,7 @@ class MeasurementTypesScreen extends ConsumerWidget {
                               if (!all[i].isCustom) l.bodyTypeBuiltIn,
                               if (all[i].archived) l.bodyTypeArchived,
                             ].join(' · '),
-                            trailing: Icon(LucideIcons.ellipsis, size: SwSize.icon, color: sw.colors.faint),
+                            trailing: SwIcon(SwIcons.ellipsis, size: SwSize.icon, color: sw.colors.faint),
                             onTap: () => _menu(context, ref, all, i),
                           ),
                         ],
@@ -144,7 +143,7 @@ class MeasurementTypesScreen extends ConsumerWidget {
                 alignment: Alignment.centerLeft,
                 child: SwButton(
                   label: l.bodyTypeAdd,
-                  icon: LucideIcons.plus,
+                  icon: SwIcons.plus,
                   variant: SwButtonVariant.secondary,
                   size: SwButtonSize.compact,
                   onPressed: () => _add(context, ref),

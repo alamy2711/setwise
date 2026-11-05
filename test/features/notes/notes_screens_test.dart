@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:setwise/app/providers.dart';
 import 'package:setwise/app/router.dart';
 import 'package:setwise/core/design_system/design_system.dart';
@@ -13,13 +12,14 @@ import 'package:setwise/features/notes/presentation/note_widgets.dart';
 import 'package:setwise/features/workout/presentation/session_exercise_card.dart';
 
 import '../../helpers/db.dart';
+import '../../helpers/pump.dart';
 import '../library/library_harness.dart';
 
 void main() {
   List<String> listedNotes(WidgetTester tester) =>
       [for (final r in tester.widgetList<NoteRow>(find.byType(NoteRow))) r.body];
 
-  final pinMark = find.byWidgetPredicate((w) => w is Icon && w.semanticLabel == 'Pinned');
+  final pinMark = find.byWidgetPredicate((w) => w is SwIcon && w.semanticLabel == 'Pinned');
 
   testWidgets('the notebook adds, pins, edits and deletes a note with undo, and filters by kind', (tester) async {
     final h = await LibraryHarness.pump(tester, location: Routes.train);
@@ -149,7 +149,7 @@ void main() {
     expect(find.text('Not pinned'), findsNothing);
     expect(find.text('Other exercise'), findsNothing);
     expect(
-      find.descendant(of: find.byType(SessionExerciseCard), matching: find.byIcon(LucideIcons.pin)),
+      find.descendant(of: find.byType(SessionExerciseCard), matching: findSwIcon(SwIcons.pin)),
       findsNWidgets(2),
       reason: 'each pinned note carries the pin, like the setup note',
     );

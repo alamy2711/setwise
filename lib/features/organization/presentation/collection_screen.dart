@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -37,7 +36,7 @@ class CollectionScreen extends ConsumerWidget {
     final taxonomy = ref.watch(exerciseTaxonomyProvider).value;
     final pinned = ref.watch(pinnedIdsProvider).value ?? const [];
     final favorites = ref.watch(favoriteIdsProvider).value ?? const {};
-    final back = SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop());
+    final back = SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop());
 
     Widget page(String title, List<Widget> slivers, {String? subtitle, List<Widget> actions = const []}) => Scaffold(
           body: SwScrollPage(title: title, subtitle: subtitle, leading: back, actions: actions, slivers: slivers),
@@ -64,12 +63,12 @@ class CollectionScreen extends ConsumerWidget {
           subtitle: l.collectionCount(c.count),
           actions: [
             SwIconButton(
-              icon: LucideIcons.plus,
+              icon: SwIcons.plus,
               semanticLabel: l.collectionAddExercise,
               onPressed: ids == null ? null : () => _add(context, ref, ids),
             ),
             SwIconButton(
-                icon: LucideIcons.ellipsis, semanticLabel: l.actionMore, onPressed: () => _openMenu(context, ref, c)),
+                icon: SwIcons.ellipsis, semanticLabel: l.actionMore, onPressed: () => _openMenu(context, ref, c)),
             const SizedBox(width: SwSpace.xs),
           ],
           [
@@ -85,7 +84,7 @@ class CollectionScreen extends ConsumerWidget {
                       title: l.collectionEmptyTitle,
                       message: l.collectionEmptyMessage,
                       actionLabel: l.collectionAddExercise,
-                      actionIcon: LucideIcons.plus,
+                      actionIcon: SwIcons.plus,
                       onAction: () => _add(context, ref, ids),
                     ),
                   ),
@@ -113,7 +112,7 @@ class CollectionScreen extends ConsumerWidget {
                                 ),
                               ),
                               SwIconButton(
-                                icon: LucideIcons.ellipsisVertical,
+                                icon: SwIcons.ellipsisVertical,
                                 semanticLabel: l.collectionRowOptions(visible[i].displayName),
                                 onPressed: () => _openRowMenu(context, ref, ids, visible, i),
                               ),
@@ -158,10 +157,10 @@ class CollectionScreen extends ConsumerWidget {
       context,
       title: visible[i].displayName,
       actions: [
-        if (i > 0) (value: _RowAction.up, label: l.collectionMoveUp, icon: LucideIcons.arrowUp, destructive: false),
+        if (i > 0) (value: _RowAction.up, label: l.collectionMoveUp, icon: SwIcons.arrowUp, destructive: false),
         if (i < visible.length - 1)
-          (value: _RowAction.down, label: l.collectionMoveDown, icon: LucideIcons.arrowDown, destructive: false),
-        (value: _RowAction.remove, label: l.collectionRemove, icon: LucideIcons.listMinus, destructive: true),
+          (value: _RowAction.down, label: l.collectionMoveDown, icon: SwIcons.arrowDown, destructive: false),
+        (value: _RowAction.remove, label: l.collectionRemove, icon: SwIcons.listMinus, destructive: true),
       ],
     );
     if (action == null || !context.mounted) return;
@@ -197,8 +196,8 @@ class CollectionScreen extends ConsumerWidget {
       context,
       title: c.name,
       actions: [
-        (value: _MenuAction.rename, label: l.collectionRename, icon: LucideIcons.pencil, destructive: false),
-        (value: _MenuAction.delete, label: l.collectionDelete, icon: LucideIcons.trash2, destructive: true),
+        (value: _MenuAction.rename, label: l.collectionRename, icon: SwIcons.pencil, destructive: false),
+        (value: _MenuAction.delete, label: l.collectionDelete, icon: SwIcons.trash2, destructive: true),
       ],
     );
     if (action == null || !context.mounted) return;

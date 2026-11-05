@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
@@ -50,9 +49,9 @@ class _NotebookScreenState extends ConsumerState<NotebookScreen> {
     return Scaffold(
       body: SwScrollPage(
         title: l.noteNotebook,
-        leading: SwIconButton(icon: LucideIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
+        leading: SwIconButton(icon: SwIcons.arrowLeft, semanticLabel: l.actionBack, onPressed: () => context.pop()),
         actions: [
-          SwIconButton(icon: LucideIcons.plus, semanticLabel: l.noteNew, onPressed: _newNote),
+          SwIconButton(icon: SwIcons.plus, semanticLabel: l.noteNew, onPressed: _newNote),
           const SizedBox(width: SwSpace.xs),
         ],
         slivers: [
@@ -97,7 +96,7 @@ class _NotebookScreenState extends ConsumerState<NotebookScreen> {
             switch (_filter) {
               _Filter.exercises => _empty(l.noteExercisesEmpty, l.noteOpenLibrary, () => context.go(Routes.library)),
               _Filter.machines => _empty(l.noteMachinesEmpty, l.noteOpenLibrary, () => context.go(Routes.library)),
-              _ => _empty(l.noteEmptyMessage, l.noteNew, _newNote, icon: LucideIcons.plus),
+              _ => _empty(l.noteEmptyMessage, l.noteNew, _newNote, icon: SwIcons.plus),
             },
           ];
         }
@@ -153,7 +152,7 @@ class _NotebookScreenState extends ConsumerState<NotebookScreen> {
             child: Semantics(label: l.loadingLabel, child: const SwSkeleton(width: double.infinity, height: 72))),
       );
 
-  Widget _empty(String message, String action, VoidCallback onAction, {IconData? icon}) => SliverToBoxAdapter(
+  Widget _empty(String message, String action, VoidCallback onAction, {SwIconData? icon}) => SliverToBoxAdapter(
         child: SwGutter(
           child: SwCard(
             padding: EdgeInsets.zero,

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -33,7 +32,7 @@ class ExerciseTagsSection extends ConsumerWidget {
                 SwChip(label: t.name, selected: false, onChanged: (_) => showTagSheet(context, exerciseId)),
               SwChip(
                 label: l.tagAdd,
-                icon: LucideIcons.plus,
+                icon: SwIcons.plus,
                 selected: false,
                 onChanged: (_) => showTagSheet(context, exerciseId),
               ),
@@ -82,7 +81,7 @@ class ExerciseCollectionsSection extends ConsumerWidget {
                         SwListRow(
                           title: inThem[i].name,
                           subtitle: l.collectionCount(inThem[i].count),
-                          trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                          trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                           onTap: () => context.push<void>(Routes.collectionPath(inThem[i].id)),
                         ),
                       ],

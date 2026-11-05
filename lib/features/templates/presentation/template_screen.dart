@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
@@ -28,7 +27,7 @@ class TemplateScreen extends ConsumerWidget {
     final sw = context.sw;
     final template = ref.watch(templateProvider(templateId));
     final back = SwIconButton(
-      icon: LucideIcons.arrowLeft,
+      icon: SwIcons.arrowLeft,
       semanticLabel: l.actionBack,
       onPressed: () => context.canPop() ? context.pop() : context.go(Routes.templates),
     );
@@ -78,7 +77,7 @@ class _TemplateBody extends ConsumerWidget {
       leading: back,
       actions: [
         SwIconButton(
-            icon: LucideIcons.ellipsis, semanticLabel: l.templateOptions, onPressed: () => _menu(context, ref)),
+            icon: SwIcons.ellipsis, semanticLabel: l.templateOptions, onPressed: () => _menu(context, ref)),
         const SizedBox(width: SwSpace.xs),
       ],
       slivers: [
@@ -87,7 +86,7 @@ class _TemplateBody extends ConsumerWidget {
             top: SwSpace.md,
             child: SwButton(
               label: l.startWorkout,
-              icon: LucideIcons.play,
+              icon: SwIcons.play,
               expand: true,
               onPressed: () => startFromTemplate(context, ref, id: template.id, name: template.name),
             ),
@@ -103,7 +102,7 @@ class _TemplateBody extends ConsumerWidget {
                   SwListRow(
                     title: l.templateFolder,
                     subtitle: folderName,
-                    trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                    trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                     onTap: () async {
                       final picked = await pickTemplateFolder(context, ref, current: template.folderId);
                       if (picked != null) await ref.read(templateRepositoryProvider).setFolder(template.id, picked.id);
@@ -113,7 +112,7 @@ class _TemplateBody extends ConsumerWidget {
                   SwListRow(
                     title: l.templateNotes,
                     subtitle: template.notes ?? l.templateNotesEmpty,
-                    trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                    trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                     onTap: () async {
                       final text = await templateTextSheet(
                         context,
@@ -163,7 +162,7 @@ class _TemplateBody extends ConsumerWidget {
             top: SwSpace.lg,
             child: SwButton(
               label: l.workoutAddExercise,
-              icon: LucideIcons.plus,
+              icon: SwIcons.plus,
               variant: SwButtonVariant.secondary,
               expand: true,
               onPressed: () => _addExercise(context, ref),
@@ -195,12 +194,12 @@ class _TemplateBody extends ConsumerWidget {
       context,
       title: l.templateOptions,
       actions: [
-        (value: 'rename', label: l.templateRename, icon: LucideIcons.pencil, destructive: false),
-        (value: 'duplicate', label: l.templateDuplicate, icon: LucideIcons.copy, destructive: false),
+        (value: 'rename', label: l.templateRename, icon: SwIcons.pencil, destructive: false),
+        (value: 'duplicate', label: l.templateDuplicate, icon: SwIcons.copy, destructive: false),
         template.archived
-            ? (value: 'unarchive', label: l.actionUnarchive, icon: LucideIcons.archiveRestore, destructive: false)
-            : (value: 'archive', label: l.actionArchive, icon: LucideIcons.archive, destructive: false),
-        (value: 'delete', label: l.templateDelete, icon: LucideIcons.trash2, destructive: true),
+            ? (value: 'unarchive', label: l.actionUnarchive, icon: SwIcons.archiveRestore, destructive: false)
+            : (value: 'archive', label: l.actionArchive, icon: SwIcons.archive, destructive: false),
+        (value: 'delete', label: l.templateDelete, icon: SwIcons.trash2, destructive: true),
       ],
     );
     if (action == null || !context.mounted) return;
@@ -254,7 +253,7 @@ class _SupersetLabel extends StatelessWidget {
       padding: const EdgeInsets.only(left: SwSpace.sm, bottom: SwSpace.xs),
       child: Row(
         children: [
-          Icon(LucideIcons.link, size: 14, color: sw.colors.muted),
+          SwIcon(SwIcons.link, size: 14, color: sw.colors.muted),
           const SizedBox(width: SwSpace.xs),
           Text(label, style: sw.text.caption.copyWith(color: sw.colors.muted)),
         ],

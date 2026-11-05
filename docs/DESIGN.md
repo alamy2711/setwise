@@ -28,6 +28,49 @@ Rejected on the way: a weight stack with a pin, which read as a list icon; a slo
 could belong to any tech brand; and a tally mark, which read as a hashtag and fell apart at 16 px.
 Concept sheets are in `brand/concepts/`.
 
+## Direction v2: visual first (2026-11-05)
+
+The Phase 1 direction (a calm paper logbook, colour only on data, numbers as type) read as a text
+app. The owner asked for a modern, visual app that works at a glance mid-workout. **This section
+overrides anything below it that disagrees.** Choices made with the owner: plate orange, dark by
+default, body map plus equipment icon for every exercise, one exercise at a time while training.
+
+**Principles**
+
+1. **See, don't read.** Every exercise shows a body map with the worked muscles lit
+   (`SwBodyMap`, cropped with `focus: true` in thumbnails) and its equipment icon
+   (`SwIcons.forEquipmentKind`). Progress leads with a chart or a body heatmap, not a list.
+2. **Tap, don't type.** Steppers, chips, big buttons and last time's values accepted in one tap.
+   The keyboard appears only for numbers and for names the user chooses to give.
+3. **One thing per screen region.** Big numbers (`numberXL` / `numberL`: condensed, heavy) carry
+   the answer. Captions and help text are the exception: at most one short line, and none where
+   the visual explains itself.
+4. **Everything near the thumb.** The main action is a full-width plate-orange button at the
+   bottom of the screen. Secondary actions sit in a sheet behind `…`.
+5. **Defaults over settings.** Add a setting only when a default can't serve most people.
+
+**Colour.** Plate orange `#FF6A33` on graphite (dark, default) and `#C2320A` on light grey. The
+accent now fills the main action as well as data: ticked sets, records, today's values, the chart
+line. Neutrals are cool graphite. All text pairs still pass 4.5:1 (`test/core/design_system/
+tokens_test.dart`).
+
+**Type.** Archivo stays. Figures and titles use its condensed widths (75–88) at 760–850 weight:
+`numberXL` 44, `numberL` 28, `title` 30. Body text is unchanged.
+
+**Shape.** Cards 22, controls 14, sheets 28, buttons 56 tall and pill-shaped where they stand
+alone.
+
+**Icons.** Hugeicons stroke rounded everywhere (`SwIcons`, `SwIcon`); no other icon set. Gym
+things hugeicons lacks are drawn in its style (24 grid, 1.5 stroke, round caps and joins): barbell,
+EZ bar, Smith machine, bands, pull-up bar, weight stack, plate, drop set, superset, rest timer,
+backspace. New ones go in `lib/core/design_system/icons/sw_icons.dart` in the same format.
+
+**Body map.** Anatomy art by Ryan Graves (CC BY 4.0, via `flutter_body_atlas`), parsed once and
+painted in theme colours (`lib/core/design_system/body/`). The 17 dataset muscles map onto its
+paths; the art has no erector spinae, so the lower back lights the back-view oblique beside it.
+
+What follows is the Phase 1 record, kept for its reasoning; v2 wins where they differ.
+
 ## Colour
 
 One ground, one ink, one accent. The accent is **plate blue**, and it goes on data: today's values,

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/setwise_theme.dart';
 import '../tokens/metrics.dart';
 import 'pressable.dart';
+import '../icons/sw_icons.dart';
 
 enum SwButtonVariant {
   /// The one main action on a screen. Ink fill.
@@ -40,7 +41,7 @@ class SwButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final SwButtonVariant variant;
   final SwButtonSize size;
-  final IconData? icon;
+  final SwIconData? icon;
   final bool expand;
   final bool loading;
 
@@ -71,7 +72,7 @@ class SwButton extends StatelessWidget {
             child: CircularProgressIndicator(strokeWidth: 2, color: fg),
           )
         else if (icon != null)
-          Icon(icon, size: SwSize.icon, color: fg),
+          SwIcon(icon, size: SwSize.icon, color: fg),
         if (loading || icon != null) const SizedBox(width: SwSpace.sm),
         Flexible(child: Text(label, style: textStyle, overflow: TextOverflow.ellipsis, maxLines: 1)),
       ],
@@ -119,7 +120,7 @@ class SwIconButton extends StatelessWidget {
     this.size = SwSize.touch,
   });
 
-  final IconData icon;
+  final SwIconData icon;
   final String semanticLabel;
   final VoidCallback? onPressed;
   final bool filled;
@@ -148,7 +149,7 @@ class SwIconButton extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child: Icon(
+              child: SwIcon(
                 icon,
                 size: SwSize.icon,
                 color: onPressed == null ? c.faint : (color ?? c.ink),

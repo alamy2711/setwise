@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
@@ -24,7 +23,7 @@ class TrainTemplatesSection extends ConsumerWidget {
     final sw = context.sw;
     final templates = ref.watch(templatesProvider(false));
     final now = ref.watch(clockProvider).now();
-    final chevron = Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint);
+    final chevron = SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint);
 
     final Widget body = switch (templates) {
       AsyncData(value: final list) when list.isEmpty => SwListRow(
@@ -41,7 +40,7 @@ class TrainTemplatesSection extends ConsumerWidget {
                 subtitle: templateMeta(list[i], now, l, short: true),
                 padding: const EdgeInsets.fromLTRB(SwSpace.lg, SwSpace.md, SwSpace.xs, SwSpace.md),
                 trailing: SwIconButton(
-                  icon: LucideIcons.play,
+                  icon: SwIcons.play,
                   semanticLabel: l.templateStartNamed(list[i].name),
                   onPressed: () => startFromTemplate(context, ref, id: list[i].id, name: list[i].name),
                 ),

@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme/setwise_theme.dart';
 import '../tokens/metrics.dart';
 import 'button.dart';
 import 'pressable.dart';
+import '../icons/sw_icons.dart';
 
 /// Opens a Setwise bottom sheet. Uses the framework's modal route (drag-to-dismiss, back handling,
 /// accessibility) with Setwise styling.
@@ -303,8 +303,8 @@ class _ToastViewState extends State<_ToastView> with SingleTickerProviderStateMi
                 child: Row(
                   children: [
                     if (dot != null) ...[
-                      Icon(
-                        widget.tone == SwToastTone.positive ? LucideIcons.check : LucideIcons.circleAlert,
+                      SwIcon(
+                        widget.tone == SwToastTone.positive ? SwIcons.check : SwIcons.circleAlert,
                         size: SwSize.iconSmall,
                         color: dot,
                       ),
