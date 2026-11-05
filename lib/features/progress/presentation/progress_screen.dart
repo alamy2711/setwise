@@ -8,15 +8,17 @@ import '../../../core/design_system/design_system.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/utils/text_normalize.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../body/presentation/body_view.dart';
 import '../../workout/presentation/workout_format.dart';
 import '../application/progress_providers.dart';
 import '../domain/analytics.dart';
 import 'overview_view.dart';
 
-enum _Tab { overview, exercises }
+enum _Tab { overview, exercises, body }
 
-/// Progress tab: an overview of a period (totals, consistency, muscles, records) and the list of
-/// exercises you've logged, each opening its own progress.
+/// Progress tab: an overview of a period (totals, consistency, muscles, records), the list of
+/// exercises you've logged, each opening its own progress, and the body (measurements, photos,
+/// recovery).
 class ProgressScreen extends ConsumerStatefulWidget {
   const ProgressScreen({super.key});
 
@@ -37,7 +39,24 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
     return SwScrollPage(
       title: l.progressTitle,
       slivers: [
-        if (hasHistory == false)
+        SliverToBoxAdapter(
+          child: SwGutter(
+            top: SwSpace.sm,
+            child: SwSegmented<_Tab>(
+              segments: [
+                (_Tab.overview, l.progressOverview),
+                (_Tab.exercises, l.progressExercises),
+                (_Tab.body, l.bodySegment),
+              ],
+              value: _tab,
+              onChanged: (t) => setState(() => _tab = t),
+            ),
+          ),
+        ),
+        // Body works from day one; the workout views explain themselves until there's history.
+        if (_tab == _Tab.body)
+          const BodySlivers()
+        else if (hasHistory == false)
           SliverToBoxAdapter(
             child: SwGutter(
               top: SwSpace.lg,
@@ -47,22 +66,10 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
               ),
             ),
           )
-        else ...[
-          SliverToBoxAdapter(
-            child: SwGutter(
-              top: SwSpace.sm,
-              child: SwSegmented<_Tab>(
-                segments: [(_Tab.overview, l.progressOverview), (_Tab.exercises, l.progressExercises)],
-                value: _tab,
-                onChanged: (t) => setState(() => _tab = t),
-              ),
-            ),
-          ),
-          if (_tab == _Tab.overview)
-            const OverviewSlivers()
-          else
-            ..._exercises(context, l, trained),
-        ],
+        else if (_tab == _Tab.overview)
+          const OverviewSlivers()
+        else
+          ..._exercises(context, l, trained),
       ],
     );
   }

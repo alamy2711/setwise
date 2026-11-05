@@ -1159,5 +1159,340 @@
   "noteOpenHistory": "Open history",
   "noteWorkoutsEmpty": "Notes you write on a finished workout show here.",
   "noteExerciseEmpty": "Pinned notes show while you log this exercise.",
-  "noteMachineEmpty": "Pinned notes show while you log on this machine."
+  "noteMachineEmpty": "Pinned notes show while you log on this machine.",
+  "bodySegment": "Body",
+  "bodyMeasurementsTitle": "Measurements",
+  "bodyLog": "Log",
+  "bodyLogType": "Log {name}",
+  "@bodyLogType": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyLogTitle": "Log a measurement",
+  "bodyEditReadingTitle": "Edit reading",
+  "bodyFieldType": "Measurement",
+  "bodyFieldValue": "Value",
+  "bodyFieldDate": "Date",
+  "bodyFieldNote": "Note",
+  "bodyNoteHint": "Optional",
+  "bodyNoValue": "—",
+  "bodyNoValueLabel": "Not set",
+  "bodyNoReadings": "No readings yet",
+  "bodyNoChange": "No change",
+  "bodyChangeSincePrevious": "{change} since the reading before",
+  "@bodyChangeSincePrevious": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyRowSemantics": "{name}: {value}, {date}",
+  "@bodyRowSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyRowSemanticsChange": "{name}: {value}, {change} since the reading before, {date}",
+  "@bodyRowSemanticsChange": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyRowSemanticsEmpty": "{name}: no readings yet",
+  "@bodyRowSemanticsEmpty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyReadingsTitle": "Readings",
+  "bodyReadingOptions": "edit or delete",
+  "bodyReadingDeleted": "Reading deleted",
+  "bodyMeasurementEmpty": "No readings yet. Log one to start the line.",
+  "bodyMeasurementOnePoint": "One reading so far. The line starts with the next.",
+  "bodyChartSemantics": "{name} over time: {count, plural, =1{1 reading} other{{count} readings}} from {first} to {last}. Latest {latest}.",
+  "@bodyChartSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "latest": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyTypeMissing": "This measurement type no longer exists.",
+  "bodyTypeBodyWeight": "Body weight",
+  "bodyTypeBodyFat": "Body fat",
+  "bodyTypeWaist": "Waist",
+  "bodyTypeChest": "Chest",
+  "bodyTypeHips": "Hips",
+  "bodyTypeArms": "Arms",
+  "bodyTypeThighs": "Thighs",
+  "bodyKindMass": "Weight",
+  "bodyKindLength": "Length",
+  "bodyKindPercent": "Percent",
+  "bodyTypesTitle": "Measurement types",
+  "bodyTypesHelp": "Archived types are hidden from Body. Their readings are kept.",
+  "bodyTypeAdd": "Add type",
+  "bodyTypeNewTitle": "New measurement type",
+  "bodyTypeRename": "Rename",
+  "bodyTypeRenameTitle": "Rename type",
+  "bodyTypeNameLabel": "Name",
+  "bodyTypeNameRequired": "Give it a name.",
+  "bodyTypeKindLabel": "Measures",
+  "bodyTypeMoveUp": "Move up",
+  "bodyTypeMoveDown": "Move down",
+  "bodyTypeBuiltIn": "Built in",
+  "bodyTypeArchived": "Archived",
+  "bodyTypeDeleteTitle": "Delete {name}?",
+  "@bodyTypeDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyTypeDeleteMessage": "Only a type with no readings can be deleted.",
+  "bodyTypeInUseTitle": "{name} has readings",
+  "@bodyTypeInUseTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyTypeInUseMessage": "Archive it instead: it leaves Body and its readings are kept.",
+  "bodyLengthUnit": "Length",
+  "bodyLengthUnitHelp": "For body measurements such as waist and arms. Body weight follows the default unit.",
+  "bodyUnitCm": "cm",
+  "bodyUnitIn": "in",
+  "photoSectionTitle": "Photos",
+  "photoAll": "All photos",
+  "photoAdd": "Add photo",
+  "photoCompare": "Compare",
+  "photoEmpty": "Progress photos stay on this phone and go into your backups.",
+  "photoSourceTitle": "Add a photo",
+  "photoSourceCamera": "Take a photo",
+  "photoSourceGallery": "Choose from gallery",
+  "photoAddFailed": "The photo couldn't be added.",
+  "photoUnavailable": "Photos can't be stored on this device.",
+  "photoMissing": "The photo file is missing",
+  "photoSemantics": "Photo, {date}",
+  "@photoSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "photoSemanticsPose": "Photo, {date}, {pose}",
+  "@photoSemanticsPose": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "pose": {
+        "type": "String"
+      }
+    }
+  },
+  "photoTitle": "Photo",
+  "photoNotFound": "This photo was deleted.",
+  "photoPose": "Pose",
+  "photoPoseFront": "Front",
+  "photoPoseSide": "Side",
+  "photoPoseBack": "Back",
+  "photoPoseOther": "Other",
+  "photoNote": "Note",
+  "photoNoteHint": "Add a note",
+  "photoDelete": "Delete photo",
+  "photoDeleteTitle": "Delete this photo?",
+  "photoDeleteMessage": "It is removed from this phone. Backups made before keep it.",
+  "photoDeleted": "Photo deleted",
+  "photoCompareTitle": "Compare",
+  "photoCompareNeedTwo": "Add at least two photos to compare them.",
+  "photoCompareBefore": "Before",
+  "photoCompareAfter": "After",
+  "photoCompareSideBySide": "Side by side",
+  "photoCompareSlider": "Slider",
+  "photoWeeksApart": "{count, plural, =1{1 week apart} other{{count} weeks apart}}",
+  "@photoWeeksApart": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoDaysApart": "{count, plural, =0{Same day} =1{1 day apart} other{{count} days apart}}",
+  "@photoDaysApart": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoDividerLabel": "Comparison divider",
+  "photoDividerValue": "{percent} before",
+  "@photoDividerValue": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinToday": "Today",
+  "checkinPrompt": "How do you feel today?",
+  "checkinAction": "Check in",
+  "checkinEditToday": "Edit today's check-in",
+  "checkinTodaySemantics": "Today's check-in: {summary}. Edit",
+  "@checkinTodaySemantics": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinSheetTitle": "Check-in, {day}",
+  "@checkinSheetTitle": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinSleep": "Sleep",
+  "checkinSleepPadTitle": "Hours slept",
+  "checkinHoursUnit": "h",
+  "checkinHoursValue": "{hours} h",
+  "@checkinHoursValue": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinEnergy": "Energy",
+  "checkinEnergyHelp": "From 1, drained, to 5, great.",
+  "checkinEnergy1": "Drained",
+  "checkinEnergy2": "Low",
+  "checkinEnergy3": "Okay",
+  "checkinEnergy4": "Good",
+  "checkinEnergy5": "Great",
+  "checkinEnergySemantics": "Energy {value} of 5, {label}",
+  "@checkinEnergySemantics": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinEnergyOutOf": "{value}/5",
+  "@checkinEnergyOutOf": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinRestDay": "Rest day",
+  "checkinRestDayHelp": "A day off training, planned or not.",
+  "checkinSoreness": "Soreness",
+  "checkinSorenessHelp": "Tap a muscle to step through a little, sore and very sore.",
+  "checkinSoreMild": "a little",
+  "checkinSoreSore": "sore",
+  "checkinSoreVery": "very sore",
+  "checkinMuscleLevel": "{muscle}: {level}",
+  "@checkinMuscleLevel": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinNote": "Note",
+  "checkinSummarySlept": "Slept {time}",
+  "@checkinSummarySlept": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinSummaryEnergy": "Energy {value}/5",
+  "@checkinSummaryEnergy": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "checkinSummarySore": "Sore: {muscles}",
+  "@checkinSummarySore": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinRecoveryTitle": "Recovery",
+  "checkinAll": "All check-ins",
+  "checkinListTitle": "Check-ins",
+  "checkinListEmptyTitle": "No check-ins yet",
+  "checkinListEmptyMessage": "A check-in takes a few seconds: sleep, energy and anything sore.",
+  "checkinRecentEmpty": "No check-ins in the last two weeks.",
+  "checkinSleepAverage": "Sleep, 7-day average",
+  "checkinEnergyAverage": "Energy, 7-day average",
+  "checkinSleepChartTitle": "Sleep, last 14 days",
+  "checkinSleepChartSemantics": "Sleep over the last {days} days: {nights, plural, =0{no nights logged} =1{1 night logged} other{{nights} nights logged}}.",
+  "@checkinSleepChartSemantics": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "nights": {
+        "type": "int"
+      }
+    }
+  },
+  "checkinNoSleep": "No sleep logged"
 }

@@ -3610,6 +3610,827 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pinned notes show while you log on this machine.'**
   String get noteMachineEmpty;
+
+  /// No description provided for @bodySegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get bodySegment;
+
+  /// No description provided for @bodyMeasurementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurements'**
+  String get bodyMeasurementsTitle;
+
+  /// No description provided for @bodyLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log'**
+  String get bodyLog;
+
+  /// No description provided for @bodyLogType.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {name}'**
+  String bodyLogType(String name);
+
+  /// No description provided for @bodyLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a measurement'**
+  String get bodyLogTitle;
+
+  /// No description provided for @bodyEditReadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reading'**
+  String get bodyEditReadingTitle;
+
+  /// No description provided for @bodyFieldType.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement'**
+  String get bodyFieldType;
+
+  /// No description provided for @bodyFieldValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get bodyFieldValue;
+
+  /// No description provided for @bodyFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get bodyFieldDate;
+
+  /// No description provided for @bodyFieldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get bodyFieldNote;
+
+  /// No description provided for @bodyNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get bodyNoteHint;
+
+  /// No description provided for @bodyNoValue.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get bodyNoValue;
+
+  /// No description provided for @bodyNoValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get bodyNoValueLabel;
+
+  /// No description provided for @bodyNoReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'No readings yet'**
+  String get bodyNoReadings;
+
+  /// No description provided for @bodyNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'No change'**
+  String get bodyNoChange;
+
+  /// No description provided for @bodyChangeSincePrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} since the reading before'**
+  String bodyChangeSincePrevious(String change);
+
+  /// No description provided for @bodyRowSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {value}, {date}'**
+  String bodyRowSemantics(String name, String value, String date);
+
+  /// No description provided for @bodyRowSemanticsChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {value}, {change} since the reading before, {date}'**
+  String bodyRowSemanticsChange(
+    String name,
+    String value,
+    String change,
+    String date,
+  );
+
+  /// No description provided for @bodyRowSemanticsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: no readings yet'**
+  String bodyRowSemanticsEmpty(String name);
+
+  /// No description provided for @bodyReadingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings'**
+  String get bodyReadingsTitle;
+
+  /// No description provided for @bodyReadingOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'edit or delete'**
+  String get bodyReadingOptions;
+
+  /// No description provided for @bodyReadingDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading deleted'**
+  String get bodyReadingDeleted;
+
+  /// No description provided for @bodyMeasurementEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No readings yet. Log one to start the line.'**
+  String get bodyMeasurementEmpty;
+
+  /// No description provided for @bodyMeasurementOnePoint.
+  ///
+  /// In en, this message translates to:
+  /// **'One reading so far. The line starts with the next.'**
+  String get bodyMeasurementOnePoint;
+
+  /// No description provided for @bodyChartSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} over time: {count, plural, =1{1 reading} other{{count} readings}} from {first} to {last}. Latest {latest}.'**
+  String bodyChartSemantics(
+    String name,
+    int count,
+    String first,
+    String last,
+    String latest,
+  );
+
+  /// No description provided for @bodyTypeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This measurement type no longer exists.'**
+  String get bodyTypeMissing;
+
+  /// No description provided for @bodyTypeBodyWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Body weight'**
+  String get bodyTypeBodyWeight;
+
+  /// No description provided for @bodyTypeBodyFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Body fat'**
+  String get bodyTypeBodyFat;
+
+  /// No description provided for @bodyTypeWaist.
+  ///
+  /// In en, this message translates to:
+  /// **'Waist'**
+  String get bodyTypeWaist;
+
+  /// No description provided for @bodyTypeChest.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest'**
+  String get bodyTypeChest;
+
+  /// No description provided for @bodyTypeHips.
+  ///
+  /// In en, this message translates to:
+  /// **'Hips'**
+  String get bodyTypeHips;
+
+  /// No description provided for @bodyTypeArms.
+  ///
+  /// In en, this message translates to:
+  /// **'Arms'**
+  String get bodyTypeArms;
+
+  /// No description provided for @bodyTypeThighs.
+  ///
+  /// In en, this message translates to:
+  /// **'Thighs'**
+  String get bodyTypeThighs;
+
+  /// No description provided for @bodyKindMass.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get bodyKindMass;
+
+  /// No description provided for @bodyKindLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get bodyKindLength;
+
+  /// No description provided for @bodyKindPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Percent'**
+  String get bodyKindPercent;
+
+  /// No description provided for @bodyTypesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement types'**
+  String get bodyTypesTitle;
+
+  /// No description provided for @bodyTypesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived types are hidden from Body. Their readings are kept.'**
+  String get bodyTypesHelp;
+
+  /// No description provided for @bodyTypeAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add type'**
+  String get bodyTypeAdd;
+
+  /// No description provided for @bodyTypeNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New measurement type'**
+  String get bodyTypeNewTitle;
+
+  /// No description provided for @bodyTypeRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get bodyTypeRename;
+
+  /// No description provided for @bodyTypeRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename type'**
+  String get bodyTypeRenameTitle;
+
+  /// No description provided for @bodyTypeNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get bodyTypeNameLabel;
+
+  /// No description provided for @bodyTypeNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name.'**
+  String get bodyTypeNameRequired;
+
+  /// No description provided for @bodyTypeKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Measures'**
+  String get bodyTypeKindLabel;
+
+  /// No description provided for @bodyTypeMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get bodyTypeMoveUp;
+
+  /// No description provided for @bodyTypeMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get bodyTypeMoveDown;
+
+  /// No description provided for @bodyTypeBuiltIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Built in'**
+  String get bodyTypeBuiltIn;
+
+  /// No description provided for @bodyTypeArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get bodyTypeArchived;
+
+  /// No description provided for @bodyTypeDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String bodyTypeDeleteTitle(String name);
+
+  /// No description provided for @bodyTypeDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a type with no readings can be deleted.'**
+  String get bodyTypeDeleteMessage;
+
+  /// No description provided for @bodyTypeInUseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has readings'**
+  String bodyTypeInUseTitle(String name);
+
+  /// No description provided for @bodyTypeInUseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive it instead: it leaves Body and its readings are kept.'**
+  String get bodyTypeInUseMessage;
+
+  /// No description provided for @bodyLengthUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get bodyLengthUnit;
+
+  /// No description provided for @bodyLengthUnitHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'For body measurements such as waist and arms. Body weight follows the default unit.'**
+  String get bodyLengthUnitHelp;
+
+  /// No description provided for @bodyUnitCm.
+  ///
+  /// In en, this message translates to:
+  /// **'cm'**
+  String get bodyUnitCm;
+
+  /// No description provided for @bodyUnitIn.
+  ///
+  /// In en, this message translates to:
+  /// **'in'**
+  String get bodyUnitIn;
+
+  /// No description provided for @photoSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get photoSectionTitle;
+
+  /// No description provided for @photoAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All photos'**
+  String get photoAll;
+
+  /// No description provided for @photoAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get photoAdd;
+
+  /// No description provided for @photoCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get photoCompare;
+
+  /// No description provided for @photoEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress photos stay on this phone and go into your backups.'**
+  String get photoEmpty;
+
+  /// No description provided for @photoSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get photoSourceTitle;
+
+  /// No description provided for @photoSourceCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get photoSourceCamera;
+
+  /// No description provided for @photoSourceGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get photoSourceGallery;
+
+  /// No description provided for @photoAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo couldn\'t be added.'**
+  String get photoAddFailed;
+
+  /// No description provided for @photoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos can\'t be stored on this device.'**
+  String get photoUnavailable;
+
+  /// No description provided for @photoMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo file is missing'**
+  String get photoMissing;
+
+  /// No description provided for @photoSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo, {date}'**
+  String photoSemantics(String date);
+
+  /// No description provided for @photoSemanticsPose.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo, {date}, {pose}'**
+  String photoSemanticsPose(String date, String pose);
+
+  /// No description provided for @photoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get photoTitle;
+
+  /// No description provided for @photoNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo was deleted.'**
+  String get photoNotFound;
+
+  /// No description provided for @photoPose.
+  ///
+  /// In en, this message translates to:
+  /// **'Pose'**
+  String get photoPose;
+
+  /// No description provided for @photoPoseFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Front'**
+  String get photoPoseFront;
+
+  /// No description provided for @photoPoseSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side'**
+  String get photoPoseSide;
+
+  /// No description provided for @photoPoseBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get photoPoseBack;
+
+  /// No description provided for @photoPoseOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get photoPoseOther;
+
+  /// No description provided for @photoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get photoNote;
+
+  /// No description provided for @photoNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get photoNoteHint;
+
+  /// No description provided for @photoDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo'**
+  String get photoDelete;
+
+  /// No description provided for @photoDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this photo?'**
+  String get photoDeleteTitle;
+
+  /// No description provided for @photoDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It is removed from this phone. Backups made before keep it.'**
+  String get photoDeleteMessage;
+
+  /// No description provided for @photoDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo deleted'**
+  String get photoDeleted;
+
+  /// No description provided for @photoCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get photoCompareTitle;
+
+  /// No description provided for @photoCompareNeedTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least two photos to compare them.'**
+  String get photoCompareNeedTwo;
+
+  /// No description provided for @photoCompareBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get photoCompareBefore;
+
+  /// No description provided for @photoCompareAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get photoCompareAfter;
+
+  /// No description provided for @photoCompareSideBySide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side by side'**
+  String get photoCompareSideBySide;
+
+  /// No description provided for @photoCompareSlider.
+  ///
+  /// In en, this message translates to:
+  /// **'Slider'**
+  String get photoCompareSlider;
+
+  /// No description provided for @photoWeeksApart.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 week apart} other{{count} weeks apart}}'**
+  String photoWeeksApart(int count);
+
+  /// No description provided for @photoDaysApart.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Same day} =1{1 day apart} other{{count} days apart}}'**
+  String photoDaysApart(int count);
+
+  /// No description provided for @photoDividerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison divider'**
+  String get photoDividerLabel;
+
+  /// No description provided for @photoDividerValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} before'**
+  String photoDividerValue(String percent);
+
+  /// No description provided for @checkinToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get checkinToday;
+
+  /// No description provided for @checkinPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel today?'**
+  String get checkinPrompt;
+
+  /// No description provided for @checkinAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get checkinAction;
+
+  /// No description provided for @checkinEditToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit today\'s check-in'**
+  String get checkinEditToday;
+
+  /// No description provided for @checkinTodaySemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s check-in: {summary}. Edit'**
+  String checkinTodaySemantics(String summary);
+
+  /// No description provided for @checkinSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in, {day}'**
+  String checkinSheetTitle(String day);
+
+  /// No description provided for @checkinSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get checkinSleep;
+
+  /// No description provided for @checkinSleepPadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours slept'**
+  String get checkinSleepPadTitle;
+
+  /// No description provided for @checkinHoursUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get checkinHoursUnit;
+
+  /// No description provided for @checkinHoursValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String checkinHoursValue(String hours);
+
+  /// No description provided for @checkinEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get checkinEnergy;
+
+  /// No description provided for @checkinEnergyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'From 1, drained, to 5, great.'**
+  String get checkinEnergyHelp;
+
+  /// No description provided for @checkinEnergy1.
+  ///
+  /// In en, this message translates to:
+  /// **'Drained'**
+  String get checkinEnergy1;
+
+  /// No description provided for @checkinEnergy2.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get checkinEnergy2;
+
+  /// No description provided for @checkinEnergy3.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get checkinEnergy3;
+
+  /// No description provided for @checkinEnergy4.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get checkinEnergy4;
+
+  /// No description provided for @checkinEnergy5.
+  ///
+  /// In en, this message translates to:
+  /// **'Great'**
+  String get checkinEnergy5;
+
+  /// No description provided for @checkinEnergySemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy {value} of 5, {label}'**
+  String checkinEnergySemantics(int value, String label);
+
+  /// No description provided for @checkinEnergyOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}/5'**
+  String checkinEnergyOutOf(String value);
+
+  /// No description provided for @checkinRestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest day'**
+  String get checkinRestDay;
+
+  /// No description provided for @checkinRestDayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A day off training, planned or not.'**
+  String get checkinRestDayHelp;
+
+  /// No description provided for @checkinSoreness.
+  ///
+  /// In en, this message translates to:
+  /// **'Soreness'**
+  String get checkinSoreness;
+
+  /// No description provided for @checkinSorenessHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a muscle to step through a little, sore and very sore.'**
+  String get checkinSorenessHelp;
+
+  /// No description provided for @checkinSoreMild.
+  ///
+  /// In en, this message translates to:
+  /// **'a little'**
+  String get checkinSoreMild;
+
+  /// No description provided for @checkinSoreSore.
+  ///
+  /// In en, this message translates to:
+  /// **'sore'**
+  String get checkinSoreSore;
+
+  /// No description provided for @checkinSoreVery.
+  ///
+  /// In en, this message translates to:
+  /// **'very sore'**
+  String get checkinSoreVery;
+
+  /// No description provided for @checkinMuscleLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{muscle}: {level}'**
+  String checkinMuscleLevel(String muscle, String level);
+
+  /// No description provided for @checkinNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get checkinNote;
+
+  /// No description provided for @checkinSummarySlept.
+  ///
+  /// In en, this message translates to:
+  /// **'Slept {time}'**
+  String checkinSummarySlept(String time);
+
+  /// No description provided for @checkinSummaryEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy {value}/5'**
+  String checkinSummaryEnergy(int value);
+
+  /// No description provided for @checkinSummarySore.
+  ///
+  /// In en, this message translates to:
+  /// **'Sore: {muscles}'**
+  String checkinSummarySore(String muscles);
+
+  /// No description provided for @checkinRecoveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery'**
+  String get checkinRecoveryTitle;
+
+  /// No description provided for @checkinAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All check-ins'**
+  String get checkinAll;
+
+  /// No description provided for @checkinListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-ins'**
+  String get checkinListTitle;
+
+  /// No description provided for @checkinListEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No check-ins yet'**
+  String get checkinListEmptyTitle;
+
+  /// No description provided for @checkinListEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A check-in takes a few seconds: sleep, energy and anything sore.'**
+  String get checkinListEmptyMessage;
+
+  /// No description provided for @checkinRecentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No check-ins in the last two weeks.'**
+  String get checkinRecentEmpty;
+
+  /// No description provided for @checkinSleepAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep, 7-day average'**
+  String get checkinSleepAverage;
+
+  /// No description provided for @checkinEnergyAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy, 7-day average'**
+  String get checkinEnergyAverage;
+
+  /// No description provided for @checkinSleepChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep, last 14 days'**
+  String get checkinSleepChartTitle;
+
+  /// No description provided for @checkinSleepChartSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep over the last {days} days: {nights, plural, =0{no nights logged} =1{1 night logged} other{{nights} nights logged}}.'**
+  String checkinSleepChartSemantics(int days, int nights);
+
+  /// No description provided for @checkinNoSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'No sleep logged'**
+  String get checkinNoSleep;
 }
 
 class _AppLocalizationsDelegate

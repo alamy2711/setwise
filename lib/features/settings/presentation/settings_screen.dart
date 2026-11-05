@@ -12,6 +12,7 @@ import '../../../core/units/number_format.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../backup/application/backup_providers.dart';
 import '../../backup/domain/backup.dart';
+import '../../body/domain/body.dart';
 import '../../progress/domain/e1rm.dart';
 import '../../progress/presentation/progress_format.dart';
 import '../domain/settings.dart';
@@ -185,6 +186,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ),
               const SizedBox(height: SwSpace.sm),
               Text(l.settingsDefaultUnitHelp, style: sw.text.caption.copyWith(color: sw.colors.muted)),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(SwSpace.lg, SwSpace.md, SwSpace.lg, SwSpace.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.bodyLengthUnit, style: sw.text.subheading),
+              const SizedBox(height: SwSpace.sm),
+              SwSegmented<LengthUnit>(
+                segments: [(LengthUnit.cm, l.bodyUnitCm), (LengthUnit.inch, l.bodyUnitIn)],
+                value: s.lengthUnit,
+                onChanged: (u) => _repo.set(SettingsKeys.lengthUnit, u.dbValue),
+              ),
+              const SizedBox(height: SwSpace.sm),
+              Text(l.bodyLengthUnitHelp, style: sw.text.caption.copyWith(color: sw.colors.muted)),
             ],
           ),
         ),

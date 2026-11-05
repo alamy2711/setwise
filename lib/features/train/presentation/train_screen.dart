@@ -13,6 +13,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/application/exercise_providers.dart';
 import '../../exercises/domain/exercise.dart';
 import '../../history/presentation/history_screen.dart';
+import '../../recovery/presentation/today_card.dart';
 import '../../templates/presentation/train_templates_section.dart';
 import '../../workout/application/workout_actions.dart';
 import '../../workout/application/workout_providers.dart';
@@ -74,6 +75,7 @@ class TrainScreen extends ConsumerWidget {
           ),
         ),
         const SliverToBoxAdapter(child: TrainTemplatesSection()),
+        const SliverToBoxAdapter(child: RecoveryTodayCard()),
         if (pinnedExercises.isNotEmpty) ...[
           SliverToBoxAdapter(child: SwSectionHeader(title: l.trainPinned)),
           SliverToBoxAdapter(

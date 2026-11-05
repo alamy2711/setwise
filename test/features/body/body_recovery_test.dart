@@ -202,6 +202,22 @@ void main() {
       await b.cancel();
     });
 
+    test('a watched day sees saves while another repository watches other tables', () async {
+      // The workout repository's trigger query; Drift would share a stream with identical SQL.
+      final other = db.customSelect('SELECT 1', readsFrom: {db.workoutSessions}).watch().listen((_) {});
+      addTearDown(other.cancel);
+      final today = dayKey(clock.now());
+      final seen = <int?>[];
+      final sub = recovery.watchDay(today).listen((c) => seen.add(c?.energy));
+      addTearDown(sub.cancel);
+      await pumpEventQueue();
+      await recovery.save(DailyCheckin(day: today, energy: 3));
+      await pumpEventQueue();
+      await recovery.save(DailyCheckin(day: today, energy: 4, soreness: const {'chest': SorenessLevel.mild}));
+      await pumpEventQueue();
+      expect(seen, [null, 3, 4]);
+    });
+
     test('day keys follow the local calendar', () {
       expect(dayKey(DateTime(2026, 3, 2, 23, 59)), '2026-03-02');
       expect(dayFromKey('2026-03-02'), DateTime(2026, 3, 2));

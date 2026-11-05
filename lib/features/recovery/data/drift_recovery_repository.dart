@@ -36,6 +36,9 @@ class DriftRecoveryRepository implements RecoveryRepository {
     ];
   }
 
+  /// Re-reads on any change to the two tables. The trigger query has SQL of its own: Drift shares
+  /// stream queries by SQL text and variables, not by `readsFrom`, so a bare `SELECT 1` would
+  /// join another repository's stream and only fire on that one's tables.
   Stream<List<DailyCheckin>> _watch(String where, List<Variable> args) => _db
       // Its own SQL text: Drift shares streams by SQL and variables, ignoring readsFrom.
       .customSelect('SELECT 1 AS recovery_tables', readsFrom: {_db.dailyCheckins, _db.sorenessEntries})

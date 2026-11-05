@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:setwise/app/app.dart';
@@ -23,7 +24,12 @@ class LibraryHarness {
 
   GoRouter get router => container.read(routerProvider);
 
-  static Future<LibraryHarness> pump(WidgetTester tester, {String location = Routes.library}) async {
+  /// [overrides] add to the database and clock, e.g. a temporary photo store or a fake picker.
+  static Future<LibraryHarness> pump(
+    WidgetTester tester, {
+    String location = Routes.library,
+    List<Override> overrides = const [],
+  }) async {
     tester.view.physicalSize = const Size(1200, 2700);
     tester.view.devicePixelRatio = 3;
     final db = (await tester.runAsync(() => seededDb()))!;
@@ -31,6 +37,7 @@ class LibraryHarness {
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(testClock()),
+        ...overrides,
       ],
     );
     await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const SetwiseApp()));
