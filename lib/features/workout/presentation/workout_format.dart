@@ -100,6 +100,12 @@ String formatShortDate(DateTime d, DateTime now, AppLocalizations l) {
   return d.year == now.year ? DateFormat('d MMM', l.localeName).format(d) : DateFormat('d MMM y', l.localeName).format(d);
 }
 
+/// [formatShortDate] at the start of a line: "Today", not "today".
+String formatShortDateStart(DateTime d, DateTime now, AppLocalizations l) {
+  final s = formatShortDate(d, now, l);
+  return s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+}
+
 String formatTime(DateTime t, AppLocalizations l) => DateFormat.jm(l.localeName).format(t);
 
 String formatVolume(double kg, AppLocalizations l) =>

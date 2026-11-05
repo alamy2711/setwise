@@ -76,7 +76,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       ));
     } else if (before != null && after != null) {
       String caption(ProgressPhoto p) =>
-          [formatShortDate(p.takenAt, now, l), if (p.pose != null) p.pose!.label(l)].join(' · ');
+          [formatShortDateStart(p.takenAt, now, l), if (p.pose != null) p.pose!.label(l)].join(' · ');
       slivers.addAll([
         SliverToBoxAdapter(
           child: SwGutter(

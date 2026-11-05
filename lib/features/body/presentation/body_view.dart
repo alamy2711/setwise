@@ -137,7 +137,7 @@ class MeasurementSummaryRow extends StatelessWidget {
     final latest = summary.latest;
     final value = latest == null ? l.bodyNoValue : formatMeasurement(latest.value, t.kind, units);
     final change = formatMeasurementChange(summary.change, t.kind, units, l);
-    final date = latest == null ? l.bodyNoReadings : formatShortDate(latest.measuredAt, now, l);
+    final date = latest == null ? l.bodyNoReadings : formatShortDateStart(latest.measuredAt, now, l);
     final semantics = latest == null
         ? l.bodyRowSemanticsEmpty(name)
         : change == null

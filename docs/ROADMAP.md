@@ -1,6 +1,6 @@
 # Setwise — Implementation roadmap
 
-Status: Phases 0–1 done; Phases 2 and 3 built and in review (see their status blocks). Last
+Status: Phases 0–1 done; Phases 2, 3 and 4 built and in review (see their status blocks). Last
 updated 2026-11-05.
 
 Each phase ends with a report: what was built, files and modules, dependencies added, tests run,
@@ -208,6 +208,73 @@ values. 173+ tests.
 Templates (folders, duplicate, start from, save as), collections, tags, custom sorting, body
 measurements and charts, progress photos with before/after comparison, notes (general, exercise,
 machine, session), recovery check-ins (sleep, energy, soreness, rest days).
+
+**Status (2026-11-05):** built against the real database. Schema v2 adds 14 tables through an
+additive migration (D15–D19). On the Pixel 6 emulator, the migration ran on the 5-year v1
+database and made its safety copy. I then walked through: save a workout as a template, start
+from it (last time's values appear as ghosts), a pinned exercise note on the workout card, a body
+weight reading, a camera photo, and a check-in summarised on Train. 322 tests, plus
+`test/performance/personal_perf_test.dart` (every Phase 4 query is under 10 ms at 5 years on the
+dev machine).
+
+- ✅ Templates (`/templates`, `/template/:id`):
+  - folders, with move up/down for folders and templates;
+  - duplicate, archive, delete (logged workouts keep everything and only lose the link);
+  - an editor with machines, set types, optional targets per tracking type, rest, notes and
+    supersets.
+  - Start workout copies everything in one transaction. Targets arrive entered but unticked; sets
+    without targets fill from last time. With a workout in progress, it offers to resume it (D12).
+  - Save as template from the active workout and from a finished one, optionally with today's
+    values as targets.
+  - Train lists up to 5 templates, each with a start button.
+- ✅ Collections: a Library segment and `/collection/:id`, with ordered exercises, add, move,
+  remove with undo, rename and delete. Membership is also editable from the exercise page.
+- ✅ Tags: on the exercise page, as a library filter ("any of"), and managed at `/tags`. Names are
+  unique ignoring case.
+- ✅ Custom sorting: the library orders by name, recently used or most used (all time), saved as a
+  setting. Search keeps relevance order. Templates, folders, collections, collection items and
+  measurement types are user-ordered.
+- ✅ Body measurements:
+  - seven built-in types plus custom ones (add, rename, archive, reorder, delete when unused);
+  - stored in kg / cm / % (D16) and shown in the default unit, with a new cm/in setting;
+  - logging with a date and note, a chart per type, and edit or delete with undo;
+  - changes are shown without good/bad colour.
+- ✅ Progress photos (D17):
+  - camera or gallery, resized to 2048 px, copied into private storage;
+  - pose, note, a grid and a viewer;
+  - comparison side by side or with a slider (the slider works with keyboard and TalkBack);
+  - included in backups, which are now streamed to and from disk. A restore swaps the photos in
+    only after the data commits.
+- ✅ Notes (D18):
+  - a notebook (`/notes`, from Train) with general, exercise and machine notes, pinning, and
+    delete with undo, plus a Workouts filter that reads workout notes;
+  - Notes sections on the exercise and machine pages;
+  - pinned notes show on the workout card.
+  - The machine's old free-text field is now called "Description".
+- ✅ Recovery check-ins: one per local day, with sleep, energy 1–5, a rest day, soreness per
+  muscle (a little / sore / very sore) and a note. They are summarised on Train, shown in Progress
+  → Body (14-day sleep bars, 7-day averages) and listed at `/recovery`. The Body segment works with
+  no workouts.
+- ✅ Fixed along the way:
+  - Drift shares stream queries that have the same SQL text, whatever `readsFrom` says, so the
+    workout, recovery and template watchers could miss each other's updates. Each now has its own
+    SQL, with regression tests.
+  - `editTextSheet` disposed its text controller while the sheet was still closing.
+- ⏳ Open items:
+  - Removing an exercise from a template asks for confirmation but has no undo.
+  - Reordering is by Move up/down everywhere; there is no drag-and-drop yet.
+  - Template targets are one rep count, not a range (DATABASE.md, Templates).
+  - Sleep is entered as decimal hours on the keypad (7.5), shown as 7:30.
+  - Photos:
+    - If Android kills the app while the camera is open, the photo is lost and the user has to
+      take it again (image_picker's lost-data recovery isn't wired).
+    - The picker's cache copy isn't deleted.
+    - Orphaned photo files are reported only once Data health exists (Phase 6).
+  - Search history (DATABASE.md) is not built.
+  - Checked on the emulator only, where the camera is a virtual scene. Not yet checked on a real
+    phone.
+  - Golden tests, a manual TalkBack pass and a 200% font-scale pass are still pending, as in
+    earlier phases.
 
 ## Phase 5 — Advanced
 

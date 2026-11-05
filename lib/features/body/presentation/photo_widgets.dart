@@ -18,7 +18,7 @@ import '../domain/photo_picker.dart';
 
 /// "Photo, 2 Mar, front" for screen readers.
 String photoSemantics(ProgressPhoto p, DateTime now, AppLocalizations l) {
-  final date = formatShortDate(p.takenAt, now, l);
+  final date = formatShortDateStart(p.takenAt, now, l);
   return p.pose == null ? l.photoSemantics(date) : l.photoSemanticsPose(date, p.pose!.label(l));
 }
 
@@ -217,7 +217,7 @@ class _Captioned extends ConsumerWidget {
         const SizedBox(height: SwSpace.xs),
         ExcludeSemantics(
           child: Text(
-            [formatShortDate(photo.takenAt, now, l), if (photo.pose != null) photo.pose!.label(l)].join(' · '),
+            [formatShortDateStart(photo.takenAt, now, l), if (photo.pose != null) photo.pose!.label(l)].join(' · '),
             style: sw.text.caption.copyWith(color: sw.colors.muted),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
