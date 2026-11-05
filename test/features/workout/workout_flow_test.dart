@@ -90,7 +90,7 @@ void main() {
     });
     await frames(tester);
 
-    expect(find.text('Workout in progress'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^Resume, ')), findsOneWidget, reason: 'Start became Resume');
     expect(find.text('Legs'), findsOneWidget, reason: 'untitled workouts are named after what was trained');
     await tap(tester, find.text('Resume'));
     expect(find.text('Squat'), findsOneWidget);

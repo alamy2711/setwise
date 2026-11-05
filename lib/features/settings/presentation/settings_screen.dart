@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
+import '../../../core/design_system/components/home_components.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/notifications/notification_permission.dart';
 import '../../../core/units/load.dart';
@@ -164,157 +165,205 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   List<Widget> _sections(AppLocalizations l, SetwiseTheme sw, Settings s) {
-    Widget value(String text) => Text(text, style: sw.text.numberM.copyWith(color: sw.colors.muted));
-    Widget chevron() => SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint);
-    Widget busyOr(_Busy which, Widget other) => _busy == which
-        ? SizedBox.square(
-            dimension: SwSize.icon,
-            child: CircularProgressIndicator(strokeWidth: 2, color: sw.colors.ink),
-          )
-        : other;
+    final c = sw.colors;
+    Widget chevron() => SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: c.faint);
+    Widget segments<T>(List<(T, String)> options, T value, ValueChanged<T> onChanged, {double width = 124}) =>
+        SizedBox(width: width, child: SwSegmented<T>(segments: options, value: value, onChanged: onChanged));
+    Widget increment(LoadUnit unit, double value) {
+      final step = unit == LoadUnit.kg ? 0.25 : 0.5;
+      final label = unit == LoadUnit.kg ? l.unitKg : l.unitLb;
+      return HomeStepper(
+        value: formatLogNumber(value),
+        unit: label,
+        label: unit == LoadUnit.kg ? l.settingsIncrementKg : l.settingsIncrementLb,
+        decreaseLabel: l.actionDecrease,
+        increaseLabel: l.actionIncrease,
+        compact: true,
+        valueWidth: 72,
+        canDecrease: value > step,
+        canIncrease: value < 100,
+        onStep: (d) => _repo.set(
+          unit == LoadUnit.kg ? SettingsKeys.incrementKg : SettingsKeys.incrementLb,
+          stepValue(value, step, direction: d, min: step, max: 100),
+        ),
+        onTapValue: () => _editIncrement(l, unit, value),
+      );
+    }
 
     return [
-      SettingsGroup(title: l.settingsUnitsSection, children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(SwSpace.lg, SwSpace.md, SwSpace.lg, SwSpace.xs),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l.settingsDefaultUnit, style: sw.text.subheading),
-              const SizedBox(height: SwSpace.sm),
-              SwSegmented<LoadUnit>(
-                segments: [(LoadUnit.kg, l.unitKg), (LoadUnit.lb, l.unitLb)],
-                value: s.defaultUnit,
-                onChanged: (u) => _repo.set(SettingsKeys.defaultUnit, u.dbValue),
-              ),
-              const SizedBox(height: SwSpace.sm),
-              Text(l.settingsDefaultUnitHelp, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-            ],
+      SettingsGroup(title: l.settingsUnitsSection, icon: HomeIcons.scale, children: [
+        SettingsControlRow(
+          title: l.settingsDefaultUnit,
+          control: segments<LoadUnit>(
+            [(LoadUnit.kg, l.unitKg), (LoadUnit.lb, l.unitLb)],
+            s.defaultUnit,
+            (u) => _repo.set(SettingsKeys.defaultUnit, u.dbValue),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(SwSpace.lg, SwSpace.md, SwSpace.lg, SwSpace.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l.bodyLengthUnit, style: sw.text.subheading),
-              const SizedBox(height: SwSpace.sm),
-              SwSegmented<LengthUnit>(
-                segments: [(LengthUnit.cm, l.bodyUnitCm), (LengthUnit.inch, l.bodyUnitIn)],
-                value: s.lengthUnit,
-                onChanged: (u) => _repo.set(SettingsKeys.lengthUnit, u.dbValue),
-              ),
-              const SizedBox(height: SwSpace.sm),
-              Text(l.bodyLengthUnitHelp, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-            ],
+        SettingsControlRow(
+          title: l.bodyLengthUnit,
+          control: segments<LengthUnit>(
+            [(LengthUnit.cm, l.bodyUnitCm), (LengthUnit.inch, l.bodyUnitIn)],
+            s.lengthUnit,
+            (u) => _repo.set(SettingsKeys.lengthUnit, u.dbValue),
           ),
         ),
-        SwListRow(
-          title: l.settingsIncrementKg,
-          subtitle: l.settingsIncrementHelp,
-          trailing: value('${formatLogNumber(s.incrementKg)} ${l.unitKg}'),
-          onTap: () => _editIncrement(l, LoadUnit.kg, s.incrementKg),
-        ),
-        SwListRow(
-          title: l.settingsIncrementLb,
-          trailing: value('${formatLogNumber(s.incrementLb)} ${l.unitLb}'),
-          onTap: () => _editIncrement(l, LoadUnit.lb, s.incrementLb),
-        ),
+        SettingsControlRow(title: l.settingsIncrementKg, control: increment(LoadUnit.kg, s.incrementKg)),
+        SettingsControlRow(title: l.settingsIncrementLb, control: increment(LoadUnit.lb, s.incrementLb)),
       ]),
-      SettingsGroup(title: l.settingsRestSection, children: [
-        SwListRow(
+      SettingsGroup(title: l.settingsRestSection, icon: SwIcons.restTimer, children: [
+        SettingsControlRow(
           title: l.settingsRestDefault,
-          subtitle: l.settingsRestDefaultHelp,
-          trailing: value(formatRest(s.restSeconds)),
-          onTap: () => _editRest(l, s.restSeconds),
+          control: HomeStepper(
+            value: formatRest(s.restSeconds),
+            label: l.settingsRestDefault,
+            decreaseLabel: l.actionDecrease,
+            increaseLabel: l.actionIncrease,
+            compact: true,
+            valueWidth: 64,
+            canDecrease: s.restSeconds > minRestSeconds,
+            canIncrease: s.restSeconds < maxRestSeconds,
+            onStep: (d) => _repo.set(
+              SettingsKeys.restSeconds,
+              (s.restSeconds + 15 * d).clamp(minRestSeconds, maxRestSeconds),
+            ),
+            onTapValue: () => _editRest(l, s.restSeconds),
+          ),
         ),
         SwSwitchRow(
           title: l.settingsRestAutoStart,
-          subtitle: l.settingsRestAutoStartHelp,
           value: s.restAutoStart,
           onChanged: (v) => _repo.set(SettingsKeys.restAutoStart, v),
         ),
         SwSwitchRow(
           title: l.settingsRestNotify,
-          subtitle: l.settingsRestNotifyHelp,
           value: s.restNotify,
           onChanged: (v) => _setNotify(l, v),
         ),
       ]),
-      SettingsGroup(title: l.settingsWorkoutSection, children: [
+      SettingsGroup(title: l.settingsWorkoutSection, icon: SwIcons.dumbbell, children: [
         SwSwitchRow(
           title: l.settingsKeepScreenOn,
-          subtitle: l.settingsKeepScreenOnHelp,
           value: s.keepScreenOn,
           onChanged: (v) => _repo.set(SettingsKeys.keepScreenOn, v),
         ),
       ]),
-      const HomeWidgetSettingsGroup(),
-      const ReminderSettingsGroup(),
-      SettingsGroup(title: l.settingsProgressSection, children: [
-        Padding(
-          padding: const EdgeInsets.all(SwSpace.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l.settingsE1rmFormula, style: sw.text.subheading),
-              const SizedBox(height: SwSpace.xxs),
-              Text(l.settingsE1rmHelp, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-              const SizedBox(height: SwSpace.md),
-              SwSegmented<E1rmFormula>(
-                segments: [for (final f in E1rmFormula.values) (f, formulaName(f, l))],
-                value: s.e1rmFormula,
-                onChanged: (f) => _repo.set(SettingsKeys.e1rmFormula, f.dbValue),
-              ),
-              const SizedBox(height: SwSpace.sm),
-              Text(formulaText(s.e1rmFormula, l), style: sw.text.caption.copyWith(color: sw.colors.muted)),
-            ],
+      SettingsGroup(title: l.settingsProgressSection, icon: SwIcons.progress, children: [
+        SettingsControlRow(
+          title: l.settingsE1rmFormula,
+          control: segments<E1rmFormula>(
+            [for (final f in E1rmFormula.values) (f, formulaName(f, l))],
+            s.e1rmFormula,
+            (f) => _repo.set(SettingsKeys.e1rmFormula, f.dbValue),
+            width: 168,
           ),
+          below: formulaText(s.e1rmFormula, l),
         ),
         SwSwitchRow(
           title: l.settingsInsights,
-          subtitle: l.settingsInsightsHelp,
           value: s.insightsEnabled,
           onChanged: (v) => _repo.set(SettingsKeys.insightsEnabled, v),
         ),
       ]),
-      const HealthSettingsGroup(),
-      SettingsGroup(title: l.settingsAppearanceSection, children: [
+      SettingsGroup(title: l.settingsAppearanceSection, icon: HomeIcons.palette, children: [
         Padding(
-          padding: const EdgeInsets.all(SwSpace.lg),
+          padding: const EdgeInsets.all(SwSpace.md),
           child: SwSegmented<ThemeMode>(
             segments: [
-              (ThemeMode.system, l.settingsThemeSystem),
-              (ThemeMode.light, l.settingsThemeLight),
               (ThemeMode.dark, l.settingsThemeDark),
+              (ThemeMode.light, l.settingsThemeLight),
+              (ThemeMode.system, l.settingsThemeSystem),
             ],
             value: s.themeMode,
             onChanged: (m) => _repo.set(SettingsKeys.themeMode, m.name),
           ),
         ),
       ]),
-      SettingsGroup(title: l.settingsDataSection, children: [
-        SwListRow(
-          title: l.backupExport,
-          subtitle: l.backupExportHelp,
-          trailing: busyOr(_Busy.export, SwIcon(SwIcons.share, size: SwSize.icon, color: sw.colors.faint)),
-          onTap: _busy == null ? () => _export(l) : null,
-        ),
-        SwListRow(
-          title: l.backupRestore,
-          subtitle: l.backupRestoreHelp,
-          trailing: busyOr(_Busy.restore, SwIcon(SwIcons.archiveRestore, size: SwSize.icon, color: sw.colors.faint)),
-          onTap: _busy == null ? () => _restore(l) : null,
+      const ReminderSettingsGroup(),
+      const HomeWidgetSettingsGroup(),
+      const HealthSettingsGroup(),
+      SettingsGroup(title: l.settingsDataSection, icon: HomeIcons.database, children: [
+        Padding(
+          padding: const EdgeInsets.all(SwSpace.sm),
+          child: Row(
+            children: [
+              Expanded(
+                child: _DataTile(
+                  icon: HomeIcons.backup,
+                  label: l.backupExport,
+                  busy: _busy == _Busy.export,
+                  onTap: _busy == null ? () => _export(l) : null,
+                ),
+              ),
+              const SizedBox(width: SwSpace.sm),
+              Expanded(
+                child: _DataTile(
+                  icon: HomeIcons.restore,
+                  label: l.backupRestore,
+                  busy: _busy == _Busy.restore,
+                  onTap: _busy == null ? () => _restore(l) : null,
+                ),
+              ),
+            ],
+          ),
         ),
         SwListRow(
           title: l.settingsTrash,
-          subtitle: l.settingsTrashHelp,
+          leading: SwIcon(SwIcons.trash2, size: SwSize.icon, color: c.muted),
           trailing: chevron(),
           onTap: () => context.push(Routes.trash),
         ),
-        SwListRow(title: l.settingsCredits, trailing: chevron(), onTap: () => context.push(Routes.credits)),
+        SwListRow(
+          title: l.settingsCredits,
+          leading: SwIcon(HomeIcons.license, size: SwSize.icon, color: c.muted),
+          trailing: chevron(),
+          onTap: () => context.push(Routes.credits),
+        ),
       ]),
     ];
+  }
+}
+
+/// A square-ish tile for a data action: a big icon over a short label.
+class _DataTile extends StatelessWidget {
+  const _DataTile({required this.icon, required this.label, required this.busy, required this.onTap});
+
+  final SwIconData icon;
+  final String label;
+  final bool busy;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final sw = context.sw;
+    final c = sw.colors;
+    return SwPressable(
+      onTap: onTap,
+      borderRadius: SwRadius.mdAll,
+      semanticLabel: label,
+      child: Container(
+        height: 96,
+        padding: const EdgeInsets.all(SwSpace.md),
+        decoration: BoxDecoration(color: c.raised, borderRadius: SwRadius.mdAll),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (busy)
+              SizedBox.square(
+                dimension: 26,
+                child: Padding(
+                  padding: const EdgeInsets.all(3),
+                  child: CircularProgressIndicator(strokeWidth: 2, color: c.accent),
+                ),
+              )
+            else
+              SwIcon(icon, size: 26, color: c.accent),
+            const Spacer(),
+            Text(label, style: sw.text.label, maxLines: 2, overflow: TextOverflow.ellipsis),
+          ],
+        ),
+      ),
+    );
   }
 }
 

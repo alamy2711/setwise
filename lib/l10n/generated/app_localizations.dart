@@ -5450,6 +5450,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No muscles marked'**
   String get libraryV2NoMuscles;
+
+  /// No description provided for @homeV2ThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get homeV2ThisWeek;
+
+  /// No description provided for @homeV2LastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get homeV2LastWeek;
+
+  /// No description provided for @homeV2WeekSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'This week, {count, plural, =0{no workouts} =1{1 workout} other{{count} workouts}}. Open history'**
+  String homeV2WeekSemantics(int count);
+
+  /// No description provided for @homeV2WorkoutsWord.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{workout} other{workouts}}'**
+  String homeV2WorkoutsWord(int count);
+
+  /// No description provided for @homeV2WorkoutsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No workouts} =1{1 workout} other{{count} workouts}}'**
+  String homeV2WorkoutsCount(int count);
+
+  /// No description provided for @homeV2SetsWord.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{set} other{sets}}'**
+  String homeV2SetsWord(int count);
+
+  /// No description provided for @homeV2ExercisesWord.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{exercise} other{exercises}}'**
+  String homeV2ExercisesWord(int count);
+
+  /// No description provided for @homeV2Trained.
+  ///
+  /// In en, this message translates to:
+  /// **'trained'**
+  String get homeV2Trained;
+
+  /// No description provided for @homeV2SleepLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less sleep'**
+  String get homeV2SleepLess;
+
+  /// No description provided for @homeV2SleepMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More sleep'**
+  String get homeV2SleepMore;
+
+  /// No description provided for @homeV2CheckinMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Soreness, rest day and note'**
+  String get homeV2CheckinMore;
+
+  /// No description provided for @homeV2PreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get homeV2PreviousMonth;
+
+  /// No description provided for @homeV2NextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get homeV2NextMonth;
+
+  /// No description provided for @homeV2UnitMin.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get homeV2UnitMin;
+
+  /// No description provided for @homeV2UnitTonnes.
+  ///
+  /// In en, this message translates to:
+  /// **'t'**
+  String get homeV2UnitTonnes;
+
+  /// No description provided for @homeV2TemplateBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a template'**
+  String get homeV2TemplateBuild;
 }
 
 class _AppLocalizationsDelegate

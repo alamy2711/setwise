@@ -51,7 +51,7 @@ class ReminderSettingsGroup extends ConsumerWidget {
 
     const controlsPadding = EdgeInsets.fromLTRB(SwSpace.lg, 0, SwSpace.lg, SwSpace.md);
 
-    return SettingsGroup(title: l.reminderSection, children: [
+    return SettingsGroup(title: l.reminderSection, icon: SwIcons.notification, children: [
       SwSwitchRow(
         title: l.reminderWorkout,
         value: s.workoutReminderEnabled,

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/design_system/components/home_components.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../settings/presentation/settings_group.dart';
@@ -22,6 +23,7 @@ class HomeWidgetSettingsGroup extends ConsumerWidget {
     final canPin = ref.watch(homeWidgetPinSupportedProvider).value ?? false;
     return SettingsGroup(
       title: l.homeWidgetSettingsSection,
+      icon: HomeIcons.smartphone,
       children: [
         SwListRow(
           title: l.homeWidgetAdd,

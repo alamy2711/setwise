@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:setwise/app/providers.dart';
 import 'package:setwise/app/router.dart';
@@ -210,26 +211,37 @@ void main() {
     await h.dispose();
   });
 
-  testWidgets('a check-in is saved and summarised on the Train card', (tester) async {
+  testWidgets('a check-in is tapped in on the Train card, then finished in its sheet', (tester) async {
+    // The figure to tap is parsed from bundled SVGs, which needs real async.
+    await tester.runAsync(() => BodyArt.ensureLoaded(rootBundle));
     final h = await LibraryHarness.pump(tester, location: Routes.train);
-    expect(find.text('How do you feel today?'), findsOneWidget);
-    await h.tap(find.text('Check in'));
+    final repo = h.container.read(recoveryRepositoryProvider);
+    Future<DailyCheckin?> today() => h.run(() => repo.watchDay('2026-03-02').first);
 
-    await h.tap(inSheet('Sleep'));
-    await typeOnPad(h, '7.5');
-    expect(inSheet('7:30'), findsOneWidget);
+    // Energy and sleep are saved as they are tapped. Sleep starts from a faint 7:00 guess.
+    expect(find.text('7:00 h'), findsOneWidget);
     await h.tap(find.bySemanticsLabel('Energy 4 of 5, Good'));
-    await h.tap(inSheet('Chest'));
-    await h.tap(inSheet('Chest: a little'));
-    expect(inSheet('Chest: sore'), findsOneWidget);
-    await h.tap(inSheet('Triceps'));
+    expect((await today())!.energy, 4);
+    await h.tap(find.bySemanticsLabel('More sleep'));
+    await h.tap(find.bySemanticsLabel('More sleep'));
+    expect(find.text('7:30 h'), findsOneWidget);
+    expect((await today())!.sleep, const Duration(hours: 7, minutes: 30));
+
+    // Soreness is tapped on the figure in the sheet: each tap steps a muscle up a level.
+    await h.tap(find.bySemanticsLabel('Soreness, rest day and note'));
+    await h.tap(find.bySemanticsLabel('Chest').first);
+    await h.tap(find.bySemanticsLabel('Chest: a little').first);
+    expect(inSheet('Chest: sore'), findsOneWidget, reason: 'sore muscles are listed under the figure too');
+    await h.tap(find.bySemanticsLabel('Triceps').first);
+    expect(inSheet('Triceps: a little'), findsOneWidget);
     await h.tap(inSheet('Save'));
 
-    expect(find.text('Slept 7:30 · Energy 4/5 · Sore: Chest, Triceps'), findsOneWidget);
-    final saved = await h.run(() => h.container.read(recoveryRepositoryProvider).watchDay('2026-03-02').first);
+    final saved = await today();
     expect(saved!.sleep, const Duration(hours: 7, minutes: 30));
     expect(saved.energy, 4);
     expect(saved.soreness, {'chest': SorenessLevel.sore, 'triceps': SorenessLevel.mild});
+    expect(find.bySemanticsLabel('Soreness, rest day and note'), findsOneWidget);
+    expect(find.text('2'), findsWidgets, reason: 'the card counts the sore muscles');
 
     // Tapping the card edits the same day; it shows in the Body view's recovery section too.
     await openBody(h);

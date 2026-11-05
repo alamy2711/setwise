@@ -130,6 +130,7 @@ class _HealthSettingsGroupState extends ConsumerState<HealthSettingsGroup> {
 
     return SettingsGroup(
       title: l.healthSettingsTitle,
+      icon: SwIcons.heart,
       children: [
         SwSwitchRow(
           title: l.healthSyncSwitch,

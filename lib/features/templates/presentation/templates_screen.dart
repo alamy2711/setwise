@@ -4,13 +4,17 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
+import '../../../core/design_system/components/home_components.dart';
 import '../../../core/design_system/design_system.dart';
-import '../../../core/time/clock.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../exercises/presentation/exercise_thumb.dart';
+import '../../train/application/glance_providers.dart';
+import '../../train/domain/glance.dart';
 import '../../workout/presentation/workout_sheets.dart';
 import '../application/template_providers.dart';
 import '../domain/template.dart';
 import 'template_sheets.dart';
+import 'train_templates_section.dart' show templateHeat;
 
 /// All templates, grouped by folder in the user's order, with templates outside any folder first.
 class TemplatesScreen extends ConsumerStatefulWidget {
@@ -105,9 +109,9 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
     return [
       if (loose.isNotEmpty) ...[
         if (folders.isNotEmpty)
-          SliverToBoxAdapter(child: SwSectionHeader(title: l.templateNoFolder))
+          SliverToBoxAdapter(child: HomeSectionTitle(title: l.templateNoFolder, top: SwSpace.md))
         else
-          const SliverToBoxAdapter(child: SizedBox(height: SwSpace.lg)),
+          const SliverToBoxAdapter(child: SizedBox(height: SwSpace.md)),
         SliverToBoxAdapter(child: _TemplateGroup(templates: loose, all: all)),
       ],
       for (var i = 0; i < folders.length; i++) ...[
@@ -153,7 +157,19 @@ class _FolderHeader extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.xl, SwSpace.xs, SwSpace.xs),
       child: Row(
         children: [
-          Expanded(child: Semantics(header: true, child: Text(folder.name, style: sw.text.subheading))),
+          SwIcon(SwIcons.folderInput, size: SwSize.icon, color: sw.colors.muted),
+          const SizedBox(width: SwSpace.sm),
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                folder.name,
+                style: sw.text.heading.copyWith(fontSize: 19),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
           SwIconButton(
             icon: SwIcons.ellipsis,
             semanticLabel: l.templateFolderOptions(folder.name),
@@ -218,34 +234,26 @@ class _TemplateGroup extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
-    final now = ref.watch(clockProvider).now();
-    return SwGutter(
-      child: SwCard(
-        padding: EdgeInsets.zero,
-        child: templates.isEmpty
-            ? Padding(
-                padding: const EdgeInsets.all(SwSpace.lg),
-                child: Text(l.templateFolderEmpty, style: sw.text.body.copyWith(color: sw.colors.muted)),
-              )
-            : Column(
-                children: [
-                  for (var i = 0; i < templates.length; i++) ...[
-                    if (i > 0) const SwDivider(),
-                    SwListRow(
-                      title: templates[i].name,
-                      subtitle: templateMeta(templates[i], now, l),
-                      padding: const EdgeInsets.fromLTRB(SwSpace.lg, SwSpace.md, SwSpace.xs, SwSpace.md),
-                      trailing: SwIconButton(
-                        icon: SwIcons.ellipsis,
-                        semanticLabel: l.templateOptionsFor(templates[i].name),
-                        onPressed: () => _menu(context, ref, i),
-                      ),
-                      onTap: () => context.push(Routes.templatePath(templates[i].id)),
-                    ),
-                  ],
-                ],
-              ),
-      ),
+    final planned = ref.watch(templateExercisesProvider).value ?? const {};
+    if (templates.isEmpty) {
+      return SwGutter(
+        child: SwCard(
+          child: Text(l.templateFolderEmpty, style: sw.text.body.copyWith(color: sw.colors.muted)),
+        ),
+      );
+    }
+    return Column(
+      children: [
+        for (var i = 0; i < templates.length; i++)
+          SwGutter(
+            bottom: SwSpace.sm,
+            child: _TemplateCard(
+              template: templates[i],
+              exercises: planned[templates[i].id] ?? const [],
+              onMenu: () => _menu(context, ref, i),
+            ),
+          ),
+      ],
     );
   }
 
@@ -286,5 +294,101 @@ class _TemplateGroup extends ConsumerWidget {
           SwToast.show(context, message: action == 'archive' ? l.templateArchivedToast : l.templateUnarchivedToast);
         }
     }
+  }
+}
+
+/// A template in the list: the figure lit where it works, its name, a row of its exercises and a
+/// play button.
+class _TemplateCard extends ConsumerWidget {
+  const _TemplateCard({required this.template, required this.exercises, required this.onMenu});
+
+  final TemplateSummary template;
+  final List<WorkedExercise> exercises;
+  final VoidCallback onMenu;
+
+  static const _thumbs = 4;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final sw = context.sw;
+    final c = sw.colors;
+    final byId = ref.watch(exercisesByIdProvider);
+    final shown = [for (final e in exercises) ?byId[e.exerciseId]];
+    final count = template.exerciseNames.length;
+    return SwCard(
+      onTap: () => context.push(Routes.templatePath(template.id)),
+      padding: const EdgeInsets.fromLTRB(SwSpace.sm, SwSpace.sm, SwSpace.xs, SwSpace.sm),
+      color: template.archived ? c.ground : null,
+      child: Row(
+        children: [
+          HomeHeatThumb(heat: templateHeat(exercises), size: 84, width: 84),
+          const SizedBox(width: SwSpace.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  template.name,
+                  style: sw.text.subheading.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: template.archived ? c.muted : c.ink,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: SwSpace.xs),
+                if (shown.isEmpty)
+                  HomeStat(value: '0', unit: l.homeV2ExercisesWord(0))
+                else
+                  Row(
+                    children: [
+                      for (final e in shown.take(_thumbs)) ...[
+                        ExerciseThumb(exercise: e, size: 34),
+                        const SizedBox(width: SwSpace.xs),
+                      ],
+                      if (count > _thumbs)
+                        Text(
+                          '+${count - _thumbs}',
+                          style: sw.text.numberS.copyWith(color: c.muted, fontWeight: FontWeight.w700),
+                        ),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SwPressable(
+                onTap: () => startFromTemplate(context, ref, id: template.id, name: template.name),
+                haptic: SwHaptic.light,
+                borderRadius: SwRadius.fullAll,
+                semanticLabel: l.templateStartNamed(template.name),
+                pressedScale: 0.9,
+                child: SizedBox.square(
+                  dimension: SwSize.touch,
+                  child: Center(
+                    child: Container(
+                      width: 42,
+                      height: 42,
+                      decoration: BoxDecoration(color: c.accent, shape: BoxShape.circle),
+                      alignment: Alignment.center,
+                      child: SwIcon(SwIcons.play, size: 18, color: c.onAccent),
+                    ),
+                  ),
+                ),
+              ),
+              SwIconButton(
+                icon: SwIcons.ellipsis,
+                semanticLabel: l.templateOptionsFor(template.name),
+                color: c.muted,
+                onPressed: onMenu,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }

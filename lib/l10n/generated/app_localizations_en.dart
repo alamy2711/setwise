@@ -3296,4 +3296,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get libraryV2NoMuscles => 'No muscles marked';
+
+  @override
+  String get homeV2ThisWeek => 'This week';
+
+  @override
+  String get homeV2LastWeek => 'Last week';
+
+  @override
+  String homeV2WeekSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workouts',
+      one: '1 workout',
+      zero: 'no workouts',
+    );
+    return 'This week, $_temp0. Open history';
+  }
+
+  @override
+  String homeV2WorkoutsWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'workouts',
+      one: 'workout',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeV2WorkoutsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workouts',
+      one: '1 workout',
+      zero: 'No workouts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeV2SetsWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sets',
+      one: 'set',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeV2ExercisesWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'exercises',
+      one: 'exercise',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeV2Trained => 'trained';
+
+  @override
+  String get homeV2SleepLess => 'Less sleep';
+
+  @override
+  String get homeV2SleepMore => 'More sleep';
+
+  @override
+  String get homeV2CheckinMore => 'Soreness, rest day and note';
+
+  @override
+  String get homeV2PreviousMonth => 'Previous month';
+
+  @override
+  String get homeV2NextMonth => 'Next month';
+
+  @override
+  String get homeV2UnitMin => 'min';
+
+  @override
+  String get homeV2UnitTonnes => 't';
+
+  @override
+  String get homeV2TemplateBuild => 'Build a template';
 }

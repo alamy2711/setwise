@@ -2141,5 +2141,56 @@
     }
   },
   "libraryV2FormMusclesHint": "Tap the figure to mark muscles",
-  "libraryV2NoMuscles": "No muscles marked"
+  "libraryV2NoMuscles": "No muscles marked",
+  "homeV2ThisWeek": "This week",
+  "homeV2LastWeek": "Last week",
+  "homeV2WeekSemantics": "This week, {count, plural, =0{no workouts} =1{1 workout} other{{count} workouts}}. Open history",
+  "@homeV2WeekSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeV2WorkoutsWord": "{count, plural, =1{workout} other{workouts}}",
+  "@homeV2WorkoutsWord": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeV2WorkoutsCount": "{count, plural, =0{No workouts} =1{1 workout} other{{count} workouts}}",
+  "@homeV2WorkoutsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeV2SetsWord": "{count, plural, =1{set} other{sets}}",
+  "@homeV2SetsWord": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeV2ExercisesWord": "{count, plural, =1{exercise} other{exercises}}",
+  "@homeV2ExercisesWord": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeV2Trained": "trained",
+  "homeV2SleepLess": "Less sleep",
+  "homeV2SleepMore": "More sleep",
+  "homeV2CheckinMore": "Soreness, rest day and note",
+  "homeV2PreviousMonth": "Previous month",
+  "homeV2NextMonth": "Next month",
+  "homeV2UnitMin": "min",
+  "homeV2UnitTonnes": "t",
+  "homeV2TemplateBuild": "Build a template"
 }
