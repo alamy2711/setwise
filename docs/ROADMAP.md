@@ -1,7 +1,7 @@
 # Setwise — Implementation roadmap
 
-Status: Phases 0–1 done; Phases 2, 3 and 4 built and in review (see their status blocks); Phase 5
-in progress. Last updated 2026-11-05.
+Status: Phases 0–1 done; Phases 2–5 built and in review (see their status blocks). A visual
+redesign (DESIGN.md, "Direction v2") is in progress before Phase 6. Last updated 2026-11-05.
 
 Each phase ends with a report: what was built, files and modules, dependencies added, tests run,
 remaining issues, and the next phase. A feature counts as done only when it works end to end against
@@ -293,6 +293,65 @@ by side:
 - Android: Health Connect permissions, rationale intent and Android 14 alias opening
   `/health/privacy`, `FlutterFragmentActivity`, reboot receiver for scheduled notifications,
   automatic deep links off.
+
+**Status (2026-11-05):** built in four parallel branches on that foundation, merged, and checked on
+the Pixel 6 emulator against the real Phase 4 database. It migrated to v3, leaving
+`pre-migration-v2.sqlite`.
+
+- ✅ Health Connect (D20, D21): `features/health/`.
+  - Sync order: tombstones, then export of Setwise body weight (upsert by client record id,
+    version = `updated_at`), then a 30-day import of other apps' weights. Imported readings are
+    read-only and labelled. Setwise's own records (`com.setwise.app`) are skipped.
+  - When it runs: on start, on resume, and 3 s after a weight changes. Runs never overlap, and the
+    status shows in Settings.
+  - Steps card in Progress → Body: today's count, the 7-day average and 30 bars, read live.
+  - Privacy screen at `/health/privacy`, also opened by Health Connect's rationale intent.
+  - On the emulator: the permission screen granted read weight, write weight and read steps; the
+    91.4 kg reading was upserted; the read-back imported no duplicate; the rationale intent opened
+    the privacy screen from a cold start.
+- ✅ Reminders (D22): `features/reminders/`.
+  - A pure 14-day planner. Ids are 2000–2099; the rest timer keeps 1001/1002.
+  - Notifications are inexact, on the "Reminders" channel. The rest timer and reminders share one
+    plugin instance (`core/notifications/local_notifications.dart`).
+  - Re-planned on start, resume, settings changes, workouts and check-ins.
+  - A tap opens Train; a check-in reminder also opens the check-in sheet.
+  - On the emulator: turning the reminder on asked for notification permission, and alarms were set
+    for the Mon/Wed/Fri plan at 18:00. Today got none, because a workout was in progress.
+- ✅ Insights (D23): `features/insights/`. The six rules and their thresholds:
+
+  | Rule | Shown when | Evidence |
+  | --- | --- | --- |
+  | Records this week | A set since Monday beats the earlier best (D13 seeded path) | Each workout's records |
+  | Plateau | ≥ 4 workouts in 6 weeks and ≥ 6 within 18 weeks; recent best e1RM not above the best of the 12 weeks before; mass loads, per (exercise, machine) | Recent workouts' best e1RM, the earlier best |
+  | Volume jump | Last 7 days ≥ 50% above the 4-week average, with workouts in ≥ 3 of those weeks | Five weekly totals |
+  | Sleep below usual | ≥ 5 nights logged in 7 days and ≥ 14 in the 28 before; 7-day average ≥ 45 min lower | Every night in both windows |
+  | Muscle gap | Sets in ≥ 4 of the 8 weeks before the last 14 days, none since, and ≥ 2 workouts in those 14 days | Ten weekly set counts |
+  | Push/pull | Last 28 days, one side ≥ 1.5× the other, ≥ 20 sets in all (push: chest, shoulders, triceps; pull: lats, middle back, traps, biceps) | Sets per muscle |
+
+  Each card leads with a mini chart; "Why am I seeing this?" shows the rule and the rows.
+  Dismissals return when the stated facts change.
+- ✅ Home-screen widget (D24): `SetwiseWidgetProvider`.
+  - Three layouts by size. Light and dark follow the phone.
+  - Links: `setwise://widget/workout` (start or resume) and `setwise://widget/open` (Train).
+  - The snapshot sits in home_widget's preferences, under keys prefixed `setwise_`.
+  - Settings → Home screen → Add the widget pins it.
+  - On the emulator: the pin dialog showed the preview, the widget showed the workout in progress
+    with a live timer, and Resume opened the workout.
+- ⏳ Open items:
+  - Insights: the first load each week takes about 220 ms on a loaded dev machine, over the 100 ms
+    budget. Almost all of it is the existing "bests before this week" query, the same one the
+    overview uses, which also fails `analytics_perf_test` under that load. Its result is cached for
+    the week. Re-measure on an idle machine and a real phone; if it is still slow, add D6's
+    rebuildable aggregate.
+  - Insights: when every insight is dismissed, nothing on Progress links to `/insights`.
+  - Health Connect:
+    - With sync off, imported readings can't be removed in Setwise.
+    - The "Synced 5 min ago" text doesn't tick.
+    - No direct "open Health Connect permissions" intent; it asks again instead.
+  - Widget: if Android replays the original widget launch from Recents after killing the process,
+    it might start a new empty workout. Needs a real-phone check.
+  - Reminders: not yet checked across a real reboot, or for cold-start taps.
+  - All four: checked on the emulator only.
 
 ## Phase 6 — Quality assurance
 
