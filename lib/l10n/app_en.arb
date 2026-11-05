@@ -1496,5 +1496,25 @@
       }
     }
   },
-  "checkinNoSleep": "No sleep logged"
+  "checkinNoSleep": "No sleep logged",
+  "reminderSection": "Reminders",
+  "reminderWorkout": "Workout reminder",
+  "reminderWorkoutTimeTitle": "Workout reminder time",
+  "reminderCheckin": "Check-in reminder",
+  "reminderCheckinTimeTitle": "Check-in reminder time",
+  "reminderTimeSemantics": "Time, {time}",
+  "@reminderTimeSemantics": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderHelp": "Skips days already done. Stops after two weeks without opening Setwise.",
+  "reminderDenied": "Notifications are off. Allow them in Android settings.",
+  "reminderChannel": "Reminders",
+  "reminderWorkoutTitle": "Training day",
+  "reminderWorkoutBody": "Your log is ready.",
+  "reminderCheckinTitle": "Check-in",
+  "reminderCheckinBody": "How did you sleep?"
 }

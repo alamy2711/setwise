@@ -3,6 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import 'local_notifications.dart';
 import 'notification_permission.dart';
 
 /// Text for the rest notifications, supplied from l10n by the caller.
@@ -40,26 +41,22 @@ class NoopRestNotifications implements RestNotifications {
 
 /// flutter_local_notifications implementation. The countdown is drawn by the system
 /// (chronometer), so nothing has to run while the app is in the background. The "rest over"
-/// alert uses an exact alarm when the user allows it and an inexact one otherwise.
+/// alert uses an exact alarm when the user allows it and an inexact one otherwise. It uses the
+/// app's shared plugin ([LocalNotifications]). Its notifications carry no payload, so tapping one
+/// just opens the app.
 class PluginRestNotifications implements RestNotifications, NotificationPermission {
-  PluginRestNotifications([FlutterLocalNotificationsPlugin? plugin]) : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+  PluginRestNotifications([LocalNotifications? notifications]) : _shared = notifications ?? LocalNotifications();
 
-  final FlutterLocalNotificationsPlugin _plugin;
-  bool _ready = false;
+  final LocalNotifications _shared;
 
   static const _countdownId = 1001;
   static const _doneId = 1002;
 
-  AndroidFlutterLocalNotificationsPlugin? get _android =>
-      _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+  FlutterLocalNotificationsPlugin get _plugin => _shared.plugin;
 
-  Future<void> _init() async {
-    if (_ready) return;
-    await _plugin.initialize(
-      settings: const InitializationSettings(android: AndroidInitializationSettings('@drawable/ic_launcher_monochrome')),
-    );
-    _ready = true;
-  }
+  AndroidFlutterLocalNotificationsPlugin? get _android => _shared.android;
+
+  Future<void> _init() => _shared.ready();
 
   @override
   Future<bool> request() async {
@@ -122,7 +119,7 @@ class PluginRestNotifications implements RestNotifications, NotificationPermissi
 
   @override
   Future<void> cancel() async {
-    if (!_ready) return;
+    if (!_shared.isReady) return;
     await _plugin.cancel(id: _countdownId);
     await _plugin.cancel(id: _doneId);
   }

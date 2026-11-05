@@ -4443,6 +4443,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No sleep logged'**
   String get checkinNoSleep;
+
+  /// No description provided for @reminderSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminderSection;
+
+  /// No description provided for @reminderWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout reminder'**
+  String get reminderWorkout;
+
+  /// No description provided for @reminderWorkoutTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout reminder time'**
+  String get reminderWorkoutTimeTitle;
+
+  /// No description provided for @reminderCheckin.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in reminder'**
+  String get reminderCheckin;
+
+  /// No description provided for @reminderCheckinTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in reminder time'**
+  String get reminderCheckinTimeTitle;
+
+  /// No description provided for @reminderTimeSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Time, {time}'**
+  String reminderTimeSemantics(String time);
+
+  /// No description provided for @reminderHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Skips days already done. Stops after two weeks without opening Setwise.'**
+  String get reminderHelp;
+
+  /// No description provided for @reminderDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off. Allow them in Android settings.'**
+  String get reminderDenied;
+
+  /// No description provided for @reminderChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminderChannel;
+
+  /// No description provided for @reminderWorkoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Training day'**
+  String get reminderWorkoutTitle;
+
+  /// No description provided for @reminderWorkoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your log is ready.'**
+  String get reminderWorkoutBody;
+
+  /// No description provided for @reminderCheckinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get reminderCheckinTitle;
+
+  /// No description provided for @reminderCheckinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'How did you sleep?'**
+  String get reminderCheckinBody;
 }
 
 class _AppLocalizationsDelegate

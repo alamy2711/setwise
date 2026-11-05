@@ -68,7 +68,7 @@ void main() {
 
   Future<void> pump(WidgetTester tester, {bool granted = false, _Permission? permission}) async {
     // Tall enough for the whole screen, so every row is on screen and tappable.
-    await tester.binding.setSurfaceSize(const Size(420, 2000));
+    await tester.binding.setSurfaceSize(const Size(420, 3000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     db = (await tester.runAsync(seededDb))!;
     files = _Files();

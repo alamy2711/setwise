@@ -11,10 +11,14 @@ import '../core/database/app_database.dart';
 import '../core/database/connection.dart';
 import '../core/database/database_providers.dart';
 import '../core/database/seed/dataset_seeder.dart';
+import '../core/notifications/local_notifications.dart';
 import '../core/notifications/notification_permission.dart';
 import '../core/notifications/rest_notifications.dart';
 import '../core/time/clock.dart';
 import '../features/body/data/photo_store.dart';
+import '../features/reminders/application/reminder_service.dart';
+import '../features/reminders/data/plugin_reminder_gateway.dart';
+import '../features/reminders/presentation/reminder_open.dart';
 import '../features/workout/data/drift_workout_repository.dart';
 import 'app.dart';
 import 'providers.dart';
@@ -39,7 +43,8 @@ Future<void> bootstrap() async {
 
   final location = await DatabaseLocation.resolve();
   final db = await openAppDatabase(location);
-  final notifications = PluginRestNotifications();
+  final localNotifications = LocalNotifications();
+  final notifications = PluginRestNotifications(localNotifications);
   final photos = PhotoStore(Directory(p.join(location.directory.path, 'photos')));
 
   runApp(
@@ -49,6 +54,8 @@ Future<void> bootstrap() async {
         databaseLocationProvider.overrideWithValue(location),
         restNotificationsProvider.overrideWithValue(notifications),
         notificationPermissionProvider.overrideWithValue(notifications),
+        reminderGatewayProvider.overrideWithValue(PluginReminderGateway(localNotifications)),
+        reminderOpenerProvider.overrideWith((ref) => (kind) => openReminderTarget(ref, kind)),
         photoStoreProvider.overrideWithValue(photos),
       ],
       child: const SetwiseApp(),
