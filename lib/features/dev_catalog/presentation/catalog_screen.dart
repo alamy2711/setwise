@@ -256,6 +256,99 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                   onToggleComplete: () => setState(() => _done = !_done),
                 ),
               ]),
+              section('Charts', [
+                Text('Estimated 1RM', style: sw.text.label),
+                SwLineChart(
+                  series: [SwChartSeries(label: 'Bench press', points: _e1rm)],
+                  formatX: _formatDate,
+                  formatXAxis: _formatShortDate,
+                  formatY: (v) => '${_formatKg(v)} kg',
+                  detail: (s, i) => _e1rmSets[i],
+                  semanticLabel: 'Bench press estimated one-rep max over the last 10 sessions',
+                  semanticValue: 'Rising from 82.5 to 101 kg',
+                ),
+                const SizedBox(height: SwSpace.sm),
+                Text('Top weight by machine', style: sw.text.label),
+                SwLineChart(
+                  series: _machines,
+                  formatX: _formatDate,
+                  formatXAxis: _formatShortDate,
+                  formatY: (v) => '${_formatKg(v)} kg',
+                  semanticLabel: 'Chest press top weight on three machines',
+                ),
+                const SizedBox(height: SwSpace.sm),
+                Text('Single session', style: sw.text.label),
+                SwLineChart(
+                  series: [SwChartSeries(label: 'Squat', points: [SwChartPoint(DateTime(2026, 11, 3), 100)])],
+                  formatX: _formatDate,
+                  formatY: (v) => '${_formatKg(v)} kg',
+                  height: 120,
+                  semanticLabel: 'Squat estimated one-rep max, one session',
+                ),
+                const SizedBox(height: SwSpace.sm),
+                Text('Workouts per week', style: sw.text.label),
+                SwBarChart(
+                  bars: [
+                    for (var i = 0; i < _weekly.length; i++)
+                      SwBarDatum(
+                        label: 'Week of ${_formatDate(DateTime(2026, 8, 17).add(Duration(days: 7 * i)))}',
+                        axisLabel: _formatShortDate(DateTime(2026, 8, 17).add(Duration(days: 7 * i))),
+                        value: _weekly[i],
+                      ),
+                  ],
+                  highlightIndex: _weekly.length - 1,
+                  wholeNumbers: true,
+                  formatY: (v) => v.round().toString(),
+                  detail: (i) => _weekly[i] == 1 ? '1 workout' : '${_weekly[i].round()} workouts',
+                  semanticLabel: 'Workouts per week, last 12 weeks',
+                  semanticValue: 'Average 3 a week',
+                ),
+                const SizedBox(height: SwSpace.sm),
+                Text('Daily volume, 60 days', style: sw.text.label),
+                SwBarChart(
+                  bars: [
+                    for (var i = 0; i < 60; i++)
+                      SwBarDatum(
+                        label: _formatDate(DateTime(2026, 9, 7).add(Duration(days: i))),
+                        axisLabel: _formatShortDate(DateTime(2026, 9, 7).add(Duration(days: i))),
+                        value: i % 7 == 2 || i % 7 == 5 ? 0 : 4000 + (i * 977 % 5000).toDouble(),
+                      ),
+                  ],
+                  formatY: (v) => v >= 1000 ? '${(v / 1000).toStringAsFixed(v % 1000 == 0 ? 0 : 1)}k' : v.round().toString(),
+                  semanticLabel: 'Daily volume over 60 days',
+                ),
+                const SizedBox(height: SwSpace.sm),
+                Text('Sets by region', style: sw.text.label),
+                Center(
+                  child: SwRingChart(
+                    segments: const [
+                      SwRingSegment(label: 'Upper', value: 62),
+                      SwRingSegment(label: 'Lower', value: 41),
+                      SwRingSegment(label: 'Core', value: 21),
+                    ],
+                    centerValue: '124',
+                    centerLabel: 'Sets',
+                    formatShare: (s) => '${(s * 100).round()}%',
+                    detail: (i) => '${const [62, 41, 21][i]} sets',
+                    semanticLabel: 'Sets by region: upper 62, lower 41, core 21',
+                  ),
+                ),
+                Center(
+                  child: SwRingChart(
+                    size: 160,
+                    segments: const [
+                      SwRingSegment(label: 'Chest', value: 30),
+                      SwRingSegment(label: 'Back', value: 28),
+                      SwRingSegment(label: 'Legs', value: 26),
+                      SwRingSegment(label: 'Shoulders', value: 14),
+                      SwRingSegment(label: 'Arms', value: 12),
+                      SwRingSegment(label: 'Core', value: 6),
+                    ],
+                    formatShare: (s) => '${(s * 100).round()}%',
+                    semanticLabel: 'Sets by muscle group, six groups',
+                  ),
+                ),
+              ]),
               section('States', [
                 SwEmptyState(
                   title: 'No sets on this machine yet',
@@ -339,3 +432,28 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     );
   }
 }
+
+// Chart fixtures. Debug-only; real screens format with intl and the user's unit.
+const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+String _formatDate(DateTime d) => '${d.day} ${_months[d.month - 1]} ${d.year}';
+String _formatShortDate(DateTime d) => '${d.day} ${_months[d.month - 1]}';
+String _formatKg(double v) => v == v.roundToDouble() ? v.round().toString() : v.toStringAsFixed(1);
+
+final _e1rm = [
+  for (final (i, v) in [82.5, 84.0, 85.5, 85.0, 88.0, 90.5, 92.0, 95.5, 97.0, 101.0].indexed)
+    SwChartPoint(DateTime(2026, 9, 1).add(Duration(days: 6 * i)), v),
+];
+const _e1rmSets = ['70 kg × 6', '72.5 kg × 5', '72.5 kg × 6', '75 kg × 4', '75 kg × 6', '77.5 kg × 6', '80 kg × 5', '82.5 kg × 5', '85 kg × 4', '85 kg × 6'];
+
+final _machines = [
+  for (final (m, (name, start)) in [('Machine A', 60.0), ('Machine B', 55.0), ('Plate-loaded', 70.0)].indexed)
+    SwChartSeries(
+      label: name,
+      points: [
+        for (var i = 0; i < 6; i++)
+          SwChartPoint(DateTime(2026, 9, 2 + m).add(Duration(days: 9 * i)), start + i * (2.5 + m) - (i == 3 ? 5 : 0)),
+      ],
+    ),
+];
+
+const _weekly = [3.0, 2.0, 4.0, 3.0, 3.0, 1.0, 0.0, 3.0, 4.0, 4.0, 2.0, 3.0];

@@ -3,6 +3,7 @@ library;
 
 export 'components/bottom_nav.dart';
 export 'components/button.dart';
+export 'components/charts.dart';
 export 'components/inputs.dart';
 export 'components/number_controls.dart';
 export 'components/overlays.dart';

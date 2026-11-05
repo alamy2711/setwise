@@ -29,6 +29,8 @@ class SwColors {
     required this.warning,
     required this.warningSoft,
     required this.scrim,
+    required this.chartSeries,
+    required this.chartMuted,
   });
 
   final Brightness brightness;
@@ -79,6 +81,16 @@ class SwColors {
   /// Behind sheets and dialogs.
   final Color scrim;
 
+  /// Categorical chart palette, assigned in this fixed order and never cycled: plate blue (the
+  /// accent), orange, teal, violet, magenta, ochre. Each is >= 3:1 on [surface] and [ground].
+  /// Checked with the dataviz palette validator: the first four pass every pair (lines can cross
+  /// anywhere), and all six pass as neighbours (ring segments, including the wrap-around).
+  /// Red and green are left out so a series never reads as [negative] or [positive].
+  final List<Color> chartSeries;
+
+  /// De-emphasised data marks, e.g. the bars outside the highlighted period. >= 3:1 on [surface].
+  final Color chartMuted;
+
   static const light = SwColors(
     brightness: Brightness.light,
     ground: Color(0xFFF3F4F2),
@@ -102,6 +114,15 @@ class SwColors {
     warning: Color(0xFF92400E),
     warningSoft: Color(0xFFFFF6E0),
     scrim: Color(0x66000000),
+    chartSeries: [
+      Color(0xFF1F55E0),
+      Color(0xFFE5620C),
+      Color(0xFF0B968A),
+      Color(0xFFA26BF5),
+      Color(0xFFC42A86),
+      Color(0xFF957300),
+    ],
+    chartMuted: Color(0xFF868B89),
   );
 
   static const dark = SwColors(
@@ -127,6 +148,15 @@ class SwColors {
     warning: Color(0xFFF2B65A),
     warningSoft: Color(0xFF2B2213),
     scrim: Color(0x99000000),
+    chartSeries: [
+      Color(0xFF7097FF),
+      Color(0xFFE0702A),
+      Color(0xFF1FA38F),
+      Color(0xFF8E4FE8),
+      Color(0xFFE2559F),
+      Color(0xFFB88A12),
+    ],
+    chartMuted: Color(0xFF666B69),
   );
 
   SwColors lerp(SwColors other, double t) {
@@ -154,6 +184,11 @@ class SwColors {
       warning: l(warning, other.warning),
       warningSoft: l(warningSoft, other.warningSoft),
       scrim: l(scrim, other.scrim),
+      chartSeries: [
+        for (var i = 0; i < chartSeries.length && i < other.chartSeries.length; i++)
+          l(chartSeries[i], other.chartSeries[i]),
+      ],
+      chartMuted: l(chartMuted, other.chartMuted),
     );
   }
 }
