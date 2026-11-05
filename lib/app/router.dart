@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -52,9 +53,19 @@ abstract final class Routes {
 
 String _id(GoRouterState s) => s.pathParameters['id']!;
 
+/// Opening a screen drops keyboard focus, so coming back doesn't re-open the keyboard over the
+/// list you were reading (e.g. a search field in the library).
+class _UnfocusOnPush extends NavigatorObserver {
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    if (route is PageRoute) FocusManager.instance.primaryFocus?.unfocus();
+  }
+}
+
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: Routes.train,
+    observers: [_UnfocusOnPush()],
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),

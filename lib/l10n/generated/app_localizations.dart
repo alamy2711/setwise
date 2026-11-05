@@ -1669,7 +1669,7 @@ abstract class AppLocalizations {
   /// No description provided for @exercisePinned.
   ///
   /// In en, this message translates to:
-  /// **'Pinned'**
+  /// **'Pin'**
   String get exercisePinned;
 
   /// No description provided for @exerciseMusclesPrimary.

@@ -68,7 +68,7 @@ void main() {
       await tester.scrollUntilVisible(find.widgetWithText(SwChip, 'Favourite'), -300);
 
       await h.tap(find.widgetWithText(SwChip, 'Favourite'));
-      await h.tap(find.widgetWithText(SwChip, 'Pinned'));
+      await h.tap(find.widgetWithText(SwChip, 'Pin'));
       // Read the tables directly: a second watcher of a query the screen already watches can wait
       // forever for its first event under fake async.
       expect((await h.run(() => h.db.select(h.db.exerciseFavorites).get())).map((r) => r.exerciseId), ['wger:bench']);

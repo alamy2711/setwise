@@ -1,7 +1,7 @@
 # Setwise — Implementation roadmap
 
-Status: Phase 0 approved 2026-11-05 (all recommendations accepted, application ID
-`com.setwise.app`). Phase 1 in progress. Last updated 2026-11-05.
+Status: Phases 0–1 done; Phase 2 built and in review (see its status block). Last updated
+2026-11-05.
 
 Each phase ends with a report: what was built, files and modules, dependencies added, tests run,
 remaining issues, and the next phase. A feature counts as done only when it works end to end against
@@ -103,6 +103,40 @@ The aim of this phase: open the app, see your exercises, pick one, see last time
 Tests: repository tests on in-memory Drift, migration tests, "previous performance" rules (same
 machine vs fallback, deleted sessions ignored, same-day sessions), an integration test that kills the
 app mid-workout and resumes, and a backup round-trip with byte-for-byte equality of data.
+
+**Status (2026-11-05):** built end to end against the real database, and walked through on the
+Pixel 6 emulator: start, pick, log, rest, force-stop, resume, finish, history, last time's ghost
+values. 173+ tests.
+
+- ✅ 1. Schema v1 (16 tables), schema dump and migration test harness, safety copy before migrations,
+  wger seed of 900 exercises (idempotent, keeps user renames and aliases).
+- ✅ 2. Library: search across names and aliases, ranked; category, muscle and equipment filters;
+  detail with attribution; custom exercises; renaming bundled ones; aliases; variations; archive;
+  deleting only unused custom exercises.
+- ✅ 3. Favourites, pins, and the smart picker (pinned → favourites → often → recent → all).
+- ✅ 4. Equipment and gyms: unit (kg/lb/pin position), base load, increment, brand/model, notes,
+  per-exercise links with setup notes shown while logging.
+- ✅ 5. Sessions: start empty, add at any time, reorder (move up/down), supersets, finish, keep
+  unfinished, resume after a kill (checked on the emulator with force-stop), one active session
+  enforced by a partial unique index.
+- ✅ 6. Set logging: values per tracking type, set types, RPE/RIR, notes, last time's values as
+  ghosts accepted in one tap, deltas, copy last time, duplicate, add set, per-machine steps, undo for
+  ticking and deleting, kg/lb/level per set.
+- ✅ 7. Rest timer: auto-start, per-exercise and per-entry durations, ±15 s, stored with the
+  session, live countdown notification, rest-over alert.
+- ✅ 8. History by local day, editable session detail (sets, title, notes, times, adding
+  exercises), trash with 30-day restore and purge on launch.
+- ✅ 9. Backup: zip export through the share sheet; validated import with a safety copy, one
+  transaction and a foreign-key check.
+- ⏳ Open items, carried forward:
+  - Rest-over alert timing: without exact-alarm permission (Android 14+ asks the user) it is
+    scheduled inexactly and can be about a minute late. The countdown in the shade is exact.
+  - Reordering is by "Move up/down"; drag-and-drop is not built yet.
+  - Time is entered in seconds on the keypad (shown as m:ss).
+  - Exercise images are not bundled; the muscle-map fallback is still to design.
+  - Settings → Data health (integrity check) and the exportable error log are not built.
+  - The equipment `available_loads` column (uneven stacks) has no UI yet.
+  - Manual TalkBack pass and 200% font-scale pass still to do; golden tests still pending.
 
 ## Phase 3 — Progress and analytics
 

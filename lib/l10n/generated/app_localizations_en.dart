@@ -916,7 +916,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exerciseFavorite => 'Favourite';
 
   @override
-  String get exercisePinned => 'Pinned';
+  String get exercisePinned => 'Pin';
 
   @override
   String get exerciseMusclesPrimary => 'Main muscles';
