@@ -114,6 +114,10 @@ class DriftExerciseRepository implements ExerciseRepository {
           for (final m in muscles) m.muscleId: m.role == 'primary' ? MuscleRole.primary : MuscleRole.secondary,
         },
         aliases: [for (final a in aliases) a.alias],
+        userAliases: [
+          for (final a in aliases)
+            if (a.isCustom) a.alias,
+        ],
         instructions: instructionsFromJson(row.instructions),
         licenseCode: row.licenseCode,
         licenseAuthor: row.licenseAuthor,

@@ -6,6 +6,9 @@ import '../core/navigation/placeholder_screen.dart';
 import '../features/credits/presentation/credits_screen.dart';
 import '../features/dev_catalog/presentation/catalog_screen.dart';
 import '../features/dev_catalog/presentation/workout_preview_screen.dart';
+import '../features/equipment/presentation/equipment_screen.dart';
+import '../features/exercises/presentation/exercise_detail_screen.dart';
+import '../features/exercises/presentation/exercise_form_screen.dart';
 import '../features/history/presentation/history_screen.dart';
 import '../features/history/presentation/session_screen.dart';
 import '../features/history/presentation/trash_screen.dart';
@@ -70,11 +73,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.trash, builder: (_, _) => const TrashScreen()),
 
       // Library
-      GoRoute(path: Routes.exerciseNew, builder: (_, _) => const PlaceholderScreen(name: 'New exercise')),
-      GoRoute(path: Routes.exerciseEdit, builder: (_, s) => PlaceholderScreen(name: 'Edit ${_id(s)}')),
-      GoRoute(path: Routes.exercise, builder: (_, s) => PlaceholderScreen(name: 'Exercise ${_id(s)}')),
-      GoRoute(path: Routes.equipmentNew, builder: (_, _) => const PlaceholderScreen(name: 'New equipment')),
-      GoRoute(path: Routes.equipment, builder: (_, s) => PlaceholderScreen(name: 'Equipment ${_id(s)}')),
+      GoRoute(path: Routes.exerciseNew, builder: (_, s) => ExerciseFormScreen(initialName: s.extra as String?)),
+      GoRoute(path: Routes.exerciseEdit, builder: (_, s) => ExerciseFormScreen(exerciseId: _id(s))),
+      GoRoute(path: Routes.exercise, builder: (_, s) => ExerciseDetailScreen(exerciseId: _id(s))),
+      GoRoute(path: Routes.equipmentNew, builder: (_, s) => EquipmentScreen(linkExerciseId: s.extra as String?)),
+      GoRoute(path: Routes.equipment, builder: (_, s) => EquipmentScreen(equipmentId: _id(s))),
 
       // Settings
       GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
