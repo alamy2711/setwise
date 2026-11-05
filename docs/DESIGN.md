@@ -1,0 +1,90 @@
+# Setwise — Design direction
+
+Status: Phase 1. Last updated 2026-11-05. Tokens live in `lib/core/design_system/tokens/`. This file
+explains them, and when the two disagree, the code is right and this file gets updated.
+
+## The idea
+
+Setwise is a training memory. The objects of its world are the ones every lifter knows: the
+**weight plate** (the blue 20 kg plate above all), the machine's weight stack and its selector pin,
+the "35 × 8" set notation scribbled in a logbook, and chalk. The design takes its identity from those
+objects instead of from the fitness-app default of neon on black and orange energy.
+
+## Logo
+
+**Plate S.** A weight plate, with its rim, hub and two grip slots, cut so that the solid disc reads
+as an S. It is a plate first and a letter second, so it reads as training without a dumbbell. Built
+on a 256 grid: plate r = 104, rim groove 86–92, hub r = 18, slots 24 tall with round inner ends.
+
+| File (`brand/final/`) | Use |
+| --- | --- |
+| `setwise-symbol-black.svg`, `-white`, `-mono-1f55e0` | The mark at 32 px and larger |
+| `setwise-symbol-small-black.svg` | 16–24 px. The rim groove is dropped because it would close up |
+| `setwise-horizontal-*.svg` | Symbol + wordmark lockup. Clear space is the hub diameter |
+| `setwise-wordmark-black.svg` | Archivo 800, width 112, outlined to paths |
+| `setwise-symbol-app-icon.svg` | Launcher icon source |
+
+Rejected on the way: a weight stack with a pin, which read as a list icon; a slotted square S, which
+could belong to any tech brand; and a tally mark, which read as a hashtag and fell apart at 16 px.
+Concept sheets are in `brand/concepts/`.
+
+## Colour
+
+One ground, one ink, one accent. The accent is **plate blue**, and it goes on data: today's values,
+completed sets, records and the chart line. It is never used on chrome. The main action is filled
+with ink, not with the accent.
+
+| Role | Light | Dark | Use |
+| --- | --- | --- | --- |
+| ground | `#F3F4F2` chalk | `#000000` | Screen background. A cool chalk, not cream |
+| surface | `#FFFFFF` | `#141414` | Cards and sheets. Separated by a tone step, with no borders or shadows |
+| raised | `#ECEEEB` | `#1F1F1F` | Inputs, pressed states, secondary buttons |
+| line / lineStrong | `#E2E4E1` / `#C8CBC7` | `#262626` / `#3A3A3A` | Row rules / control outlines |
+| ink | `#131415` iron | `#F2F2F0` | Text, primary button fill |
+| muted / faint | `#565B5F` / `#63686B` | `#B0B0AE` / `#8E8E8C` | Secondary text / meta and "last time" ghost values. Both pass 4.5:1 |
+| accent | `#1F55E0` plate blue | `#7097FF` | Data, completion, records |
+| positive / negative | `#1E7A4C` / `#C2262C` | `#42C07D` / `#F2606E` | Better/worse than last time, destructive actions |
+
+All text roles were checked at ≥ 4.5:1 on ground, surface and raised in both themes.
+
+## Type
+
+One family, **Archivo** (OFL, bundled), using its width axis:
+
+- Text is set at width 100.
+- **Numbers are set at width 112, with tabular figures and a slashed zero.** That's the stamped look
+  of plate numerals, and it keeps columns of kg and reps aligned.
+- Sizes are 12 / 13 / 15 / 17 / 24 / 32. App titles are 24, never display size. Weights run
+  400–700, and 800 appears only in the wordmark.
+- Sentence case everywhere. No tracked uppercase labels.
+
+## Shape, space, motion
+
+- **Radius** uses the soft family: cards 18, controls 12, sheets 26, chips and toggles fully round.
+- **Spacing** sits on a 4 pt base, with a 16 pt screen gutter.
+- **Elevation**: nothing at rest has a shadow. Sheets, dialogs and toasts float with one soft shadow
+  in light mode, and with a tone step in dark mode.
+- **Motion** is 120 / 200 / 320 ms with an emphasized ease-out. Motion only answers an action:
+  completing a set, opening a sheet, a toast arriving. Reduced-motion settings make every duration
+  zero.
+- **Touch targets** are at least 48 dp. Every custom control has semantics and a visible focus ring
+  for keyboards.
+
+## The one element only Setwise has
+
+**The set ledger.** Each exercise in a workout shows *last time* beside *today*, set by set. Last
+time's values sit in faint ink, marked with a small pin dot, the selector pin from the logo
+exploration. One tap on a set accepts them. Once you change a value, today's figure turns ink, and the
+difference from last time (+2.5 kg, +1 rep) appears in positive or negative. Every set shows its own
+progress at the moment you log it.
+
+## Self-review against generic defaults
+
+| Generic default | What Setwise does instead |
+| --- | --- |
+| Orange or neon accent on navy/black | Plate blue on chalk, and on true neutral black |
+| Inter or Geist | Archivo, using its width axis for numbers |
+| KPI tiles with icons in tinted circles | Numbers set as type, label above value |
+| Accent-filled buttons everywhere | An ink primary button. The accent marks data only |
+| Dumbbell logo | A plate that reads as an S |
+| Shimmer skeletons, illustrated empty states | Flat bars at real size, one-sentence empty states with an action |

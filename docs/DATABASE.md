@@ -1,0 +1,213 @@
+# Setwise — Database schema
+
+Status: Phase 0 proposal, schema version 1. Last updated 2026-11-05.
+
+SQLite through Drift. `PRAGMA foreign_keys = ON`, WAL journal. The decisions behind this design
+(D1–D12) are in [ARCHITECTURE.md](ARCHITECTURE.md#4-key-decisions).
+
+## Conventions
+
+- `id TEXT` primary keys: UUIDv7 for user data, slugs for seeded reference rows.
+- Timestamps are `INTEGER` UTC epoch milliseconds: `created_at`, `updated_at` on every mutable table.
+- `sort_key TEXT` uses fractional indexing, so reordering writes one row instead of renumbering all of
+  them.
+- Booleans are `INTEGER 0/1`. Enums are `TEXT` with a `CHECK` constraint, so a backup is readable.
+- History tables use `ON DELETE RESTRICT` toward catalog rows (exercises, equipment). Child rows use
+  `ON DELETE CASCADE` toward their parent (sets → session exercise → session).
+- No derived statistics are stored (D6). `load_kg` is a SQLite generated column, not a stored copy.
+
+## Entity overview
+
+```
+muscle_groups ─┐                    gyms
+equipment_kinds┤                     │
+categories ────┤                     ▼
+               ▼                  equipment ◄──── exercise_equipment ────► exercises
+           exercises ◄── exercise_muscles                                  ▲  ▲  ▲
+               ▲  ▲  ◄── exercise_aliases                                  │  │  │
+               │  └───── variation_of_id (self)                            │  │  │
+               │                                                           │  │  │
+   favorites / pins / collection_items / exercise_tags ────────────────────┘  │  │
+                                                                              │  │
+workout_sessions ──< session_exercises ──< workout_sets                        │  │
+       │                    └─ exercise_id, equipment_id ──────────────────────┘  │
+       └─ template_id (SET NULL)                                                  │
+workout_templates ──< template_exercises ──< template_sets                        │
+                           └─ exercise_id ────────────────────────────────────────┘
+```
+
+## Reference data (seeded from the bundled dataset, versioned)
+
+**muscle_groups**: `id` slug, `name`, `region` (`upper` | `lower` | `core`), `sort_key`.
+
+**equipment_kinds**: `id` slug (`barbell`, `dumbbell`, `cable`, `machine`, `kettlebell`, `bands`,
+`bodyweight`, …), `name`, `default_load_mode`.
+
+**categories**: `id`, `name`, `is_custom`, `sort_key`. Seeded rows plus the user's own categories.
+
+**dataset_meta**: `key`, `value`. Holds the bundled dataset version and the attribution text.
+
+## Exercises
+
+**exercises**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | TEXT PK | UUIDv7 for custom exercises; a stable derived id for bundled ones |
+| source | TEXT | `bundled` \| `custom` |
+| source_key | TEXT UNIQUE NULL | The dataset's own id. Used to upsert when the dataset updates |
+| name | TEXT | Dataset-owned for bundled rows |
+| custom_name | TEXT NULL | User rename. Never touched by dataset updates |
+| category_id | TEXT FK | |
+| equipment_kind_id | TEXT FK NULL | Generic kind; a specific machine is in `equipment` |
+| tracking_type | TEXT | `weight_reps`, `bodyweight_reps`, `weighted_bodyweight`, `assisted_bodyweight`, `reps_only`, `duration`, `weight_duration`, `distance_duration` |
+| mechanic, force, level | TEXT NULL | From the dataset |
+| instructions | TEXT NULL | JSON array of steps |
+| media_key | TEXT NULL | Asset path of a bundled image, if any |
+| license_code, license_author | TEXT NULL | Per-entry attribution for bundled data (e.g. `CC-BY-SA 4`, author). Shown on the detail screen |
+| variation_of_id | TEXT FK NULL | Self-reference: "Incline DB Press" is a variation of "DB Press" |
+| default_rest_seconds | INTEGER NULL | Overrides the global rest default |
+| archived_at | INTEGER NULL | Hidden from pickers. History is kept (D5) |
+| created_at, updated_at | INTEGER | |
+
+**exercise_muscles**: `exercise_id`, `muscle_id`, `role` (`primary` | `secondary`). PK is
+(exercise_id, muscle_id).
+
+**exercise_aliases**: `id`, `exercise_id`, `alias`. "Chest fly", "Pec deck" and "Butterfly" can all
+find the same exercise.
+
+Search matches a normalized (lowercased, accent-folded) name, custom name and aliases. About 1,000
+rows make an indexed `LIKE` search instant. FTS5 is only added if that stops being true.
+
+## Personal organization
+
+| Table | Columns | Notes |
+| --- | --- | --- |
+| exercise_favorites | exercise_id PK, created_at | |
+| exercise_pins | exercise_id PK, sort_key | User-ordered |
+| collections | id, name, sort_key, created_at, updated_at | "Machines I usually use" |
+| collection_items | collection_id, exercise_id, sort_key | PK is the pair |
+| tags | id, name UNIQUE, color_key | |
+| exercise_tags | exercise_id, tag_id | PK is the pair |
+| search_history | id, query, created_at | Capped at 20 rows |
+
+Recent and frequent exercises are queries over `session_exercises` joined to finished sessions in the
+last 90 days. They are not stored.
+
+## Equipment and gyms
+
+**gyms**: `id`, `name`, `notes`, `archived_at`, timestamps.
+
+**equipment** is a specific machine or implement the user owns or uses.
+
+| Column | Notes |
+| --- | --- |
+| id, name | "Chest press — Machine A" |
+| equipment_kind_id | FK |
+| brand, model | Optional |
+| gym_id | FK NULL |
+| load_unit | `kg` \| `lb` \| `level` (pin number / stack position). Overrides the default unit |
+| base_load | Bar, sled or carriage weight in `load_unit`, NULL if none |
+| increment | Step for the +/- controls, NULL means use the global default |
+| available_loads | JSON array NULL, for stacks with uneven steps (5, 10, 12.5, 15 …) |
+| notes, archived_at, timestamps | |
+
+**exercise_equipment**: `exercise_id`, `equipment_id`, `setup_notes` ("seat 4, back pad 2"),
+`sort_key`. Links which machines the user does an exercise on. The setup note is shown while
+logging.
+
+## Workouts
+
+**workout_sessions**
+
+| Column | Notes |
+| --- | --- |
+| id | |
+| title | NULL means a title is generated from the muscles trained |
+| status | `active` \| `finished`. A partial unique index allows at most one `active` row (D12) |
+| started_at, ended_at | ended_at NULL while active |
+| utc_offset_minutes | Offset at start. Day bucketing uses it |
+| gym_id | FK NULL |
+| template_id | FK NULL, `ON DELETE SET NULL`. Provenance only |
+| notes | |
+| rest_timer_ends_at | INTEGER NULL. Lets the rest timer survive process death |
+| deleted_at | Trash (D8) |
+| created_at, updated_at | |
+
+**session_exercises**
+
+| Column | Notes |
+| --- | --- |
+| id, session_id | FK CASCADE |
+| exercise_id | FK RESTRICT |
+| equipment_id | FK NULL RESTRICT |
+| sort_key | Exercises in any order, reorderable |
+| exercise_name_snapshot, equipment_name_snapshot, tracking_type_snapshot | D5 |
+| superset_key | NULL, or a shared value grouping a superset |
+| rest_seconds | NULL means use the exercise or global default |
+| notes, created_at, updated_at | |
+
+**workout_sets**
+
+| Column | Notes |
+| --- | --- |
+| id, session_exercise_id | FK CASCADE |
+| sort_key | |
+| set_type | `warmup` \| `working` \| `drop` \| `failure` \| `backoff` |
+| load_value | REAL NULL. External load; for assisted exercises, the assistance |
+| load_unit | `kg` \| `lb` \| `level` NULL |
+| load_kg | GENERATED: `kg` → value, `lb` → value × 0.45359237, otherwise NULL |
+| reps | INTEGER NULL |
+| duration_ms, distance_m | NULL unless the tracking type uses them |
+| rpe | REAL NULL, 1–10 in 0.5 steps (CHECK) |
+| rir | INTEGER NULL, 0–10 (CHECK) |
+| completed_at | NULL means planned/uncompleted. Undo clears it |
+| notes, created_at, updated_at | |
+
+Indexes: `workout_sets(session_exercise_id, sort_key)`,
+`session_exercises(exercise_id, equipment_id)`, `session_exercises(session_id, sort_key)`,
+`workout_sessions(started_at) WHERE deleted_at IS NULL`.
+
+**"Previous performance"** for an exercise on a machine is the most recent *finished*, non-deleted
+session containing the same (exercise_id, equipment_id) with at least one completed set. If there
+is none, it falls back to the same exercise on any equipment, labeled with that machine's name.
+
+## Templates
+
+| Table | Columns |
+| --- | --- |
+| template_folders | id, name, sort_key, timestamps |
+| workout_templates | id, folder_id NULL, name, notes, sort_key, archived_at, timestamps |
+| template_exercises | id, template_id CASCADE, exercise_id RESTRICT, equipment_id NULL, sort_key, superset_key, rest_seconds, notes |
+| template_sets | id, template_exercise_id CASCADE, sort_key, set_type, target_reps_min, target_reps_max, target_load_value, target_load_unit, target_rpe, target_duration_ms |
+
+Starting a workout from a template copies rows into the session in one transaction. The template is
+never modified by what happens in the workout. "Save as template" copies the other way.
+
+## Body, recovery and notes
+
+| Table | Columns | Notes |
+| --- | --- | --- |
+| measurement_types | id, name, kind (`mass` \| `length` \| `percent`), is_custom, sort_key | Seeded: body weight, waist, chest, arms, thighs, hips, body fat |
+| body_measurements | id, type_id, measured_at, value, note, timestamps | Canonical units: kg, cm, % |
+| progress_photos | id, taken_at, file_name, pose, note, timestamps | Files live in the app's private storage. Only the relative name is stored |
+| daily_checkins | id, day (`YYYY-MM-DD` UNIQUE), sleep_minutes, energy (1–5), is_rest_day, note, timestamps | |
+| soreness_entries | id, checkin_id CASCADE, muscle_id, level (1–5) | |
+| notes | id, kind (`general` \| `exercise` \| `equipment` \| `session`), ref_id NULL, body, pinned, timestamps | A pinned exercise note shows while logging that exercise |
+
+## Settings
+
+**app_settings**: `key TEXT PK`, `value TEXT` (JSON). This covers the default unit, global
+increments, rest defaults, auto-start rest, theme, the e1RM formula, and keep-screen-on (D9).
+
+## Migrations and integrity
+
+- `schemaVersion` starts at 1. Every change goes through `dart run drift_dev make-migrations`, which
+  writes a schema dump, a typed step migration and a test that migrates real data from every older
+  version.
+- Before running any migration, the database file is copied to `backups/pre-migration-v<N>.sqlite`.
+  The last 3 copies are kept.
+- The dataset seed is idempotent. It upserts by `source_key`, only writes dataset-owned columns, and
+  never deletes a bundled exercise that history references. Exercises removed upstream are archived.
+- Settings → Data health runs `PRAGMA integrity_check` and `PRAGMA foreign_key_check`, and reports
+  orphaned photo files.

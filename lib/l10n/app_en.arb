@@ -1,0 +1,52 @@
+{
+  "@@locale": "en",
+  "appName": "Setwise",
+  "tagline": "Every set, remembered.",
+
+  "navTrain": "Train",
+  "navHistory": "History",
+  "navProgress": "Progress",
+  "navLibrary": "Library",
+
+  "trainTitle": "Train",
+  "trainEmptyTitle": "Nothing logged yet",
+  "trainEmptyMessage": "Start a workout whenever you like. Every set you log is remembered for next time.",
+  "startWorkout": "Start workout",
+  "notBuiltYet": "Workout logging arrives in the next build.",
+
+  "historyTitle": "History",
+  "historyEmptyTitle": "No workouts yet",
+  "historyEmptyMessage": "Finished workouts appear here, newest first. Two in one day is fine.",
+
+  "progressTitle": "Progress",
+  "progressEmptyTitle": "Progress starts with your first workout",
+  "progressEmptyMessage": "Charts and records are calculated from the sets you log, per exercise and per machine.",
+
+  "libraryTitle": "Library",
+  "libraryEmptyTitle": "Exercises, machines and routines",
+  "libraryEmptyMessage": "Your exercise library, gym machines and saved routines will live here.",
+
+  "designSystem": "Design system",
+  "designSystemSubtitle": "Components and screen previews (debug builds only)",
+
+  "actionCancel": "Cancel",
+  "actionDone": "Done",
+  "actionUndo": "Undo",
+  "actionRetry": "Retry",
+  "actionClear": "Clear search",
+  "actionDelete": "Delete",
+  "actionBack": "Back",
+  "actionIncrease": "Increase",
+  "actionDecrease": "Decrease",
+  "actionBackspace": "Delete digit",
+
+  "setLabel": "Set",
+  "lastTimeLabel": "Last time",
+  "repsLabel": "Reps",
+  "completeSet": "Complete set",
+  "setCompleted": "Set {number} done",
+  "@setCompleted": {"placeholders": {"number": {"type": "String"}}},
+
+  "unitKg": "kg",
+  "unitLb": "lb"
+}

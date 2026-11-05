@@ -1,0 +1,158 @@
+# Setwise — Implementation roadmap
+
+Status: Phase 0 approved 2026-11-05 (all recommendations accepted, application ID
+`com.setwise.app`). Phase 1 in progress. Last updated 2026-11-05.
+
+Each phase ends with a report: what was built, files and modules, dependencies added, tests run,
+remaining issues, and the next phase. A feature counts as done only when it works end to end against
+the real database and has tests. Screens with fixture data are labeled as design previews, never as
+features.
+
+## Phase 0 — Discovery and planning ✅
+
+- Inspected the project: the folder was empty. Flutter 3.41.6 is installed and needs upgrading
+  (ARCHITECTURE §1).
+- Read the four design skills: frontend-design, ui-ux-pro-max, taste-skill and logo-design. How each
+  is applied is in "Design process" below.
+- Checked package versions and compatibility (ARCHITECTURE §5).
+- Evaluated exercise datasets and their licensing (below).
+- Wrote the architecture, schema and this plan.
+
+### Exercise dataset: findings (checked 2026-11-05)
+
+| Dataset | Data licence | Media | Commercial offline bundling |
+| --- | --- | --- | --- |
+| **wger** (930 exercises) | CC-BY-SA 3/4 per entry (26 are CC0) | 383 CC-BY-SA images, covering about 30% of exercises; 46 are AI-generated | ✅ with per-entry attribution. A modified copy of the *data* must stay CC-BY-SA. The app's code is not affected |
+| Free Exercise DB (876) | Unlicense for the JSON | 1,746 images the upstream author says were scraped. He advises against commercial use | ⚠️ Text provenance is unclear and the images can't be used |
+| ExerciseDB / AscendAPI | Free tier has no licence. RapidAPI terms reportedly forbid storing content | GIFs (© Gym visual) | ❌ free · ✅ paid offline package ($199/$599, no attribution, no redistribution) |
+| everkinetic (293) | CC-BY-SA 4.0 | Consistent line-art SVG/PNG | ✅ with attribution. Dormant since 2022 |
+
+**Recommendation:**
+
+- Bundle a build-time snapshot of **wger** as the library. Keep each entry's `license` and
+  `license_author`, show an attribution line on the exercise detail and a Credits screen, and publish
+  the transformed data file under CC-BY-SA.
+- Use Free Exercise DB only as a taxonomy reference (force / mechanic / level, its 17-muscle list).
+  No text or images from it.
+- Images: wger and everkinetic CC-BY-SA art where it exists. Elsewhere, a consistent in-house fallback
+  (a muscle-map diagram per exercise), so the library looks uniform rather than half-illustrated.
+- The paid ExerciseDB package stays an option if complete animated demos become a priority.
+
+This is not legal advice. Have the attribution approach reviewed before a commercial release.
+
+## Phase 1 — Brand and design system
+
+1. **Project scaffold**: `flutter create` with the agreed application id, folder structure, lints,
+   l10n, go_router shell with 4 tabs, Riverpod, and the bundled fonts. `main.dart` stays tiny.
+2. **Logo** (logo-design skill): brief → category clichés → 8–12 one-line concepts → three built in
+   SVG in black → audit, preview sheet and 16 px test → **checkpoint: you pick a direction** →
+   colour, lockups, small-size cut, launcher icon (adaptive + monochrome themed icon for Android 13+),
+   splash, in-app mark.
+3. **Design direction** (frontend-design two-pass plan + taste-skill app-screen rules): palette as
+   named tokens for light and dark, one typeface with real tabular figures, a type scale, spacing,
+   radii, elevation and motion. Then a self-review against generic defaults → **checkpoint: you
+   approve the direction** with hi-fi mockups of Home, Active workout, Exercise picker, Exercise
+   progress and History.
+4. **Component library** in `core/design_system/components`: buttons, cards, bottom nav, sheets,
+   dialogs, text fields, number stepper (weight/reps), set row, exercise picker shell, search field,
+   tabs/segmented control, chips, toasts, and empty/loading/error states. Each has light and dark
+   golden tests, semantics, and 48dp targets. A debug-only component catalog route shows them all.
+
+Exit criteria: app builds and runs on the emulator, catalog renders in both themes, goldens pass,
+TalkBack reads every component.
+
+**Status (2026-11-05):**
+
+- ✅ Scaffold, logo ("Plate S"), design direction ([DESIGN.md](DESIGN.md)), launcher icon, splash.
+- ✅ Components and catalog, verified on the emulator in light and dark.
+- ✅ Hi-fi workout-logging preview.
+- ✅ 63 tests: number formatting and stepping, component behaviour and semantics, 48 dp targets,
+  keyboard activation, and a WCAG contrast check on every text/background token pair.
+- ⏳ Moved to the phases that need real data:
+  - the exercise selector and the History screen (Phase 2);
+  - the chart wrapper and the Exercise progress screen (Phase 3, with fl_chart).
+- ⏳ Not done yet:
+  - Golden image tests. They need the font loaded into the test environment; behaviour and contrast
+    tests cover the same rules for now.
+  - A manual TalkBack pass. Semantics are asserted in tests, but no one has listened through a
+    screen reader yet.
+
+## Phase 2 — Core workout loop
+
+The aim of this phase: open the app, see your exercises, pick one, see last time, log today.
+
+1. Database v1 (all tables in DATABASE.md that Phase 2 needs), migrations harness, seed importer.
+2. Exercise library: search, filters (muscle, equipment kind, category), detail, custom exercises,
+   aliases, variations, archive.
+3. Favorites and pins. The smart picker orders pinned → favorites → frequent → recent → all, in one
+   sheet with search at the top.
+4. Equipment and gyms: create machines with load unit, base load, increment, setup notes. Link to
+   exercises.
+5. Workout session: start empty, add any exercise at any time, reorder, supersets, finish, keep
+   unfinished, resume after kill or reboot, one active session rule.
+6. Set logging: weight/reps/duration/distance by tracking type, RPE/RIR, set types, notes. Previous
+   performance shown inline as ghost values that a single tap accepts. Copy last session, duplicate
+   set, quick-add, steppers with per-machine increments, undo completion, kg/lb.
+7. Rest timer: auto-start option, per-exercise durations, survives process death, notification when
+   finished.
+8. History: list by day (two sessions a day are fine), session detail, edit past sessions, trash with
+   30-day restore.
+9. Backup: export/import zip (moved forward from later phases, because once real workouts are logged
+   they need to be protected).
+
+Tests: repository tests on in-memory Drift, migration tests, "previous performance" rules (same
+machine vs fallback, deleted sessions ignored, same-day sessions), an integration test that kills the
+app mid-workout and resumes, and a backup round-trip with byte-for-byte equality of data.
+
+## Phase 3 — Progress and analytics
+
+- Exercise progress: weight, reps, volume, e1RM (Epley by default, Brzycki selectable, formula
+  shown), best sets, session history, machine filter and machine comparison.
+- PR detection: heaviest load, most reps at a load, best e1RM, best session volume, scoped per
+  (exercise, equipment) (D4). Shown as they happen and in history.
+- Overview: workouts, sets, reps, volume, frequency, average duration, weekly consistency, muscle
+  distribution, most trained, most improved.
+- Time filters: today, day, week, month, year, all time, custom range, and period comparison.
+- Charts: one design-system chart wrapper over fl_chart (line, bars, ring), with tap to inspect.
+- A 5-year synthetic dataset generator for performance tests (budget: <100 ms per query).
+
+## Phase 4 — Personalization and body
+
+Templates (folders, duplicate, start from, save as), collections, tags, custom sorting, body
+measurements and charts, progress photos with before/after comparison, notes (general, exercise,
+machine, session), recovery check-ins (sleep, energy, soreness, rest days).
+
+## Phase 5 — Advanced
+
+Health Connect (opt-in: body weight read/write, steps read), a step summary, reminders through local
+notifications (optional, never guilt-based), rule-based insights with "why am I seeing this" showing
+the exact data, and a home-screen widget (start workout and last session).
+
+## Phase 6 — Quality assurance
+
+Database integrity and migration from every released version. Restart during an active workout.
+Multiple sessions per day. Gaps of weeks and months. Renaming, archiving and re-tracking exercises
+and equipment. Backup and restore including photos. Both themes. Small (360dp), large and tablet
+widths. Large-history performance. TalkBack and 200% font scale. A release build with R8.
+
+## Design process (how the skills are applied)
+
+- **frontend-design**: the subject drives the design. Plan tokens in two passes and review the plan
+  against generic defaults before building. Spend boldness in one place. Copy is in plain, active
+  voice.
+- **taste-skill**: Setwise screens are *app screens*, so `references/app-screens.md` applies. Colour
+  goes on data, not chrome. Numbers are type, not tiles. Surfaces are flat. No icons in tinted
+  circles, no sparklines on KPIs, no gradients or glass. Real zeros and honest empty states. Its HTML
+  inspector scripts don't run on Flutter, so its rules become golden tests and a written review
+  checklist.
+- **ui-ux-pro-max**: used for the accessibility, touch, form and chart rules and its Flutter stack
+  guidance. Its generated preset (orange on a slate-navy dark theme with Inter) is the generic
+  fitness default that the other two skills warn against, so its palette is not used.
+- **logo-design**: full workflow with its audit, preview and concept-sheet scripts, and a stop at the
+  concept checkpoint.
+
+**Starting hypothesis for the identity** (to be tested in Phase 1, not decided yet): the subject is a
+training memory. Its world is the paper logbook, "35 × 8" set notation, the selector pin in a
+machine's weight stack (it marks where you left off), stamped plate numbers, and chalk. A logbook's
+calm, a single strong typeface with tabular figures for numbers, and colour reserved for progress and
+records. Not neon on black, not orange energy.
