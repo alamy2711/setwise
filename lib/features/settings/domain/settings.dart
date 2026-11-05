@@ -14,7 +14,7 @@ class Settings {
     this.restSeconds = 90,
     this.restAutoStart = true,
     this.restNotify = false,
-    this.themeMode = ThemeMode.system,
+    this.themeMode = ThemeMode.dark,
     this.keepScreenOn = false,
     this.e1rmFormula = E1rmFormula.epley,
     this.lengthUnit = LengthUnit.cm,

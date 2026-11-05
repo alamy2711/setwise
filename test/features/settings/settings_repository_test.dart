@@ -18,7 +18,7 @@ void main() {
     expect(s.restSeconds, 90);
     expect(s.restAutoStart, isTrue);
     expect(s.restNotify, isFalse);
-    expect(s.themeMode, ThemeMode.system);
+    expect(s.themeMode, ThemeMode.dark);
     await db.close();
   });
 
@@ -49,7 +49,7 @@ void main() {
     await repo.set(SettingsKeys.defaultUnit, 'stone');
     final s = await repo.get();
     expect(s.restAutoStart, isTrue);
-    expect(s.themeMode, ThemeMode.system);
+    expect(s.themeMode, ThemeMode.dark);
     expect(s.defaultUnit, LoadUnit.kg);
     await db.close();
   });

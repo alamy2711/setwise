@@ -19,10 +19,10 @@ abstract final class SwSpace {
 
 /// Radius, soft family. Nested radii step down.
 abstract final class SwRadius {
-  static const double sm = 8;
-  static const double md = 12;
-  static const double lg = 18;
-  static const double xl = 26;
+  static const double sm = 10;
+  static const double md = 14;
+  static const double lg = 22;
+  static const double xl = 28;
   static const double full = 999;
 
   static const BorderRadius smAll = BorderRadius.all(Radius.circular(sm));
@@ -36,11 +36,11 @@ abstract final class SwRadius {
 abstract final class SwSize {
   /// Minimum touch target.
   static const double touch = 48;
-  static const double button = 52;
-  static const double buttonCompact = 40;
+  static const double button = 56;
+  static const double buttonCompact = 44;
   static const double field = 48;
   static const double chip = 36;
-  static const double icon = 20;
+  static const double icon = 22;
   static const double iconSmall = 16;
   static const double navBar = 64;
   static const double setRow = 56;

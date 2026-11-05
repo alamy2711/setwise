@@ -63,7 +63,7 @@ class SwColors {
   final Color primary;
   final Color onPrimary;
 
-  /// Plate blue: data, completion and records. Never chrome.
+  /// Plate orange: data, completion, records and the main action.
   final Color accent;
   final Color onAccent;
   final Color accentSoft;
@@ -81,8 +81,8 @@ class SwColors {
   /// Behind sheets and dialogs.
   final Color scrim;
 
-  /// Categorical chart palette, assigned in this fixed order and never cycled: plate blue (the
-  /// accent), orange, teal, violet, magenta, ochre. Each is >= 3:1 on [surface] and [ground].
+  /// Categorical chart palette, assigned in this fixed order and never cycled: plate orange (the
+  /// accent), teal, violet, magenta, ochre, slate. Each is >= 3:1 on [surface] and [ground].
   /// Checked with the dataviz palette validator: the first four pass every pair (lines can cross
   /// anywhere), and all six pass as neighbours (ring segments, including the wrap-around).
   /// Red and green are left out so a series never reads as [negative] or [positive].
@@ -93,54 +93,54 @@ class SwColors {
 
   static const light = SwColors(
     brightness: Brightness.light,
-    ground: Color(0xFFF3F4F2),
+    ground: Color(0xFFF2F3F5),
     surface: Color(0xFFFFFFFF),
-    raised: Color(0xFFECEEEB),
-    line: Color(0xFFE2E4E1),
-    lineStrong: Color(0xFFC8CBC7),
-    ink: Color(0xFF131415),
-    muted: Color(0xFF565B5F),
-    faint: Color(0xFF63686B),
-    primary: Color(0xFF131415),
+    raised: Color(0xFFE9EBEE),
+    line: Color(0xFFE1E3E7),
+    lineStrong: Color(0xFFC6CAD0),
+    ink: Color(0xFF111316),
+    muted: Color(0xFF545A62),
+    faint: Color(0xFF626870),
+    primary: Color(0xFFC2320A),
     onPrimary: Color(0xFFFFFFFF),
-    accent: Color(0xFF1F55E0),
+    accent: Color(0xFFC2320A),
     onAccent: Color(0xFFFFFFFF),
-    accentSoft: Color(0xFFE7EDFC),
-    accentOnInverse: Color(0xFF9DB6FF),
-    positive: Color(0xFF1E7A4C),
+    accentSoft: Color(0xFFFFF0EA),
+    accentOnInverse: Color(0xFFFF8A5C),
+    positive: Color(0xFF1B7246),
     positiveSoft: Color(0xFFDCF5E6),
-    negative: Color(0xFFC2262C),
+    negative: Color(0xFFB4232A),
     negativeSoft: Color(0xFFFCE9E8),
     warning: Color(0xFF92400E),
     warningSoft: Color(0xFFFFF6E0),
     scrim: Color(0x66000000),
     chartSeries: [
-      Color(0xFF1F55E0),
-      Color(0xFFE5620C),
+      Color(0xFFC2320A),
       Color(0xFF0B968A),
-      Color(0xFFA26BF5),
+      Color(0xFF8B5CF6),
       Color(0xFFC42A86),
       Color(0xFF957300),
+      Color(0xFF5B6B7A),
     ],
-    chartMuted: Color(0xFF868B89),
+    chartMuted: Color(0xFF868B91),
   );
 
   static const dark = SwColors(
     brightness: Brightness.dark,
-    ground: Color(0xFF000000),
-    surface: Color(0xFF141414),
-    raised: Color(0xFF1F1F1F),
-    line: Color(0xFF262626),
-    lineStrong: Color(0xFF3A3A3A),
-    ink: Color(0xFFF2F2F0),
-    muted: Color(0xFFB0B0AE),
-    faint: Color(0xFF8E8E8C),
-    primary: Color(0xFFF2F2F0),
-    onPrimary: Color(0xFF000000),
-    accent: Color(0xFF7097FF),
-    onAccent: Color(0xFF000000),
-    accentSoft: Color(0xFF19202F),
-    accentOnInverse: Color(0xFF1F55E0),
+    ground: Color(0xFF0C0D0F),
+    surface: Color(0xFF17191C),
+    raised: Color(0xFF22252A),
+    line: Color(0xFF2A2D32),
+    lineStrong: Color(0xFF3C4046),
+    ink: Color(0xFFF4F5F6),
+    muted: Color(0xFFA9AEB5),
+    faint: Color(0xFF8C9199),
+    primary: Color(0xFFFF6A33),
+    onPrimary: Color(0xFF0C0D0F),
+    accent: Color(0xFFFF6A33),
+    onAccent: Color(0xFF0C0D0F),
+    accentSoft: Color(0xFF2B1A12),
+    accentOnInverse: Color(0xFFC2320A),
     positive: Color(0xFF42C07D),
     positiveSoft: Color(0xFF12291C),
     negative: Color(0xFFF2606E),
@@ -149,14 +149,14 @@ class SwColors {
     warningSoft: Color(0xFF2B2213),
     scrim: Color(0x99000000),
     chartSeries: [
-      Color(0xFF7097FF),
-      Color(0xFFE0702A),
-      Color(0xFF1FA38F),
-      Color(0xFF8E4FE8),
+      Color(0xFFFF6A33),
+      Color(0xFF1FB5A3),
+      Color(0xFFA58BFA),
       Color(0xFFE2559F),
-      Color(0xFFB88A12),
+      Color(0xFFC9A227),
+      Color(0xFF8A9AAA),
     ],
-    chartMuted: Color(0xFF666B69),
+    chartMuted: Color(0xFF666C73),
   );
 
   SwColors lerp(SwColors other, double t) {
