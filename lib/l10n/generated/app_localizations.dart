@@ -1618,12 +1618,6 @@ abstract class AppLocalizations {
   /// **'Muscles'**
   String get libraryFilterMuscles;
 
-  /// No description provided for @libraryFilterEquipment.
-  ///
-  /// In en, this message translates to:
-  /// **'Equipment type'**
-  String get libraryFilterEquipment;
-
   /// No description provided for @libraryShowArchived.
   ///
   /// In en, this message translates to:
@@ -1708,12 +1702,6 @@ abstract class AppLocalizations {
   /// **'Machines'**
   String get exerciseMachines;
 
-  /// No description provided for @exerciseMachinesEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Link the machines you use for this exercise. Each keeps its own history and setup note.'**
-  String get exerciseMachinesEmpty;
-
   /// No description provided for @exerciseLinkMachine.
   ///
   /// In en, this message translates to:
@@ -1743,12 +1731,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seat 4, back pad 2'**
   String get exerciseSetupNoteHint;
-
-  /// No description provided for @exerciseSetupNoteHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Shown while you log this exercise on this machine.'**
-  String get exerciseSetupNoteHelper;
 
   /// No description provided for @exerciseOpenMachine.
   ///
@@ -1918,12 +1900,6 @@ abstract class AppLocalizations {
   /// **'Equipment type'**
   String get exerciseFormEquipment;
 
-  /// No description provided for @exerciseFormEquipmentHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional. Tap again to clear.'**
-  String get exerciseFormEquipmentHelper;
-
   /// No description provided for @exerciseFormTracking.
   ///
   /// In en, this message translates to:
@@ -2026,35 +2002,17 @@ abstract class AppLocalizations {
   /// **'Load unit'**
   String get equipmentUnit;
 
-  /// No description provided for @equipmentUnitHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Pin position is for stacks numbered by plate instead of weight. It never mixes with kg totals.'**
-  String get equipmentUnitHelper;
-
   /// No description provided for @equipmentBaseLoad.
   ///
   /// In en, this message translates to:
   /// **'Starting weight'**
   String get equipmentBaseLoad;
 
-  /// No description provided for @equipmentBaseLoadHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'The bar, sled or carriage weight, if it counts.'**
-  String get equipmentBaseLoadHelper;
-
   /// No description provided for @equipmentIncrement.
   ///
   /// In en, this message translates to:
   /// **'Step'**
   String get equipmentIncrement;
-
-  /// No description provided for @equipmentIncrementHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'How much + and − change the load. Empty uses the default from settings.'**
-  String get equipmentIncrementHelper;
 
   /// No description provided for @equipmentIncrementInvalid.
   ///
@@ -2759,12 +2717,6 @@ abstract class AppLocalizations {
   /// **'No finished workouts with this exercise yet.'**
   String get exerciseProgressNone;
 
-  /// No description provided for @exerciseProgressOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Progress'**
-  String get exerciseProgressOpen;
-
   /// No description provided for @exerciseProgressSummary.
   ///
   /// In en, this message translates to:
@@ -3316,12 +3268,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add to collection'**
   String get collectionAddTo;
-
-  /// No description provided for @collectionNoneForExercise.
-  ///
-  /// In en, this message translates to:
-  /// **'Not in any collection yet.'**
-  String get collectionNoneForExercise;
 
   /// No description provided for @collectionPickerEmpty.
   ///
@@ -5204,6 +5150,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Average of the {weeks} weeks before'**
   String insightAverageOfWeeks(int weeks);
+
+  /// No description provided for @libraryV2ThumbLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{muscles} · {equipment}'**
+  String libraryV2ThumbLabel(String muscles, String equipment);
+
+  /// No description provided for @libraryV2TapMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap muscles to filter'**
+  String get libraryV2TapMuscles;
+
+  /// No description provided for @libraryV2ShowResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No matches} =1{Show 1 exercise} other{Show {count} exercises}}'**
+  String libraryV2ShowResults(int count);
+
+  /// No description provided for @libraryV2Last.
+  ///
+  /// In en, this message translates to:
+  /// **'Last'**
+  String get libraryV2Last;
+
+  /// No description provided for @libraryV2Best.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get libraryV2Best;
+
+  /// No description provided for @libraryV2AddToWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to workout'**
+  String get libraryV2AddToWorkout;
+
+  /// No description provided for @libraryV2AddedToWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your workout'**
+  String get libraryV2AddedToWorkout;
+
+  /// No description provided for @libraryV2OpenWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get libraryV2OpenWorkout;
+
+  /// No description provided for @libraryV2Steps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 step} other{{count} steps}}'**
+  String libraryV2Steps(int count);
+
+  /// No description provided for @libraryV2MoreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get libraryV2MoreDetails;
+
+  /// No description provided for @libraryV2PickerAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Add 1 exercise} other{Add {count} exercises}}'**
+  String libraryV2PickerAdd(int count);
+
+  /// No description provided for @libraryV2FormMusclesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the figure to mark muscles'**
+  String get libraryV2FormMusclesHint;
+
+  /// No description provided for @libraryV2NoMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'No muscles marked'**
+  String get libraryV2NoMuscles;
 }
 
 class _AppLocalizationsDelegate

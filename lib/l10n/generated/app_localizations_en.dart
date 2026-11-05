@@ -890,9 +890,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryFilterMuscles => 'Muscles';
 
   @override
-  String get libraryFilterEquipment => 'Equipment type';
-
-  @override
   String get libraryShowArchived => 'Show archived';
 
   @override
@@ -945,10 +942,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exerciseMachines => 'Machines';
 
   @override
-  String get exerciseMachinesEmpty =>
-      'Link the machines you use for this exercise. Each keeps its own history and setup note.';
-
-  @override
   String get exerciseLinkMachine => 'Link a machine';
 
   @override
@@ -963,10 +956,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exerciseSetupNoteHint => 'Seat 4, back pad 2';
-
-  @override
-  String get exerciseSetupNoteHelper =>
-      'Shown while you log this exercise on this machine.';
 
   @override
   String get exerciseOpenMachine => 'Open machine';
@@ -1062,9 +1051,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exerciseFormEquipment => 'Equipment type';
 
   @override
-  String get exerciseFormEquipmentHelper => 'Optional. Tap again to clear.';
-
-  @override
   String get exerciseFormTracking => 'What you log';
 
   @override
@@ -1120,22 +1106,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipmentUnit => 'Load unit';
 
   @override
-  String get equipmentUnitHelper =>
-      'Pin position is for stacks numbered by plate instead of weight. It never mixes with kg totals.';
-
-  @override
   String get equipmentBaseLoad => 'Starting weight';
 
   @override
-  String get equipmentBaseLoadHelper =>
-      'The bar, sled or carriage weight, if it counts.';
-
-  @override
   String get equipmentIncrement => 'Step';
-
-  @override
-  String get equipmentIncrementHelper =>
-      'How much + and − change the load. Empty uses the default from settings.';
 
   @override
   String get equipmentIncrementInvalid => 'The step must be more than zero.';
@@ -1581,9 +1555,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No finished workouts with this exercise yet.';
 
   @override
-  String get exerciseProgressOpen => 'Progress';
-
-  @override
   String exerciseProgressSummary(String workouts, String date) {
     return '$workouts · last $date';
   }
@@ -1929,9 +1900,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get collectionAddTo => 'Add to collection';
-
-  @override
-  String get collectionNoneForExercise => 'Not in any collection yet.';
 
   @override
   String get collectionPickerEmpty =>
@@ -3102,4 +3070,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String insightAverageOfWeeks(int weeks) {
     return 'Average of the $weeks weeks before';
   }
+
+  @override
+  String libraryV2ThumbLabel(String muscles, String equipment) {
+    return '$muscles · $equipment';
+  }
+
+  @override
+  String get libraryV2TapMuscles => 'Tap muscles to filter';
+
+  @override
+  String libraryV2ShowResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count exercises',
+      one: 'Show 1 exercise',
+      zero: 'No matches',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryV2Last => 'Last';
+
+  @override
+  String get libraryV2Best => 'Best';
+
+  @override
+  String get libraryV2AddToWorkout => 'Add to workout';
+
+  @override
+  String get libraryV2AddedToWorkout => 'Added to your workout';
+
+  @override
+  String get libraryV2OpenWorkout => 'Open';
+
+  @override
+  String libraryV2Steps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryV2MoreDetails => 'More details';
+
+  @override
+  String libraryV2PickerAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count exercises',
+      one: 'Add 1 exercise',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryV2FormMusclesHint => 'Tap the figure to mark muscles';
+
+  @override
+  String get libraryV2NoMuscles => 'No muscles marked';
 }

@@ -28,6 +28,28 @@ void main() {
   List<String> listedNames(WidgetTester tester) =>
       [for (final r in tester.widgetList<ExerciseRow>(find.byType(ExerciseRow))) r.exercise.displayName];
 
+  /// The exercise page's own scrollable (its variations scroll sideways inside it).
+  final page = find.byType(Scrollable).first;
+
+  testWidgets('the collection picker adds several exercises in the order they were ticked', (tester) async {
+    final h = await LibraryHarness.pump(tester);
+    final id = await h.run(() => h.container.read(organizationRepositoryProvider).createCollection('Pull day'));
+    h.router.go(Routes.collectionPath(id));
+    await h.settle();
+    await h.tap(find.widgetWithText(SwButton, 'Add exercise'));
+    await h.tap(find.text('Pull-up').last);
+    await h.tap(find.text('Lat pulldown').last);
+    await h.tap(find.text('Squat').last);
+    await h.tap(find.text('Add 3 exercises'));
+    expect(await items(h), ['wger:pullup', 'wger:pulldown', 'wger:squat']);
+    expect(listedNames(tester), ['Pull-up', 'Lat pulldown', 'Squat']);
+
+    // Exercises already in the collection aren't offered again.
+    await h.tap(find.byTooltip('Add exercise'));
+    expect(find.widgetWithText(ExerciseRow, 'Pull-up'), findsOneWidget, reason: 'only the collection row behind');
+    await h.dispose();
+  });
+
   testWidgets('create a collection, add, reorder and remove exercises, rename and delete it', (tester) async {
     final h = await LibraryHarness.pump(tester);
     await h.tap(find.text('Collections'));
@@ -41,8 +63,14 @@ void main() {
 
     await h.tap(find.widgetWithText(SwButton, 'Add exercise'));
     await h.tap(find.text('Bench press').last);
+    await h.tap(find.text('Add 1 exercise'));
     await h.tap(find.byTooltip('Add exercise'));
+    // A second tap unticks.
+    await h.tap(find.text('Pull-up').last);
     await h.tap(find.text('Squat').last);
+    expect(find.text('Add 2 exercises'), findsOneWidget);
+    await h.tap(find.text('Pull-up').last);
+    await h.tap(find.text('Add 1 exercise'));
     expect(await items(h), ['wger:bench', 'wger:squat']);
     expect(find.text('2 exercises'), findsOneWidget);
     expect(listedNames(tester), ['Bench press', 'Squat']);
@@ -85,29 +113,28 @@ void main() {
     final h = await LibraryHarness.pump(tester, location: Routes.exercisePath('wger:bench'));
     await h.run(() => h.container.read(organizationRepositoryProvider).createCollection('Push day'));
     await h.settle();
-    await tester.scrollUntilVisible(find.text('Not in any collection yet.'), 300);
+    await tester.scrollUntilVisible(find.text('Add to collection'), 300, scrollable: page);
 
     await h.tap(find.text('Add to collection'));
     await h.tap(find.widgetWithText(SwSwitchRow, 'Push day'));
     await closeSheet(h);
-    expect(find.widgetWithText(SwListRow, 'Push day'), findsOneWidget);
+    expect(find.widgetWithText(SwChip, 'Push day'), findsOneWidget);
 
     await h.tap(find.text('Add to collection'));
     await h.tap(find.widgetWithText(SwButton, 'New collection'));
     await tester.enterText(fieldLabeled('Name'), 'Chest');
     await h.tap(find.widgetWithText(SwButton, 'Create'));
-    expect(find.widgetWithText(SwListRow, 'Chest'), findsOneWidget,
-        reason: 'a new collection starts with the exercise');
+    expect(find.widgetWithText(SwChip, 'Chest'), findsOneWidget, reason: 'a new collection starts with the exercise');
     expect((await h.run(() => h.db.select(h.db.collectionItems).get())).length, 2);
 
-    await h.tap(find.widgetWithText(SwListRow, 'Chest'));
+    await h.tap(find.widgetWithText(SwChip, 'Chest'));
     expect(listedNames(tester), ['Bench press']);
     await h.dispose();
   });
 
   testWidgets('tag an exercise, filter the library by it, and manage tags', (tester) async {
     final h = await LibraryHarness.pump(tester, location: Routes.exercisePath('wger:bench'));
-    await tester.scrollUntilVisible(find.widgetWithText(SwChip, 'Add tag'), 300);
+    await tester.scrollUntilVisible(find.widgetWithText(SwChip, 'Add tag'), 300, scrollable: page);
     await h.tap(find.widgetWithText(SwChip, 'Add tag'));
     expect(find.text('No tags yet. Type the first one below.'), findsOneWidget);
     await tester.enterText(fieldLabeled('New tag'), 'Home gym');
@@ -128,14 +155,14 @@ void main() {
     });
     h.router.go(Routes.library);
     await h.settle();
-    await h.tap(find.text('Filters'));
+    await h.tap(find.byTooltip('Filters'));
     await h.tap(find.widgetWithText(SwChip, 'Home gym'));
-    await h.tap(find.text('Done'));
-    expect(find.text('Filters, 1 on'), findsOneWidget);
+    await h.tap(find.text('Show 1 exercise'));
+    expect(find.byTooltip('Filters, 1 on'), findsOneWidget);
     expect(find.text('1 exercise'), findsOneWidget);
     expect(listedNames(tester), ['Bench press']);
 
-    await h.tap(find.text('Filters, 1 on'));
+    await h.tap(find.byTooltip('Filters, 1 on'));
     await h.tap(find.text('Manage tags'));
     expect(find.text('Tags'), findsOneWidget);
     expect(find.text('1 exercise'), findsNWidgets(2));
@@ -162,7 +189,7 @@ void main() {
       await org.deleteTag((await h.db.select(h.db.tags).getSingle()).id);
     });
     await h.tap(find.byTooltip('Back'));
-    expect(find.text('Filters'), findsOneWidget);
+    expect(find.byTooltip('Filters'), findsOneWidget);
     expect(find.text('8 exercises'), findsOneWidget);
     await h.dispose();
   });

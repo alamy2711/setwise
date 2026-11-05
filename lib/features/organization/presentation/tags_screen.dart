@@ -48,10 +48,17 @@ class TagsScreen extends ConsumerWidget {
                       : Column(
                           children: [
                             for (var i = 0; i < list.length; i++) ...[
-                              if (i > 0) const SwDivider(),
+                              if (i > 0) const SwDivider(indent: 68),
                               SwListRow(
                                 title: list[i].name,
                                 subtitle: l.tagCount(list[i].count),
+                                leading: Container(
+                                  width: 40,
+                                  height: 40,
+                                  decoration: BoxDecoration(color: context.sw.colors.raised, shape: BoxShape.circle),
+                                  alignment: Alignment.center,
+                                  child: SwIcon(SwIcons.tags, size: SwSize.icon - 2, color: context.sw.colors.accent),
+                                ),
                                 trailing: SwIcon(SwIcons.ellipsis, size: SwSize.icon, color: context.sw.colors.faint),
                                 onTap: () => _openMenu(context, ref, list[i]),
                               ),
