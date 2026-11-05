@@ -13,6 +13,9 @@ import '../features/history/presentation/history_screen.dart';
 import '../features/history/presentation/session_screen.dart';
 import '../features/history/presentation/trash_screen.dart';
 import '../features/library/presentation/library_screen.dart';
+import '../features/notes/presentation/notebook_screen.dart';
+import '../features/organization/presentation/collection_screen.dart';
+import '../features/organization/presentation/tags_screen.dart';
 import '../features/progress/presentation/exercise_progress_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
@@ -46,6 +49,12 @@ abstract final class Routes {
   static const equipment = '/equipment/:id';
   static String equipmentPath(String id) => '/equipment/$id';
   static const equipmentNew = '/equipment-new';
+
+  // Collections, tags and notes (Phase 4)
+  static const collection = '/collection/:id';
+  static String collectionPath(String id) => '/collection/$id';
+  static const tags = '/tags';
+  static const notes = '/notes';
 
   static const settings = '/settings';
   static const credits = '/settings/credits';
@@ -92,6 +101,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.exercise, builder: (_, s) => ExerciseDetailScreen(exerciseId: _id(s))),
       GoRoute(path: Routes.equipmentNew, builder: (_, s) => EquipmentScreen(linkExerciseId: s.extra as String?)),
       GoRoute(path: Routes.equipment, builder: (_, s) => EquipmentScreen(equipmentId: _id(s))),
+
+      // Collections, tags and notes
+      GoRoute(path: Routes.collection, builder: (_, s) => CollectionScreen(collectionId: _id(s))),
+      GoRoute(path: Routes.tags, builder: (_, _) => const TagsScreen()),
+      GoRoute(path: Routes.notes, builder: (_, _) => const NotebookScreen()),
 
       // Settings
       GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),

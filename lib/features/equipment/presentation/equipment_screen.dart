@@ -12,6 +12,8 @@ import '../../../core/units/number_format.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/application/exercise_providers.dart';
 import '../../exercises/presentation/exercise_row.dart';
+import '../../notes/domain/note.dart';
+import '../../notes/presentation/note_widgets.dart';
 import '../application/equipment_providers.dart';
 import '../domain/equipment.dart';
 
@@ -356,6 +358,9 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
           if (_existing != null) ...[
             SliverToBoxAdapter(child: SwSectionHeader(title: l.equipmentLinkedExercises)),
             SliverToBoxAdapter(child: SwGutter(child: _LinkedExercises(equipmentId: _existing!.id))),
+            SliverToBoxAdapter(
+              child: NotesSection(kind: NoteKind.equipment, refId: _existing!.id, emptyMessage: l.noteMachineEmpty),
+            ),
           ],
         ],
       ),

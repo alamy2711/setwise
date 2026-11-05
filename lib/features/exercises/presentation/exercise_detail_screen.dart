@@ -10,6 +10,9 @@ import '../../../core/l10n/labels.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../equipment/application/equipment_providers.dart';
 import '../../equipment/domain/equipment.dart';
+import '../../notes/domain/note.dart';
+import '../../notes/presentation/note_widgets.dart';
+import '../../organization/presentation/exercise_organization.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../workout/presentation/workout_format.dart';
 import '../../../core/time/clock.dart';
@@ -243,6 +246,13 @@ class _DetailBody extends ConsumerWidget {
             child: SwGutter(child: SwCard(child: Text(detail.aliases.join(', '), style: sw.text.body))),
           ),
         ],
+
+        // Notes, tags and collections
+        SliverToBoxAdapter(
+          child: NotesSection(kind: NoteKind.exercise, refId: e.id, emptyMessage: l.noteExerciseEmpty),
+        ),
+        SliverToBoxAdapter(child: ExerciseTagsSection(exerciseId: e.id)),
+        SliverToBoxAdapter(child: ExerciseCollectionsSection(exerciseId: e.id)),
 
         if (detail.instructions.isNotEmpty) ...[
           SliverToBoxAdapter(child: SwSectionHeader(title: l.exerciseInstructions)),

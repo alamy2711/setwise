@@ -56,6 +56,7 @@ class TrainScreen extends ConsumerWidget {
         child: SetwiseMark(size: 28, semanticLabel: l.appName),
       ),
       actions: [
+        SwIconButton(icon: LucideIcons.notebookPen, semanticLabel: l.noteNotebook, onPressed: () => context.push(Routes.notes)),
         SwIconButton(icon: LucideIcons.settings, semanticLabel: l.actionSettings, onPressed: () => context.push(Routes.settings)),
         const SizedBox(width: SwSpace.xs),
       ],
