@@ -9,6 +9,8 @@ import '../features/equipment/data/drift_equipment_repository.dart';
 import '../features/equipment/domain/equipment.dart';
 import '../features/exercises/data/drift_exercise_repository.dart';
 import '../features/exercises/domain/exercise_repository.dart';
+import '../features/insights/data/drift_insights_repository.dart';
+import '../features/insights/domain/insight.dart';
 import '../features/notes/data/drift_notes_repository.dart';
 import '../features/notes/domain/note.dart';
 import '../features/organization/data/drift_organization_repository.dart';
@@ -68,6 +70,16 @@ final bodyRepositoryProvider = Provider<BodyRepository>(
 
 final recoveryRepositoryProvider = Provider<RecoveryRepository>(
   (ref) => DriftRecoveryRepository(ref.watch(appDatabaseProvider), ref.watch(clockProvider)),
+);
+
+// Phase 5
+
+final insightsRepositoryProvider = Provider<InsightsRepository>(
+  (ref) => DriftInsightsRepository(
+    ref.watch(appDatabaseProvider),
+    ref.watch(analyticsRepositoryProvider),
+    ref.watch(clockProvider),
+  ),
 );
 
 /// Where progress photo files live. Bootstrap points it at the app's private storage. Null in

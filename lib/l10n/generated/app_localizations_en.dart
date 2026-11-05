@@ -2599,4 +2599,239 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkinNoSleep => 'No sleep logged';
+
+  @override
+  String get insightsTitle => 'Insights';
+
+  @override
+  String get insightAll => 'All insights';
+
+  @override
+  String get insightWhy => 'Why am I seeing this?';
+
+  @override
+  String get insightDismiss => 'Dismiss';
+
+  @override
+  String get insightRestore => 'Show again';
+
+  @override
+  String get insightDismissedToast => 'Insight dismissed';
+
+  @override
+  String insightShowDismissed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count dismissed',
+      one: 'Show 1 dismissed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insightHideDismissed => 'Hide dismissed';
+
+  @override
+  String get insightDismissedTitle => 'Dismissed';
+
+  @override
+  String get insightDismissedHelp =>
+      'A dismissed insight comes back by itself when the data behind it changes.';
+
+  @override
+  String get insightEmptyTitle => 'Nothing to point out right now';
+
+  @override
+  String get insightEmptyMessage =>
+      'Insights appear when your log shows a pattern, such as a lift that has levelled off. Each one shows the rule and the data behind it.';
+
+  @override
+  String get insightOffTitle => 'Insights are off';
+
+  @override
+  String get insightOffMessage =>
+      'They can be turned on in Settings, under Progress.';
+
+  @override
+  String get insightOpenSettings => 'Open settings';
+
+  @override
+  String get insightRuleTitle => 'The rule';
+
+  @override
+  String get insightDataTitle => 'The data';
+
+  @override
+  String get insightFootnote =>
+      'Worked out on this phone from your own log. Nothing is sent anywhere.';
+
+  @override
+  String insightOpenProgress(String exercise) {
+    return 'Open progress for $exercise';
+  }
+
+  @override
+  String insightAndMore(String names, int count) {
+    return '$names and $count more';
+  }
+
+  @override
+  String insightWeekOf(String date) {
+    return 'Week of $date';
+  }
+
+  @override
+  String insightLastDays(int days) {
+    return 'Last $days days';
+  }
+
+  @override
+  String insightDaysBefore(int days) {
+    return 'The $days days before';
+  }
+
+  @override
+  String insightLastWeeks(int weeks) {
+    return 'Last $weeks weeks';
+  }
+
+  @override
+  String insightWeeksBefore(int weeks) {
+    return 'Best in the $weeks weeks before';
+  }
+
+  @override
+  String get insightAverage => 'Average';
+
+  @override
+  String get insightTotal => 'Total';
+
+  @override
+  String insightRecordsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records this week',
+      one: '1 record this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightRecordsRule(String day) {
+    return 'Shown when a set since $day beats your earlier best for the same exercise on the same machine. The first workout on a machine sets the baseline, and warm-ups don\'t count.';
+  }
+
+  @override
+  String insightPlateauTitle(String exercise) {
+    return '$exercise has levelled off';
+  }
+
+  @override
+  String insightPlateauBody(String value, int weeks) {
+    return 'Best e1RM $value for $weeks weeks';
+  }
+
+  @override
+  String insightPlateauRule(
+    int minRecent,
+    int recentWeeks,
+    int minTotal,
+    int baselineWeeks,
+  ) {
+    return 'Shown when an exercise on one machine has at least $minRecent workouts in the last $recentWeeks weeks and at least $minTotal counting the $baselineWeeks weeks before, and its best e1RM in the last $recentWeeks weeks is not above its best in the $baselineWeeks weeks before. Warm-ups and loads set by pin position are left out.';
+  }
+
+  @override
+  String insightVolumeTitle(String percent) {
+    return 'Volume up $percent';
+  }
+
+  @override
+  String insightVolumeBody(int weeks) {
+    return 'Last 7 days against the $weeks-week average';
+  }
+
+  @override
+  String insightVolumeRule(String percent, int weeks, int minWeeks) {
+    return 'Shown when the last 7 days\' volume is at least $percent above the average of the $weeks weeks before, with workouts in at least $minWeeks of those weeks. Volume is weight × reps of work sets; warm-ups and loads set by pin position are left out. Weeks are 7-day spans ending today, and the average includes weeks without workouts.';
+  }
+
+  @override
+  String insightSleepTitle(int minutes) {
+    return 'Sleep $minutes min below usual';
+  }
+
+  @override
+  String insightSleepBody(String average, int days) {
+    return '$average a night over the last $days days';
+  }
+
+  @override
+  String insightSleepRule(
+    int minRecent,
+    int recentDays,
+    int minBaseline,
+    int baselineDays,
+    int minDrop,
+  ) {
+    return 'Shown when at least $minRecent nights are logged in the last $recentDays days and at least $minBaseline in the $baselineDays days before, and the recent average is at least $minDrop min below the earlier one. Sleep comes from your check-ins.';
+  }
+
+  @override
+  String insightGapTitle(String muscle, int days) {
+    return '$muscle: no sets in $days days';
+  }
+
+  @override
+  String insightGapBody(int trained, int weeks) {
+    return 'Trained in $trained of the $weeks weeks before';
+  }
+
+  @override
+  String insightGapRule(int minWeeks, int weeks, int days, int minWorkouts) {
+    return 'Shown when a muscle had sets in at least $minWeeks of the $weeks weeks before the last $days days and none in those days. Only when at least $minWorkouts workouts were logged in those days, so it stays quiet during a break. Primary muscles count a set fully, secondary ones half.';
+  }
+
+  @override
+  String get insightLastTrained => 'Last trained';
+
+  @override
+  String insightRecentWorkouts(int days) {
+    return 'Workouts in the last $days days';
+  }
+
+  @override
+  String get insightBalancePushTitle => 'More push than pull';
+
+  @override
+  String get insightBalancePullTitle => 'More pull than push';
+
+  @override
+  String insightBalanceBody(String push, String pull, int days) {
+    return '$push push and $pull pull sets in $days days';
+  }
+
+  @override
+  String insightBalanceRule(
+    int days,
+    String ratio,
+    int minSets,
+    String push,
+    String pull,
+  ) {
+    return 'Shown when, over the last $days days, one side has at least $ratio times the sets of the other and the two together have at least $minSets sets. Push: $push. Pull: $pull. Primary muscles count a set fully, secondary ones half.';
+  }
+
+  @override
+  String get insightPush => 'Push';
+
+  @override
+  String get insightPull => 'Pull';
+
+  @override
+  String insightAverageOfWeeks(int weeks) {
+    return 'Average of the $weeks weeks before';
+  }
 }
