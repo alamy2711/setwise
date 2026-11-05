@@ -2599,4 +2599,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkinNoSleep => 'No sleep logged';
+
+  @override
+  String get reminderSection => 'Reminders';
+
+  @override
+  String get reminderWorkout => 'Workout reminder';
+
+  @override
+  String get reminderWorkoutTimeTitle => 'Workout reminder time';
+
+  @override
+  String get reminderCheckin => 'Check-in reminder';
+
+  @override
+  String get reminderCheckinTimeTitle => 'Check-in reminder time';
+
+  @override
+  String reminderTimeSemantics(String time) {
+    return 'Time, $time';
+  }
+
+  @override
+  String get reminderHelp =>
+      'Skips days already done. Stops after two weeks without opening Setwise.';
+
+  @override
+  String get reminderDenied =>
+      'Notifications are off. Allow them in Android settings.';
+
+  @override
+  String get reminderChannel => 'Reminders';
+
+  @override
+  String get reminderWorkoutTitle => 'Training day';
+
+  @override
+  String get reminderWorkoutBody => 'Your log is ready.';
+
+  @override
+  String get reminderCheckinTitle => 'Check-in';
+
+  @override
+  String get reminderCheckinBody => 'How did you sleep?';
 }
