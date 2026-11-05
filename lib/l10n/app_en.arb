@@ -603,14 +603,6 @@
       }
     }
   },
-  "periodComparedWith": "Changes compared with {period}.",
-  "@periodComparedWith": {
-    "placeholders": {
-      "period": {
-        "type": "String"
-      }
-    }
-  },
   "statWorkouts": "Workouts",
   "statVolume": "Volume",
   "statSets": "Sets",
@@ -618,20 +610,6 @@
   "statAverageTime": "Average time",
   "statPerWeek": "Per week",
   "statFootnote": "Warm-up sets aren't counted. Volume is weight × reps on weighted exercises.",
-  "statChangeSemantic": "{label}: {value}, {change} from the previous period.",
-  "@statChangeSemantic": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "value": {
-        "type": "String"
-      },
-      "change": {
-        "type": "String"
-      }
-    }
-  },
   "chartVolume": "Volume",
   "chartSets": "Sets",
   "chartWorkouts": "Workouts",
@@ -657,9 +635,7 @@
       }
     }
   },
-  "consistencyHelp": "Weeks with at least one workout, over the 12 weeks up to the end of this period.",
   "musclesTitle": "Muscles",
-  "musclesHelp": "Sets per muscle. A set counts fully for the muscles an exercise mainly works and half for the ones that assist.",
   "regionUpper": "Upper body",
   "regionLower": "Lower body",
   "regionCore": "Core",
@@ -667,14 +643,6 @@
   "@musclesSets": {
     "placeholders": {
       "value": {
-        "type": "String"
-      }
-    }
-  },
-  "musclesShare": "{share} of sets",
-  "@musclesShare": {
-    "placeholders": {
-      "share": {
         "type": "String"
       }
     }
@@ -691,8 +659,6 @@
     }
   },
   "mostImprovedTitle": "Most improved",
-  "mostImprovedHelp": "Change in best e1RM from the first to the last workout of this period, on the same machine.",
-  "mostImprovedNone": "Needs at least two workouts of the same exercise on the same machine in this period.",
   "mostImprovedChange": "{from} → {to}",
   "@mostImprovedChange": {
     "placeholders": {
@@ -707,7 +673,6 @@
   "recordsTitle": "Records",
   "recordsRecentTitle": "Records, last 90 days",
   "recordsEmpty": "No records in this period.",
-  "recordsEmptyHelp": "A record is a set or workout that beats everything before it on the same exercise and machine.",
   "recordHeaviest": "Heaviest",
   "recordE1rm": "Best e1RM",
   "recordRepsAtLoad": "Most reps at this weight",
@@ -774,17 +739,6 @@
       }
     }
   },
-  "progressBestOn": "Best {value}, {date}",
-  "@progressBestOn": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "formulaEpley": "e1RM by Epley: weight × (1 + reps ÷ 30), from sets of 12 reps or fewer.",
   "formulaBrzycki": "e1RM by Brzycki: weight × 36 ÷ (37 − reps), from sets of 12 reps or fewer.",
   "formulaChange": "Change formula",
@@ -792,7 +746,6 @@
   "progressPickMachineForRecords": "Records are kept per machine. Pick one above to see its records.",
   "progressMachineLevelNote": "This machine is loaded by pin position, so weights show as levels.",
   "bestSetsTitle": "Best by reps",
-  "bestSetsHelp": "The heaviest weight you've lifted for each number of reps.",
   "bestSetsReps": "{count, plural, =1{1 rep} other{{count} reps}}",
   "@bestSetsReps": {
     "placeholders": {
@@ -843,14 +796,6 @@
         "type": "int"
       },
       "total": {
-        "type": "String"
-      }
-    }
-  },
-  "progressRingSemantics": "Sets by body region: {summary}.",
-  "@progressRingSemantics": {
-    "placeholders": {
-      "summary": {
         "type": "String"
       }
     }
@@ -1961,6 +1906,91 @@
     "placeholders": {
       "weeks": {
         "type": "int"
+      }
+    }
+  },
+  "progressV2ChangeFromPrevious": "{change} from the previous period",
+  "@progressV2ChangeFromPrevious": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "progressV2VsPeriod": "vs {period}",
+  "@progressV2VsPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "progressV2Minutes": "min",
+  "progressV2AboutFigures": "About these figures",
+  "progressV2Activity": "Activity",
+  "progressV2WeekStreak": "{count, plural, =1{week in a row} other{weeks in a row}}",
+  "@progressV2WeekStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressV2MusclesSemantics": "Body map of sets per muscle. Most sets: {muscles}.",
+  "@progressV2MusclesSemantics": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "progressV2SetsUnit": "{count, plural, =1{set} other{sets}}",
+  "@progressV2SetsUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressV2RepsUnit": "{count, plural, =1{rep} other{reps}}",
+  "@progressV2RepsUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressV2BestOn": "Best {metric} · {date}",
+  "@progressV2BestOn": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "progressV2Latest": "Latest {value} · {date}",
+  "@progressV2Latest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "progressV2AboutChart": "About this chart",
+  "progressV2EnergySemantics": "Energy over the last {days} days, out of 5: {values}.",
+  "@progressV2EnergySemantics": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "values": {
+        "type": "String"
       }
     }
   }

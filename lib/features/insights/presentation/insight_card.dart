@@ -20,9 +20,9 @@ InsightFormat insightFormat(BuildContext context, WidgetRef ref) => InsightForma
       ref.watch(clockProvider).now(),
     );
 
-/// One insight: title, a line of facts, its figure, "Why am I seeing this?" and Dismiss (or Show
-/// again, for a dismissed one). Tapping the text of an insight about one exercise opens its
-/// progress.
+/// One insight: its chart first, a headline, one short line, then "Why am I seeing this?" and
+/// Dismiss (or Show again, for a dismissed one) as icon buttons. Tapping the chart or the text of
+/// an insight about one exercise opens its progress.
 class InsightCard extends ConsumerWidget {
   const InsightCard({super.key, required this.insight, this.dismissed = false});
 
@@ -38,39 +38,25 @@ class InsightCard extends ConsumerWidget {
     final body = insightBody(insight, f);
     final exerciseId = insight.exerciseId;
 
-    Widget text = Padding(
-      padding: const EdgeInsets.fromLTRB(SwSpace.lg, SwSpace.lg, SwSpace.lg, SwSpace.xs),
+    Widget head = Padding(
+      padding: const EdgeInsets.fromLTRB(SwSpace.lg, SwSpace.lg, SwSpace.lg, 0),
       child: Row(
         children: [
-          MiniChartView(chart: insightChart(insight)),
+          InsightChartBox(chart: insightChart(insight)),
           const SizedBox(width: SwSpace.md),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: sw.text.subheading, maxLines: 2, overflow: TextOverflow.ellipsis),
-                if (body.isNotEmpty) ...[
-                  const SizedBox(height: SwSpace.xxs),
-                  Text(
-                    body,
-                    style: sw.text.caption.copyWith(color: sw.colors.muted),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ],
-            ),
+            child: Text(title, style: sw.text.subheading, maxLines: 3, overflow: TextOverflow.ellipsis),
           ),
         ],
       ),
     );
     if (exerciseId != null) {
-      text = SwPressable(
+      head = SwPressable(
         onTap: () => context.push(Routes.exerciseProgressPath(exerciseId)),
         borderRadius: SwRadius.lgAll,
         pressedScale: 0.99,
         semanticLabel: l.insightOpenProgress(insight.exerciseName ?? title),
-        child: text,
+        child: head,
       );
     }
 
@@ -78,25 +64,32 @@ class InsightCard extends ConsumerWidget {
       padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        // In a row of cards the actions line up at the bottom.
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          text,
+          head,
           Padding(
-            padding: const EdgeInsets.only(right: SwSpace.xs, bottom: SwSpace.xs),
+            padding: const EdgeInsets.only(left: SwSpace.lg, right: SwSpace.xs),
             child: Row(
               children: [
-                Flexible(
-                  child: SwButton(
-                    label: l.insightWhy,
-                    variant: SwButtonVariant.ghost,
-                    size: SwButtonSize.compact,
-                    onPressed: () => showInsightWhy(context, insight),
+                Expanded(
+                  child: Text(
+                    body,
+                    style: sw.text.caption.copyWith(color: sw.colors.muted),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                const Spacer(),
-                SwButton(
-                  label: dismissed ? l.insightRestore : l.insightDismiss,
-                  variant: SwButtonVariant.ghost,
-                  size: SwButtonSize.compact,
+                SwIconButton(
+                  icon: SwIcons.info,
+                  semanticLabel: l.insightWhy,
+                  color: sw.colors.muted,
+                  onPressed: () => showInsightWhy(context, insight),
+                ),
+                SwIconButton(
+                  icon: dismissed ? SwIcons.undo2 : SwIcons.x,
+                  semanticLabel: dismissed ? l.insightRestore : l.insightDismiss,
+                  color: sw.colors.muted,
                   onPressed: () => dismissed ? restoreInsight(ref, insight) : dismissInsight(context, ref, insight),
                 ),
               ],
@@ -106,6 +99,24 @@ class InsightCard extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// An insight's mini chart on a raised tile, so it reads as a picture beside the words.
+class InsightChartBox extends StatelessWidget {
+  const InsightChartBox({super.key, required this.chart, this.width = 76, this.height = 56});
+
+  final MiniChart chart;
+  final double width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: width,
+        height: height,
+        padding: const EdgeInsets.all(SwSpace.sm),
+        decoration: BoxDecoration(color: context.sw.colors.raised, borderRadius: SwRadius.mdAll),
+        child: MiniChartView(chart: chart, width: double.infinity, height: double.infinity),
+      );
 }
 
 /// Hides [insight] until its data changes, with Undo.
@@ -147,9 +158,9 @@ class _WhySheet extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(insightTitle(insight, f), style: sw.text.bodyStrong),
+          InsightChartBox(chart: insightChart(insight), width: double.infinity, height: 112),
           const SizedBox(height: SwSpace.md),
-          MiniChartView(chart: insightChart(insight), width: double.infinity, height: 72),
+          Text(insightTitle(insight, f), style: sw.text.heading),
           const SizedBox(height: SwSpace.lg),
           Semantics(header: true, child: Text(l.insightRuleTitle, style: heading)),
           const SizedBox(height: SwSpace.xs),

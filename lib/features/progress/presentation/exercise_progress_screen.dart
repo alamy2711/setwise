@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/units/load.dart';
 import '../../../core/units/number_format.dart';
@@ -18,6 +19,7 @@ import '../domain/e1rm.dart';
 import '../domain/period.dart';
 import '../domain/records.dart';
 import 'progress_format.dart';
+import 'progress_widgets.dart';
 
 enum _Range { m3, m6, y1, all }
 
@@ -163,15 +165,80 @@ class _ExerciseProgressScreenState extends ConsumerState<ExerciseProgressScreen>
       return pts.isNotEmpty && pts.every((x) => x.topKg == null) && pts.any((x) => x.topLevel != null);
     });
 
+    final notes = [
+      if (metric == ProgressMetric.e1rm) formulaText(formula, l),
+      if (levelMachines && metric != ProgressMetric.reps) l.progressLevelExcluded,
+      if (level) l.progressMachineLevelNote,
+    ];
+    final bestValue = best == null ? null : formatY(chartValue(best)!);
+    final bestDate = best == null ? null : formatShortDate(best.session.localStart, now, l);
+
     return [
+      // The answer first: what this is (body map and equipment) and the best so far, big.
+      SliverToBoxAdapter(
+        child: SwGutter(
+          top: SwSpace.sm,
+          child: SwCard(
+            child: Semantics(
+              container: true,
+              label: bestValue == null ? null : '${l.progressV2BestOn(metricLabel(metric, l), bestDate!)}: $bestValue',
+              child: ExcludeSemantics(
+                child: Row(
+                  children: [
+                    ProgressExerciseThumb(exerciseId: widget.exerciseId, size: 88),
+                    const SizedBox(width: SwSpace.lg),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              SwIcon(SwIcons.record, size: SwSize.iconSmall, color: sw.colors.accent),
+                              const SizedBox(width: SwSpace.xs),
+                              Expanded(
+                                child: Text(
+                                  bestDate == null
+                                      ? metricLabel(metric, l)
+                                      : l.progressV2BestOn(metricLabel(metric, l), bestDate),
+                                  style: sw.text.caption.copyWith(color: sw.colors.muted),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(bestValue ?? l.bodyNoValue, style: sw.text.numberXL.copyWith(fontSize: 52)),
+                          ),
+                          if (latest != null && latest != best)
+                            Text(
+                              l.progressV2Latest(
+                                formatY(chartValue(latest)!),
+                                formatShortDate(latest.session.localStart, now, l),
+                              ),
+                              style: sw.text.numberS.copyWith(color: sw.colors.muted),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+
       // Machine filter
       if (machines.length > 1 || machines.first.$1 != null)
         SliverToBoxAdapter(
           child: SizedBox(
-            height: SwSize.touch + SwSpace.sm,
+            height: SwSize.touch + SwSpace.lg,
             child: ListView(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: SwSpace.gutter),
+              padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.sm, SwSpace.gutter, 0),
               children: [
                 for (final m in machines) ...[
                   SwChip(
@@ -192,37 +259,49 @@ class _ExerciseProgressScreenState extends ConsumerState<ExerciseProgressScreen>
           ),
         ),
 
-      // Chart
+      // Chart, full width, its measure switchable above it.
       SliverToBoxAdapter(
         child: SwGutter(
-          top: SwSpace.sm,
+          top: SwSpace.md,
           child: SwCard(
+            padding: const EdgeInsets.all(SwSpace.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (metrics.length > 1) ...[
-                  SwSegmented<ProgressMetric>(
-                    segments: [for (final m in metrics) (m, metricLabel(m, l))],
-                    value: metric,
-                    onChanged: (m) => setState(() => _metric = m),
-                  ),
-                  const SizedBox(height: SwSpace.lg),
-                ],
-                if (latest != null) ...[
-                  Text(l.progressLatest(formatShortDate(latest.session.localStart, now, l)),
-                      style: sw.text.caption.copyWith(color: sw.colors.muted)),
-                  Text(formatY(chartValue(latest)!), style: sw.text.numberXL),
-                  if (best != null)
-                    Text(
-                      l.progressBestOn(formatY(chartValue(best)!), formatShortDate(best.session.localStart, now, l)),
-                      style: sw.text.numberS.copyWith(color: sw.colors.muted),
-                    ),
-                  const SizedBox(height: SwSpace.lg),
-                ],
+                Row(
+                  children: [
+                    if (metrics.length > 1)
+                      Expanded(
+                        child: SwSegmented<ProgressMetric>(
+                          segments: [for (final m in metrics) (m, metricLabel(m, l))],
+                          value: metric,
+                          onChanged: (m) => setState(() => _metric = m),
+                        ),
+                      )
+                    else
+                      Expanded(child: Text(metricLabel(metric, l), style: sw.text.subheading)),
+                    if (notes.isNotEmpty)
+                      SwIconButton(
+                        icon: SwIcons.info,
+                        semanticLabel: l.progressV2AboutChart,
+                        color: sw.colors.muted,
+                        onPressed: () => _showNotes(context, notes, showFormula: metric == ProgressMetric.e1rm),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: SwSpace.lg),
                 if (flat.isEmpty)
-                  Text(l.progressNoDataForMetric, style: sw.text.body.copyWith(color: sw.colors.muted))
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: SwSpace.xxl),
+                    child: Text(
+                      l.progressNoDataForMetric,
+                      textAlign: TextAlign.center,
+                      style: sw.text.body.copyWith(color: sw.colors.muted),
+                    ),
+                  )
                 else ...[
                   SwLineChart(
+                    height: 240,
                     series: series,
                     formatX: (d) => formatShortDate(d, now, l),
                     formatY: formatY,
@@ -236,7 +315,11 @@ class _ExerciseProgressScreenState extends ConsumerState<ExerciseProgressScreen>
                     semanticLabel: l.progressChartSemantics(
                       metricLabel(metric, l),
                       flat.length,
-                      formatShortDate(flat.map((x) => x.session.localStart).reduce((a, b) => a.isBefore(b) ? a : b), now, l),
+                      formatShortDate(
+                        flat.map((x) => x.session.localStart).reduce((a, b) => a.isBefore(b) ? a : b),
+                        now,
+                        l,
+                      ),
                       formatShortDate(latest!.session.localStart, now, l),
                       formatY(chartValue(latest)!),
                       formatY(chartValue(best!)!),
@@ -258,27 +341,6 @@ class _ExerciseProgressScreenState extends ConsumerState<ExerciseProgressScreen>
                   value: _range,
                   onChanged: (r) => setState(() => _range = r),
                 ),
-                if (metric == ProgressMetric.e1rm) ...[
-                  const SizedBox(height: SwSpace.md),
-                  Text(formulaText(formula, l), style: sw.text.caption.copyWith(color: sw.colors.muted)),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: SwButton(
-                      label: l.formulaChange,
-                      variant: SwButtonVariant.ghost,
-                      size: SwButtonSize.compact,
-                      onPressed: () => context.push(Routes.settings),
-                    ),
-                  ),
-                ],
-                if (levelMachines && metric != ProgressMetric.reps) ...[
-                  const SizedBox(height: SwSpace.sm),
-                  Text(l.progressLevelExcluded, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-                ],
-                if (level) ...[
-                  const SizedBox(height: SwSpace.sm),
-                  Text(l.progressMachineLevelNote, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-                ],
               ],
             ),
           ),
@@ -302,9 +364,56 @@ class _ExerciseProgressScreenState extends ConsumerState<ExerciseProgressScreen>
     ];
   }
 
-  List<Widget> _records(BuildContext context, List<ScopeSession> sessions, E1rmFormula formula, LoadUnit unit, DateTime now) {
+  /// The notes behind the chart, one tap away: how e1RM is estimated (with a way to change the
+  /// formula) and why pin-loaded machines read as levels.
+  void _showNotes(BuildContext context, List<String> notes, {required bool showFormula}) {
     final l = AppLocalizations.of(context);
-    final sw = context.sw;
+    showSwSheet<void>(
+      context: context,
+      title: l.progressV2AboutChart,
+      builder: (sheet) => Padding(
+        padding: EdgeInsets.fromLTRB(
+          SwSpace.gutter,
+          0,
+          SwSpace.gutter,
+          SwSpace.xl + MediaQuery.paddingOf(sheet).bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final n in notes)
+              Padding(
+                padding: const EdgeInsets.only(bottom: SwSpace.md),
+                child: Text(n, style: sheet.sw.text.body),
+              ),
+            if (showFormula)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: SwButton(
+                  label: l.formulaChange,
+                  variant: SwButtonVariant.secondary,
+                  size: SwButtonSize.compact,
+                  onPressed: () {
+                    Navigator.of(sheet).pop();
+                    context.push(Routes.settings);
+                  },
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _records(
+    BuildContext context,
+    List<ScopeSession> sessions,
+    E1rmFormula formula,
+    LoadUnit unit,
+    DateTime now,
+  ) {
+    final l = AppLocalizations.of(context);
     final tracker = RecordTracker(formula: formula);
     for (final s in sessions) {
       tracker.add(s);
@@ -323,55 +432,28 @@ class _ExerciseProgressScreenState extends ConsumerState<ExerciseProgressScreen>
           RecordKind.longestDistance => '${formatKm(r.value)} ${l.unitKm}',
         };
 
-    Widget row(String title, String subtitle, String trailing, String sessionId) => SwPressable(
-          onTap: () => context.push(Routes.sessionPath(sessionId)),
-          borderRadius: SwRadius.lgAll,
-          pressedScale: 0.99,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: SwSpace.lg, vertical: SwSpace.md),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: sw.text.body),
-                      Text(subtitle, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-                    ],
-                  ),
-                ),
-                Text(trailing, style: sw.text.numberM),
-              ],
-            ),
-          ),
-        );
-
     return [
       if (records.isNotEmpty) ...[
         SliverToBoxAdapter(child: SwSectionHeader(title: l.recordsTitle)),
         SliverToBoxAdapter(
           child: SwGutter(
-            child: SwCard(
-              padding: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  for (var i = 0; i < records.length; i++) ...[
-                    if (i > 0) const SwDivider(),
-                    row(
-                      recordKindLabel(records[i].kind, l),
-                      [
-                        formatShortDate(records[i].session.localStart, now, l),
-                        if (records[i].set != null && records[i].kind != RecordKind.heaviest)
-                          formatSetNotation(records[i].set!, records[i].session.trackingType, l),
-                        if (records[i].set != null && records[i].kind == RecordKind.heaviest && records[i].set!.reps != null)
-                          l.bestSetsReps(records[i].set!.reps!),
-                      ].join(' · '),
-                      value(records[i]),
-                      records[i].session.sessionId,
-                    ),
-                  ],
-                ],
-              ),
+            child: ProgressRowsCard(
+              children: [
+                for (final r in records)
+                  ProgressFigureRow(
+                    leading: const RecordBadge(),
+                    title: recordKindLabel(r.kind, l),
+                    subtitle: [
+                      formatShortDate(r.session.localStart, now, l),
+                      if (r.set != null && r.kind != RecordKind.heaviest)
+                        formatSetNotation(r.set!, r.session.trackingType, l),
+                      if (r.set != null && r.kind == RecordKind.heaviest && r.set!.reps != null)
+                        l.bestSetsReps(r.set!.reps!),
+                    ].join(' · '),
+                    value: value(r),
+                    onTap: () => context.push(Routes.sessionPath(r.session.sessionId)),
+                  ),
+              ],
             ),
           ),
         ),
@@ -379,28 +461,25 @@ class _ExerciseProgressScreenState extends ConsumerState<ExerciseProgressScreen>
       if (repMaxes.isNotEmpty) ...[
         SliverToBoxAdapter(child: SwSectionHeader(title: l.bestSetsTitle)),
         SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(SwSpace.gutter, 0, SwSpace.gutter, SwSpace.sm),
-            child: Text(l.bestSetsHelp, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: SwGutter(
-            child: SwCard(
-              padding: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  for (final (i, MapEntry(key: reps, value: r)) in repMaxes.entries.indexed) ...[
-                    if (i > 0) const SwDivider(),
-                    row(
-                      l.bestSetsReps(reps),
-                      formatShortDate(r.session.localStart, now, l),
-                      r.set?.load == null ? formatMass(r.value, unit, l) : formatSetNotation(r.set!, r.session.trackingType, l),
-                      r.session.sessionId,
-                    ),
-                  ],
+          child: SizedBox(
+            height: 112,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: SwSpace.gutter),
+              children: [
+                for (final (i, MapEntry(key: reps, value: r)) in repMaxes.entries.indexed) ...[
+                  if (i > 0) const SizedBox(width: SwSpace.sm),
+                  _RepMaxTile(
+                    reps: reps,
+                    value: switch (r.set?.load) {
+                      final load? => '${formatLogNumber(load.value)} ${load.unit.label(l)}',
+                      null => formatMass(r.value, unit, l),
+                    },
+                    date: formatShortDate(r.session.localStart, now, l),
+                    onTap: () => context.push(Routes.sessionPath(r.session.sessionId)),
+                  ),
                 ],
-              ),
+              ],
             ),
           ),
         ),
@@ -412,21 +491,50 @@ class _ExerciseProgressScreenState extends ConsumerState<ExerciseProgressScreen>
     final l = AppLocalizations.of(context);
     final sw = context.sw;
     final newest = sessions.reversed.toList();
-    final shown = _allSessions ? newest : newest.take(10).toList();
+    final shown = _allSessions ? newest : newest.take(8).toList();
     return SwCard(
-      padding: EdgeInsets.zero,
+      padding: const EdgeInsets.symmetric(vertical: SwSpace.xs),
       child: Column(
         children: [
           for (var i = 0; i < shown.length; i++) ...[
             if (i > 0) const SwDivider(),
-            SwListRow(
-              title: [
-                formatShortDate(shown[i].localStart, now, l),
-                if (showMachine) shown[i].equipmentName ?? l.noMachine,
-              ].join(' · '),
-              subtitle: [for (final s in shown[i].workSets) formatSetNotation(s, shown[i].trackingType, l)].join(', '),
-              trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+            SwPressable(
               onTap: () => context.push(Routes.sessionPath(shown[i].sessionId)),
+              borderRadius: SwRadius.mdAll,
+              pressedScale: 0.99,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: SwSize.touch + SwSpace.sm),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: SwSpace.lg, vertical: SwSpace.sm),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 76,
+                        child: Text(formatShortDate(shown[i].localStart, now, l), style: sw.text.label, maxLines: 2),
+                      ),
+                      const SizedBox(width: SwSpace.sm),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (showMachine)
+                              Text(
+                                shown[i].equipmentName ?? l.noMachine,
+                                style: sw.text.caption.copyWith(color: sw.colors.muted),
+                              ),
+                            Text(
+                              formatSetsCompact(shown[i].workSets.toList(), shown[i].trackingType, l),
+                              style: sw.text.numberS,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: SwSpace.xs),
+                      SwIcon(SwIcons.chevronRight, size: SwSize.iconSmall, color: sw.colors.faint),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ],
           if (newest.length > shown.length)
@@ -441,6 +549,66 @@ class _ExerciseProgressScreenState extends ConsumerState<ExerciseProgressScreen>
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// The heaviest set for one rep count: the reps big, the load under them.
+class _RepMaxTile extends StatelessWidget {
+  const _RepMaxTile({required this.reps, required this.value, required this.date, required this.onTap});
+
+  final int reps;
+  final String value;
+  final String date;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final sw = context.sw;
+    return SwPressable(
+      onTap: onTap,
+      borderRadius: SwRadius.lgAll,
+      pressedScale: 0.98,
+      semanticLabel: '${l.bestSetsReps(reps)}: $value, $date',
+      child: ExcludeSemantics(
+        child: Container(
+          width: 104,
+          padding: const EdgeInsets.all(SwSpace.md),
+          decoration: BoxDecoration(color: sw.colors.surface, borderRadius: SwRadius.lgAll),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Text('$reps', style: sw.text.numberL),
+                    const SizedBox(width: SwSpace.xs),
+                    Text(l.progressV2RepsUnit(reps), style: sw.text.caption.copyWith(color: sw.colors.muted)),
+                  ],
+                ),
+              ),
+              const Spacer(),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(value, style: sw.text.numberM.copyWith(color: sw.colors.accent)),
+              ),
+              Text(
+                date,
+                style: sw.text.caption.copyWith(color: sw.colors.muted),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

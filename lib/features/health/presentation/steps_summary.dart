@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
+import '../../../core/design_system/components/progress_visuals.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/health_providers.dart';
@@ -109,26 +110,37 @@ class _StepsContent extends StatelessWidget {
           container: true,
           label: '$today ${l.healthStepsToday}, ${l.healthStepsAverage(averageText)}',
           child: ExcludeSemantics(
-            child: Wrap(
-              crossAxisAlignment: WrapCrossAlignment.end,
-              spacing: SwSpace.sm,
+            child: Row(
               children: [
-                Text(today, style: sw.text.numberXL),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: SwSpace.xs),
-                  child: Text(l.healthStepsToday, style: sw.text.caption.copyWith(color: sw.colors.muted)),
+                const SwIconBadge(icon: SwIcons.steps, size: 48),
+                const SizedBox(width: SwSpace.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.end,
+                        spacing: SwSpace.sm,
+                        children: [
+                          Text(today, style: sw.text.numberXL),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: SwSpace.xs),
+                            child: Text(l.healthStepsToday, style: sw.text.caption.copyWith(color: sw.colors.muted)),
+                          ),
+                        ],
+                      ),
+                      Text(l.healthStepsAverage(averageText), style: sw.text.numberS.copyWith(color: sw.colors.muted)),
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
         ),
-        // Announced with today's figure above.
-        ExcludeSemantics(
-          child: Text(l.healthStepsAverage(averageText), style: sw.text.numberS.copyWith(color: sw.colors.muted)),
-        ),
         const SizedBox(height: SwSpace.lg),
         SwBarChart(
-          height: 140,
+          height: 112,
+          showYAxis: false,
           wholeNumbers: true,
           bars: [
             for (var i = 0; i < days.length; i++)

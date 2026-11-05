@@ -4,11 +4,13 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
+import '../../../core/design_system/components/progress_visuals.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/l10n/labels.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/units/number_format.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../health/presentation/steps_summary.dart';
 import '../../recovery/application/recovery_providers.dart';
 import '../../recovery/presentation/checkin_sheet.dart';
 import '../../recovery/presentation/recovery_format.dart';
@@ -18,10 +20,9 @@ import '../domain/body.dart';
 import 'body_format.dart';
 import 'measurement_sheet.dart';
 import 'photo_widgets.dart';
-import '../../health/presentation/steps_summary.dart';
 
-/// The Progress tab's Body view: measurements, progress photos and recovery. Works from the first
-/// day, with or without workouts.
+/// The Progress tab's Body view: measurements as tiles with their trend, steps, progress photos
+/// and recovery. Works from the first day, with or without workouts.
 class BodySlivers extends StatelessWidget {
   const BodySlivers({super.key});
 
@@ -38,12 +39,13 @@ class BodySlivers extends StatelessWidget {
   }
 }
 
-/// A label set above its value, as type rather than a tile.
+/// A figure with an icon and label above it, e.g. the 7-day sleep average.
 class BodyFigure extends StatelessWidget {
-  const BodyFigure({super.key, required this.label, required this.value, this.empty = false});
+  const BodyFigure({super.key, required this.label, required this.value, this.icon, this.empty = false});
 
   final String label;
   final String value;
+  final SwIconData? icon;
   final bool empty;
 
   @override
@@ -56,9 +58,32 @@ class BodyFigure extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: sw.text.caption.copyWith(color: sw.colors.muted)),
+            Row(
+              children: [
+                if (icon != null) ...[
+                  SwIcon(icon, size: SwSize.iconSmall, color: sw.colors.accent),
+                  const SizedBox(width: SwSpace.xs),
+                ],
+                Expanded(
+                  child: Text(
+                    label,
+                    style: sw.text.caption.copyWith(color: sw.colors.muted),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: SwSpace.xxs),
-            Text(value, style: sw.text.numberL.copyWith(color: empty ? sw.colors.faint : sw.colors.ink), maxLines: 1),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                value,
+                style: sw.text.numberXL.copyWith(color: empty ? sw.colors.faint : sw.colors.ink),
+                maxLines: 1,
+              ),
+            ),
           ],
         ),
       ),
@@ -88,17 +113,7 @@ class _MeasurementsSection extends ConsumerWidget {
         ),
         SwGutter(
           child: switch (summaries) {
-            AsyncData(value: final list) => SwCard(
-                padding: EdgeInsets.zero,
-                child: Column(
-                  children: [
-                    for (var i = 0; i < list.length; i++) ...[
-                      if (i > 0) const SwDivider(),
-                      MeasurementSummaryRow(summary: list[i], units: units, now: now),
-                    ],
-                  ],
-                ),
-              ),
+            AsyncData(value: final list) => _MeasurementGrid(list: list, units: units, now: now),
             AsyncError() => SwErrorBlock(message: l.genericError),
             _ => Semantics(label: l.loadingLabel, child: const SwSkeleton(width: double.infinity, height: 280)),
           },
@@ -109,6 +124,7 @@ class _MeasurementsSection extends ConsumerWidget {
             alignment: Alignment.centerLeft,
             child: SwButton(
               label: l.bodyTypesTitle,
+              icon: SwIcons.slidersHorizontal,
               variant: SwButtonVariant.ghost,
               size: SwButtonSize.compact,
               onPressed: () => context.push(Routes.bodyTypes),
@@ -120,60 +136,128 @@ class _MeasurementsSection extends ConsumerWidget {
   }
 }
 
-/// One type: its latest value, the change since the reading before (muted: a change in the body
-/// is neither good nor bad) and the date. Opens the type's chart.
-class MeasurementSummaryRow extends StatelessWidget {
-  const MeasurementSummaryRow({super.key, required this.summary, required this.units, required this.now});
+/// Types with readings as tiles, two to a row; the rest as chips that log a first reading.
+class _MeasurementGrid extends StatelessWidget {
+  const _MeasurementGrid({required this.list, required this.units, required this.now});
 
-  final MeasurementSummary summary;
+  final List<MeasurementSummary> list;
   final MeasurementUnits units;
   final DateTime now;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final tracked = [for (final s in list) if (s.latest != null) s];
+    final untracked = [for (final s in list) if (s.latest == null) s];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (tracked.isNotEmpty)
+          SwTileGrid(
+            children: [for (final s in tracked) MeasurementTile(summary: s, units: units, now: now)],
+          ),
+        if (untracked.isNotEmpty) ...[
+          if (tracked.isNotEmpty) const SizedBox(height: SwSpace.sm),
+          Wrap(
+            spacing: SwSpace.sm,
+            children: [
+              // Not tracked yet: one tap logs a first reading.
+              for (final s in untracked)
+                SwChip(
+                  label: s.type.label(l),
+                  icon: SwIcons.plus,
+                  selected: false,
+                  onChanged: (_) => showMeasurementSheet(context, typeId: s.type.id),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// One type with readings: the latest value big, a small trend line of the recent readings, and
+/// the change since the reading before (muted: a change in the body is neither good nor bad).
+/// Opens the type's chart.
+class MeasurementTile extends ConsumerWidget {
+  const MeasurementTile({super.key, required this.summary, required this.units, required this.now});
+
+  /// Readings in the trend line.
+  static const recent = 12;
+
+  final MeasurementSummary summary;
+  final MeasurementUnits units;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
     final sw = context.sw;
+    final c = sw.colors;
     final t = summary.type;
     final name = t.label(l);
-    final latest = summary.latest;
-    final value = latest == null ? l.bodyNoValue : formatMeasurement(latest.value, t.kind, units);
+    final latest = summary.latest!;
+    final number = formatMeasurementNumber(units.toDisplay(t.kind, latest.value), t.kind, units);
+    final value = formatMeasurement(latest.value, t.kind, units);
     final change = formatMeasurementChange(summary.change, t.kind, units, l);
-    final date = latest == null ? l.bodyNoReadings : formatShortDateStart(latest.measuredAt, now, l);
-    final semantics = latest == null
-        ? l.bodyRowSemanticsEmpty(name)
-        : change == null
-            ? l.bodyRowSemantics(name, value, date)
-            : l.bodyRowSemanticsChange(name, value, change, date);
+    final date = formatShortDateStart(latest.measuredAt, now, l);
+    final readings = ref.watch(measurementsProvider(t.id)).value ?? const <BodyMeasurement>[];
+    final trend = [
+      for (final m in readings.length > recent ? readings.sublist(readings.length - recent) : readings) m.value,
+    ];
+    final semantics = change == null
+        ? l.bodyRowSemantics(name, value, date)
+        : l.bodyRowSemanticsChange(name, value, change, date);
     return SwPressable(
       onTap: () => context.push(Routes.bodyMeasurementPath(t.id)),
       semanticLabel: semantics,
-      pressedScale: 0.99,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: SwSize.setRow),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: SwSpace.lg, vertical: SwSpace.md),
-          child: Row(
+      borderRadius: SwRadius.lgAll,
+      pressedScale: 0.98,
+      child: ExcludeSemantics(
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(SwSpace.lg, SwSpace.md, SwSpace.md, SwSpace.md),
+          decoration: BoxDecoration(color: c.surface, borderRadius: SwRadius.lgAll),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(name, style: sw.text.subheading, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    const SizedBox(height: SwSpace.xxs),
-                    Text(date, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-                  ],
-                ),
-              ),
-              const SizedBox(width: SwSpace.md),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
+              Row(
                 children: [
-                  Text(value, style: sw.text.numberM.copyWith(color: latest == null ? sw.colors.faint : sw.colors.ink)),
-                  if (change != null) Text(change, style: sw.text.numberS.copyWith(color: sw.colors.muted)),
+                  Expanded(
+                    child: Text(
+                      name,
+                      style: sw.text.caption.copyWith(color: c.muted),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: SwSpace.xs),
+                  Text(date, style: sw.text.caption.copyWith(color: c.faint), maxLines: 1),
                 ],
               ),
-              const SizedBox(width: SwSpace.sm),
-              SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text.rich(
+                  TextSpan(
+                    text: number,
+                    style: sw.text.numberL,
+                    children: [
+                      TextSpan(text: ' ${units.symbol(t.kind)}', style: sw.text.label.copyWith(color: c.muted)),
+                    ],
+                  ),
+                  maxLines: 1,
+                ),
+              ),
+              const SizedBox(height: SwSpace.sm),
+              if (trend.length > 1) SwSparkline(values: trend, height: 34) else const SizedBox(height: 34),
+              const SizedBox(height: SwSpace.sm),
+              SizedBox(
+                height: 22,
+                child: change == null
+                    ? null
+                    : Align(alignment: Alignment.centerLeft, child: SwDeltaBadge(text: change, trend: SwTrend.neutral)),
+              ),
             ],
           ),
         ),
@@ -194,13 +278,6 @@ class _PhotosSection extends ConsumerWidget {
     final sw = context.sw;
     final photos = ref.watch(progressPhotosProvider);
     final list = photos.value ?? const <ProgressPhoto>[];
-    final add = SwButton(
-      label: l.photoAdd,
-      icon: SwIcons.camera,
-      variant: SwButtonVariant.secondary,
-      size: SwButtonSize.compact,
-      onPressed: () => addPhotoFlow(context, ref),
-    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -210,44 +287,106 @@ class _PhotosSection extends ConsumerWidget {
           onAction: () => context.push(Routes.bodyPhotos),
         ),
         SwGutter(
-          child: SwCard(
-            child: switch (photos) {
-              AsyncError() => SwErrorBlock(message: l.genericError),
-              AsyncData() when list.isEmpty => Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l.photoEmpty, style: sw.text.body.copyWith(color: sw.colors.muted)),
-                    const SizedBox(height: SwSpace.md),
-                    add,
-                  ],
-                ),
-              AsyncData() => Column(
+          child: switch (photos) {
+            AsyncError() => SwErrorBlock(message: l.genericError),
+            AsyncData() when list.isEmpty => SwCard(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    PhotoGrid(photos: list.take(6).toList()),
+                    SizedBox(height: 140, child: _AddPhotoTile(onTap: () => addPhotoFlow(context, ref), large: true)),
                     const SizedBox(height: SwSpace.md),
-                    Wrap(
-                      spacing: SwSpace.sm,
-                      runSpacing: SwSpace.sm,
-                      children: [
-                        add,
-                        if (list.length >= 2)
-                          SwButton(
-                            label: l.photoCompare,
-                            icon: SwIcons.columns2,
-                            variant: SwButtonVariant.secondary,
-                            size: SwButtonSize.compact,
-                            onPressed: () => context.push(Routes.bodyCompare),
-                          ),
-                      ],
-                    ),
+                    Text(l.photoEmpty, style: sw.text.caption.copyWith(color: sw.colors.muted)),
                   ],
                 ),
-              _ => Semantics(label: l.loadingLabel, child: const SwSkeleton(width: double.infinity, height: 120)),
-            },
-          ),
+              ),
+            AsyncData() => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _PhotoStrip(photos: list.take(5).toList(), onAdd: () => addPhotoFlow(context, ref)),
+                  if (list.length >= 2) ...[
+                    const SizedBox(height: SwSpace.md),
+                    SwButton(
+                      label: l.photoCompare,
+                      icon: SwIcons.columns2,
+                      variant: SwButtonVariant.secondary,
+                      expand: true,
+                      onPressed: () => context.push(Routes.bodyCompare),
+                    ),
+                  ],
+                ],
+              ),
+            _ => Semantics(label: l.loadingLabel, child: const SwSkeleton(width: double.infinity, height: 120)),
+          },
         ),
       ],
+    );
+  }
+}
+
+/// The newest photos, three to a row, after a tile that adds one.
+class _PhotoStrip extends StatelessWidget {
+  const _PhotoStrip({required this.photos, required this.onAdd});
+
+  final List<ProgressPhoto> photos;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, c) {
+        const columns = 3;
+        final w = (c.maxWidth - SwSpace.sm * (columns - 1)) / columns;
+        return Wrap(
+          spacing: SwSpace.sm,
+          runSpacing: SwSpace.sm,
+          children: [
+            SizedBox(width: w, height: w * 4 / 3, child: _AddPhotoTile(onTap: onAdd)),
+            for (final p in photos)
+              SizedBox(
+                width: w,
+                height: w * 4 / 3,
+                child: PhotoThumb(photo: p, aspectRatio: 3 / 4),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _AddPhotoTile extends StatelessWidget {
+  const _AddPhotoTile({required this.onTap, this.large = false});
+
+  final VoidCallback onTap;
+  final bool large;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final sw = context.sw;
+    return SwPressable(
+      onTap: onTap,
+      borderRadius: SwRadius.lgAll,
+      pressedScale: 0.97,
+      semanticLabel: l.photoAdd,
+      child: Container(
+        decoration: BoxDecoration(color: sw.colors.accentSoft, borderRadius: SwRadius.lgAll),
+        alignment: Alignment.center,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SwIcon(SwIcons.camera, size: large ? 36 : 28, color: sw.colors.accent),
+            const SizedBox(height: SwSpace.sm),
+            ExcludeSemantics(
+              child: Text(
+                l.photoAdd,
+                style: sw.text.label.copyWith(color: sw.colors.accent),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -271,14 +410,18 @@ class _RecoverySection extends ConsumerWidget {
     final today = byDay[days.last];
     final checkIn = SwButton(
       label: today == null ? l.checkinAction : l.checkinEditToday,
+      icon: today == null ? SwIcons.plus : SwIcons.pencil,
       variant: SwButtonVariant.secondary,
       size: SwButtonSize.compact,
+      expand: true,
       onPressed: () => showCheckinSheet(context, day: days.last, existing: today),
     );
     final nights = [
       for (final d in days)
-        if (byDay[d]?.sleep != null) d
+        if (byDay[d]?.sleep != null) d,
     ].length;
+    final energies = [for (final d in days) byDay[d]?.energy ?? 0];
+    final small = sw.text.caption.copyWith(color: sw.colors.muted);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -293,9 +436,17 @@ class _RecoverySection extends ConsumerWidget {
             child: switch (data) {
               AsyncError() => SwErrorBlock(message: l.genericError),
               AsyncData() when list.isEmpty => Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(l.checkinRecentEmpty, style: sw.text.body.copyWith(color: sw.colors.muted)),
+                    Row(
+                      children: [
+                        SwIconBadge(icon: SwIcons.sleep, background: sw.colors.raised, color: sw.colors.muted),
+                        const SizedBox(width: SwSpace.md),
+                        Expanded(
+                          child: Text(l.checkinRecentEmpty, style: sw.text.body.copyWith(color: sw.colors.muted)),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: SwSpace.md),
                     checkIn,
                   ],
@@ -308,6 +459,7 @@ class _RecoverySection extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: BodyFigure(
+                            icon: SwIcons.sleep,
                             label: l.checkinSleepAverage,
                             value: week.sleep == null ? l.bodyNoValue : formatSleep(week.sleep!),
                             empty: week.sleep == null,
@@ -316,6 +468,7 @@ class _RecoverySection extends ConsumerWidget {
                         const SizedBox(width: SwSpace.lg),
                         Expanded(
                           child: BodyFigure(
+                            icon: SwIcons.heart,
                             label: l.checkinEnergyAverage,
                             value: week.energy == null
                                 ? l.bodyNoValue
@@ -326,10 +479,11 @@ class _RecoverySection extends ConsumerWidget {
                       ],
                     ),
                     const SizedBox(height: SwSpace.lg),
-                    Text(l.checkinSleepChartTitle, style: sw.text.caption.copyWith(color: sw.colors.muted)),
+                    Text(l.checkinSleepChartTitle, style: small),
                     const SizedBox(height: SwSpace.sm),
                     SwBarChart(
-                      height: 140,
+                      height: 112,
+                      showYAxis: false,
                       bars: [
                         for (final d in days)
                           SwBarDatum(
@@ -346,8 +500,22 @@ class _RecoverySection extends ConsumerWidget {
                       },
                       semanticLabel: l.checkinSleepChartSemantics(days.length, nights),
                     ),
-                    const SizedBox(height: SwSpace.md),
-                    Align(alignment: Alignment.centerLeft, child: checkIn),
+                    const SizedBox(height: SwSpace.lg),
+                    Text(l.checkinEnergy, style: small),
+                    const SizedBox(height: SwSpace.sm),
+                    Semantics(
+                      label: l.progressV2EnergySemantics(
+                        days.length,
+                        [for (final e in energies) e == 0 ? l.bodyNoValue : '$e'].join(', '),
+                      ),
+                      child: SwWeekGrid(
+                        counts: energies,
+                        highlight: {for (var i = 0; i < days.length; i++) i},
+                        rows: 5,
+                      ),
+                    ),
+                    const SizedBox(height: SwSpace.lg),
+                    checkIn,
                   ],
                 ),
               _ => Semantics(label: l.loadingLabel, child: const SwSkeleton(width: double.infinity, height: 200)),

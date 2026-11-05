@@ -33,16 +33,21 @@ class PeriodBar extends ConsumerWidget {
           semanticLabel: l.periodPrevious,
           onPressed: prev == null ? null : () => controller.select(prev),
         ),
+        const SizedBox(width: SwSpace.xs),
         Expanded(
           child: SwPressable(
             onTap: () => _pick(context, ref),
-            borderRadius: SwRadius.mdAll,
+            borderRadius: SwRadius.fullAll,
             semanticLabel: l.periodChange(label),
-            child: ConstrainedBox(
+            child: Container(
               constraints: const BoxConstraints(minHeight: SwSize.touch),
+              padding: const EdgeInsets.symmetric(horizontal: SwSpace.lg),
+              decoration: BoxDecoration(color: sw.colors.surface, borderRadius: SwRadius.fullAll),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  SwIcon(SwIcons.calendarDays, size: SwSize.iconSmall, color: sw.colors.accent),
+                  const SizedBox(width: SwSpace.sm),
                   Flexible(
                     child: Text(label, style: sw.text.heading, maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
@@ -53,6 +58,7 @@ class PeriodBar extends ConsumerWidget {
             ),
           ),
         ),
+        const SizedBox(width: SwSpace.xs),
         SwIconButton(
           icon: SwIcons.chevronRight,
           semanticLabel: l.periodNext,

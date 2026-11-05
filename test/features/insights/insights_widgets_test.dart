@@ -4,12 +4,14 @@ import 'package:flutter/widgets.dart' show Size;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:setwise/app/providers.dart';
 import 'package:setwise/app/router.dart';
+import 'package:setwise/core/design_system/design_system.dart';
 import 'package:setwise/core/time/clock.dart';
 import 'package:setwise/core/units/load.dart';
 import 'package:setwise/features/insights/domain/insight.dart';
 import 'package:setwise/features/insights/presentation/insights_section.dart';
 import 'package:setwise/features/progress/domain/analytics.dart';
 import 'package:setwise/features/progress/domain/e1rm.dart';
+import 'package:setwise/features/progress/presentation/exercise_progress_screen.dart';
 import 'package:setwise/features/settings/data/drift_settings_repository.dart';
 import 'package:setwise/features/settings/domain/settings.dart';
 import 'package:setwise/features/workout/data/drift_workout_repository.dart';
@@ -130,7 +132,11 @@ void main() {
     return (h, fake);
   }
 
-  Finder cards() => find.descendant(of: find.byType(InsightsSection), matching: find.text('Why am I seeing this?'));
+  /// An icon button by its name.
+  Finder button(String label) => find.byWidgetPredicate((w) => w is SwIconButton && w.semanticLabel == label);
+
+  /// The "Why am I seeing this?" button of each card on Progress.
+  Finder cards() => find.descendant(of: find.byType(InsightsSection), matching: button('Why am I seeing this?'));
 
   testWidgets('Progress shows the first 3 insights and links to all of them', (tester) async {
     final (h, _) = await pumpWithFake(tester);
@@ -144,7 +150,7 @@ void main() {
     await h.tap(find.text('All insights'));
     expect(find.text('More push than pull'), findsOneWidget);
     expect(find.text('18 push and 6 pull sets in 28 days'), findsOneWidget);
-    expect(find.text('Why am I seeing this?'), findsNWidgets(4));
+    expect(button('Why am I seeing this?'), findsNWidgets(4));
     await h.dispose();
   });
 
@@ -185,7 +191,7 @@ void main() {
 
   testWidgets('dismiss with Undo; dismissed insights stay on the Insights screen', (tester) async {
     final (h, fake) = await pumpWithFake(tester);
-    final dismiss = find.descendant(of: find.byType(InsightsSection), matching: find.text('Dismiss'));
+    final dismiss = find.descendant(of: find.byType(InsightsSection), matching: button('Dismiss'));
     await h.tap(dismiss.first);
     expect(find.text('Bench press has levelled off'), findsNothing);
     expect(find.text('More push than pull'), findsOneWidget, reason: 'the next one moves up');
@@ -199,7 +205,7 @@ void main() {
     expect(find.text('Bench press has levelled off'), findsNothing);
     await h.tap(find.text('Show 1 dismissed'));
     expect(find.text('Bench press has levelled off'), findsOneWidget);
-    await h.tap(find.text('Show again'));
+    await h.tap(button('Show again'));
     expect(fake.dismissed, isEmpty);
     expect(find.text('Show 1 dismissed'), findsNothing);
     await h.dispose();
@@ -225,7 +231,8 @@ void main() {
     expect(find.text('Bench press has levelled off'), findsOneWidget);
     expect(find.text('Best e1RM 116.7 kg for 6 weeks'), findsOneWidget);
     await h.tap(find.text('Bench press has levelled off'));
-    expect(find.textContaining('e1RM by Epley'), findsOneWidget, reason: 'the exercise progress screen');
+    expect(find.byType(ExerciseProgressScreen), findsOneWidget);
+    expect(find.textContaining('Best e1RM · '), findsOneWidget);
     await h.dispose();
   });
 }

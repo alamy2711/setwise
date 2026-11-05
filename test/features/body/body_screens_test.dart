@@ -62,7 +62,9 @@ void main() {
     expect(find.text('Measurements'), findsOneWidget);
     expect(find.text('Body weight'), findsOneWidget);
     expect(find.text('Waist'), findsOneWidget);
-    expect(find.text('No readings yet'), findsNWidgets(7));
+    // Untracked types are chips that log a first reading.
+    expect(find.widgetWithText(SwChip, 'Body weight'), findsOneWidget);
+    expect(find.byType(SwChip), findsNWidgets(7));
     await tester.scrollUntilVisible(find.text('Recovery'), 300);
     expect(find.text('No check-ins in the last two weeks.'), findsOneWidget);
     await h.dispose();
@@ -96,7 +98,8 @@ void main() {
         .run(() => repo.addMeasurement('body_weight', value: 81, at: DateTime(2026, 3, 1, 8), note: 'After holiday'));
     await openBody(h);
     expect(find.text('81 kg'), findsOneWidget);
-    expect(find.text('−1.4 kg'), findsOneWidget);
+    expect(find.text('1.4 kg'), findsOneWidget, reason: 'the change, drawn with a down arrow');
+    expect(find.bySemanticsLabel(RegExp('Body weight: 81 kg, −1.4 kg since the reading before')), findsOneWidget);
 
     await h.tap(find.text('Body weight'));
     expect(find.byType(SwLineChart), findsOneWidget);

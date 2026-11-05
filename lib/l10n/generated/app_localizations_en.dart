@@ -1231,11 +1231,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String periodComparedWith(String period) {
-    return 'Changes compared with $period.';
-  }
-
-  @override
   String get statWorkouts => 'Workouts';
 
   @override
@@ -1256,11 +1251,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get statFootnote =>
       'Warm-up sets aren\'t counted. Volume is weight × reps on weighted exercises.';
-
-  @override
-  String statChangeSemantic(String label, String value, String change) {
-    return '$label: $value, $change from the previous period.';
-  }
 
   @override
   String get chartVolume => 'Volume';
@@ -1299,15 +1289,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get consistencyHelp =>
-      'Weeks with at least one workout, over the 12 weeks up to the end of this period.';
-
-  @override
   String get musclesTitle => 'Muscles';
-
-  @override
-  String get musclesHelp =>
-      'Sets per muscle. A set counts fully for the muscles an exercise mainly works and half for the ones that assist.';
 
   @override
   String get regionUpper => 'Upper body';
@@ -1321,11 +1303,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String musclesSets(String value) {
     return '$value sets';
-  }
-
-  @override
-  String musclesShare(String share) {
-    return '$share of sets';
   }
 
   @override
@@ -1352,14 +1329,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mostImprovedTitle => 'Most improved';
 
   @override
-  String get mostImprovedHelp =>
-      'Change in best e1RM from the first to the last workout of this period, on the same machine.';
-
-  @override
-  String get mostImprovedNone =>
-      'Needs at least two workouts of the same exercise on the same machine in this period.';
-
-  @override
   String mostImprovedChange(String from, String to) {
     return '$from → $to';
   }
@@ -1372,10 +1341,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recordsEmpty => 'No records in this period.';
-
-  @override
-  String get recordsEmptyHelp =>
-      'A record is a set or workout that beats everything before it on the same exercise and machine.';
 
   @override
   String get recordHeaviest => 'Heaviest';
@@ -1488,11 +1453,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String progressBestOn(String value, String date) {
-    return 'Best $value, $date';
-  }
-
-  @override
   String get formulaEpley =>
       'e1RM by Epley: weight × (1 + reps ÷ 30), from sets of 12 reps or fewer.';
 
@@ -1517,10 +1477,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bestSetsTitle => 'Best by reps';
-
-  @override
-  String get bestSetsHelp =>
-      'The heaviest weight you\'ve lifted for each number of reps.';
 
   @override
   String bestSetsReps(int count) {
@@ -1556,11 +1512,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String progressBarSemantics(String metric, int count, String total) {
     return '$metric per period: $count bars, total $total.';
-  }
-
-  @override
-  String progressRingSemantics(String summary) {
-    return 'Sets by body region: $summary.';
   }
 
   @override
@@ -3101,5 +3052,80 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String insightAverageOfWeeks(int weeks) {
     return 'Average of the $weeks weeks before';
+  }
+
+  @override
+  String progressV2ChangeFromPrevious(String change) {
+    return '$change from the previous period';
+  }
+
+  @override
+  String progressV2VsPeriod(String period) {
+    return 'vs $period';
+  }
+
+  @override
+  String get progressV2Minutes => 'min';
+
+  @override
+  String get progressV2AboutFigures => 'About these figures';
+
+  @override
+  String get progressV2Activity => 'Activity';
+
+  @override
+  String progressV2WeekStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'weeks in a row',
+      one: 'week in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressV2MusclesSemantics(String muscles) {
+    return 'Body map of sets per muscle. Most sets: $muscles.';
+  }
+
+  @override
+  String progressV2SetsUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sets',
+      one: 'set',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressV2RepsUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'reps',
+      one: 'rep',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressV2BestOn(String metric, String date) {
+    return 'Best $metric · $date';
+  }
+
+  @override
+  String progressV2Latest(String value, String date) {
+    return 'Latest $value · $date';
+  }
+
+  @override
+  String get progressV2AboutChart => 'About this chart';
+
+  @override
+  String progressV2EnergySemantics(int days, String values) {
+    return 'Energy over the last $days days, out of 5: $values.';
   }
 }
