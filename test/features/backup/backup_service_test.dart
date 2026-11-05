@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
@@ -138,6 +139,25 @@ Future<void> logRealisticData(AppDatabase db, FakeClock clock) async {
   await body.addMeasurement('body_weight', value: 81.4, at: clock.now(), note: 'Morning');
   final calves = await body.createType('Calves', MeasurementKind.length);
   await body.addMeasurement(calves, value: 38.5, at: clock.now());
+  // Phase 5: a reading imported from Health Connect, a dismissed insight, and sync state that
+  // stays on this phone (an exported reading's version and a tombstone).
+  await db.into(db.bodyMeasurements).insert(BodyMeasurementsCompanion.insert(
+        id: 'hc-reading',
+        typeId: 'body_weight',
+        measuredAt: clock.now().subtract(const Duration(days: 1)).ms,
+        utcOffsetMinutes: 60,
+        value: 81.9,
+        createdAt: clock.now().ms,
+        updatedAt: clock.now().ms,
+        source: const Value('health_connect'),
+        externalId: const Value('hc-record-1'),
+        externalOrigin: const Value('com.example.scale'),
+      ));
+  await db.customStatement("UPDATE body_measurements SET exported_version = updated_at WHERE type_id = 'body_weight' AND source = 'setwise'");
+  await db.into(db.healthDeletions).insert(HealthDeletionsCompanion.insert(clientRecordId: 'gone', deletedAt: 1));
+  await db.into(db.insightDismissals).insert(
+        InsightDismissalsCompanion.insert(key: 'plateau:wger:bench:-', fingerprint: 's2', dismissedAt: clock.now().ms),
+      );
   await body.addPhoto(fileName: 'front.jpg', takenAt: clock.now(), pose: PhotoPose.front, note: 'Week 1');
   await DriftRecoveryRepository(db, clock).save(
     DailyCheckin(
@@ -377,12 +397,55 @@ void main() {
     final db = await seededDb(clock: clock);
     await logRealisticData(db, clock);
     final data = await service(db).exportData();
+    final tables = data['tables']! as Map<String, Object?>;
     final empty = [
-      for (final MapEntry(:key, :value) in (data['tables']! as Map<String, Object?>).entries)
+      for (final MapEntry(:key, :value) in tables.entries)
         if ((value! as List).isEmpty) key,
     ];
     expect(empty, isEmpty);
+    final missing = [
+      for (final t in db.allTables)
+        if (!tables.containsKey(t.actualTableName) && !BackupService.deviceTables.contains(t.actualTableName))
+          t.actualTableName,
+    ];
+    expect(missing, isEmpty);
     await db.close();
+  });
+
+  group('Health Connect sync state stays on the phone (D20)', () {
+    test('is not exported', () async {
+      final db = await seededDb(clock: clock);
+      await logRealisticData(db, clock);
+      final data = await service(db).exportData();
+      final tables = data['tables']! as Map<String, Object?>;
+      expect(tables.keys, isNot(contains('health_deletions')));
+      for (final row in tables['body_measurements']! as List) {
+        expect((row as Map).keys, isNot(contains('exported_version')));
+      }
+      await db.close();
+    });
+
+    test('a restore tombstones exported readings the backup does not bring back, and keeps pending ones', () async {
+      final source = await seededDb(clock: clock);
+      await logRealisticData(source, clock);
+      final backup = service(source).validate(await service(source).exportData());
+
+      final target = await seededDb(clock: clock);
+      final body = DriftBodyRepository(target, clock);
+      final mine = await body.addMeasurement('body_weight', value: 90, at: clock.now());
+      await target.customStatement('UPDATE body_measurements SET exported_version = 1');
+      await target.into(target.healthDeletions).insert(HealthDeletionsCompanion.insert(clientRecordId: 'pending', deletedAt: 1));
+      await service(target).restore(backup);
+
+      final tombstones = (await target.select(target.healthDeletions).get()).map((r) => r.clientRecordId);
+      expect(tombstones, unorderedEquals([mine, 'pending']));
+      final restored = await target.select(target.bodyMeasurements).get();
+      expect(restored.map((r) => r.exportedVersion), everyElement(isNull), reason: 'offered to this phone again');
+      expect(restored.singleWhere((r) => r.id == 'hc-reading').source, 'health_connect');
+      expect(await target.select(target.insightDismissals).get(), hasLength(1));
+      await source.close();
+      await target.close();
+    });
   });
 
   test('a v1 backup restores into v2 and gets the built-in measurement types back', () async {

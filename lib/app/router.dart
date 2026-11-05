@@ -16,7 +16,9 @@ import '../features/exercises/presentation/exercise_detail_screen.dart';
 import '../features/exercises/presentation/exercise_form_screen.dart';
 import '../features/history/presentation/history_screen.dart';
 import '../features/history/presentation/session_screen.dart';
+import '../features/health/presentation/health_privacy_screen.dart';
 import '../features/history/presentation/trash_screen.dart';
+import '../features/insights/presentation/insights_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/notes/presentation/notebook_screen.dart';
 import '../features/organization/presentation/collection_screen.dart';
@@ -81,6 +83,10 @@ abstract final class Routes {
   static const bodyCompare = '/body/compare';
   static const recovery = '/recovery';
 
+  // Phase 5
+  static const insights = '/insights';
+  static const healthPrivacy = '/health/privacy';
+
   static const catalog = '/dev/catalog';
   static const workoutPreview = '/dev/workout-preview';
 }
@@ -143,6 +149,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.bodyPhoto, builder: (_, s) => PhotoScreen(photoId: _id(s))),
       GoRoute(path: Routes.bodyCompare, builder: (_, _) => const CompareScreen()),
       GoRoute(path: Routes.recovery, builder: (_, _) => const CheckinsScreen()),
+
+      // Phase 5
+      GoRoute(path: Routes.insights, builder: (_, _) => const InsightsScreen()),
+      GoRoute(path: Routes.healthPrivacy, builder: (_, _) => const HealthPrivacyScreen()),
 
       // Developer tools: compiled into debug builds only.
       if (kDebugMode) ...[

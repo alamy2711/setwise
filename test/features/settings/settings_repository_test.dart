@@ -53,4 +53,57 @@ void main() {
     expect(s.defaultUnit, LoadUnit.kg);
     await db.close();
   });
+
+  group('Phase 5 settings', () {
+    test('defaults: everything optional is off, insights on', () async {
+      final db = memoryDb();
+      final s = await DriftSettingsRepository(db).get();
+      expect(s.healthEnabled, isFalse);
+      expect(s.healthLastSyncMs, isNull);
+      expect(s.workoutReminderEnabled, isFalse);
+      expect(s.workoutReminderDays, {DateTime.monday, DateTime.wednesday, DateTime.friday});
+      expect(s.workoutReminderMinutes, 18 * 60);
+      expect(s.checkinReminderEnabled, isFalse);
+      expect(s.checkinReminderMinutes, 8 * 60);
+      expect(s.insightsEnabled, isTrue);
+      await db.close();
+    });
+
+    test('stores reminders, Health Connect and insights', () async {
+      final db = memoryDb();
+      final repo = DriftSettingsRepository(db);
+      await repo.set(SettingsKeys.healthEnabled, true);
+      await repo.set(SettingsKeys.healthLastSync, 1234);
+      await repo.set(SettingsKeys.workoutReminderEnabled, true);
+      await repo.set(SettingsKeys.workoutReminderDays, formatWeekdays({7, 2}));
+      await repo.set(SettingsKeys.workoutReminderMinutes, 6 * 60 + 30);
+      await repo.set(SettingsKeys.checkinReminderEnabled, true);
+      await repo.set(SettingsKeys.checkinReminderMinutes, 21 * 60);
+      await repo.set(SettingsKeys.insightsEnabled, false);
+      final s = await repo.get();
+      expect(s.healthEnabled, isTrue);
+      expect(s.healthLastSyncMs, 1234);
+      expect(s.workoutReminderEnabled, isTrue);
+      expect(s.workoutReminderDays, {DateTime.tuesday, DateTime.sunday});
+      expect(s.workoutReminderMinutes, 390);
+      expect(s.checkinReminderEnabled, isTrue);
+      expect(s.checkinReminderMinutes, 1260);
+      expect(s.insightsEnabled, isFalse);
+      await db.close();
+    });
+
+    test('weekdays and times out of range are cleaned up', () async {
+      expect(parseWeekdays('0, 1,8,x, 7'), {1, 7});
+      expect(parseWeekdays(''), isEmpty);
+      expect(formatWeekdays({5, 1, 3}), '1,3,5');
+      final db = memoryDb();
+      final repo = DriftSettingsRepository(db);
+      await repo.set(SettingsKeys.workoutReminderMinutes, 24 * 60);
+      await repo.set(SettingsKeys.checkinReminderMinutes, -5);
+      final s = await repo.get();
+      expect(s.workoutReminderMinutes, 18 * 60);
+      expect(s.checkinReminderMinutes, 8 * 60);
+      await db.close();
+    });
+  });
 }

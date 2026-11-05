@@ -1978,8 +1978,787 @@ i1.GeneratedColumn<int> _column_97(String aliasedName) =>
       $customConstraints: 'NOT NULL DEFAULT 0 CHECK (pinned IN (0, 1))',
       defaultValue: const i1.CustomExpression('0'),
     );
+
+final class Schema3 extends i0.VersionedSchema {
+  Schema3({required super.database}) : super(version: 3);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    muscleGroups,
+    equipmentKinds,
+    categories,
+    datasetMeta,
+    appSettings,
+    exercises,
+    exerciseMuscles,
+    exerciseAliases,
+    exerciseFavorites,
+    exercisePins,
+    gyms,
+    equipment,
+    exerciseEquipment,
+    workoutSessions,
+    sessionExercises,
+    workoutSets,
+    templateFolders,
+    workoutTemplates,
+    templateExercises,
+    templateSets,
+    collections,
+    collectionItems,
+    tags,
+    exerciseTags,
+    measurementTypes,
+    bodyMeasurements,
+    progressPhotos,
+    dailyCheckins,
+    sorenessEntries,
+    notes,
+    healthDeletions,
+    insightDismissals,
+    exercisesSearch,
+    exercisesCategory,
+    exerciseAliasesExercise,
+    workoutSessionsOneActive,
+    workoutSessionsStarted,
+    workoutSessionsTemplate,
+    sessionExercisesExerciseEquipment,
+    sessionExercisesSessionOrder,
+    workoutSetsOrder,
+    workoutTemplatesFolderOrder,
+    templateExercisesOrder,
+    templateExercisesExercise,
+    templateSetsOrder,
+    collectionItemsExercise,
+    tagsName,
+    exerciseTagsTag,
+    bodyMeasurementsTypeTime,
+    bodyMeasurementsExternal,
+    progressPhotosTaken,
+    notesRef,
+  ];
+  late final Shape0 muscleGroups = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'muscle_groups',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_0, _column_1, _column_2, _column_3],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 equipmentKinds = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'equipment_kinds',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_0, _column_1, _column_4],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape2 categories = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'categories',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_0, _column_1, _column_5, _column_3],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 datasetMeta = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'dataset_meta',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY("key")'],
+      columns: [_column_6, _column_7],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 appSettings = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'app_settings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY("key")'],
+      columns: [_column_6, _column_7],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 exercises = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'exercises',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_8,
+        _column_9,
+        _column_1,
+        _column_10,
+        _column_11,
+        _column_12,
+        _column_13,
+        _column_14,
+        _column_15,
+        _column_16,
+        _column_17,
+        _column_18,
+        _column_19,
+        _column_20,
+        _column_21,
+        _column_22,
+        _column_23,
+        _column_24,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape5 exerciseMuscles = Shape5(
+    source: i0.VersionedTable(
+      entityName: 'exercise_muscles',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(exercise_id, muscle_id)'],
+      columns: [_column_27, _column_28, _column_29],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape6 exerciseAliases = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'exercise_aliases',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_0, _column_27, _column_30, _column_5],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape7 exerciseFavorites = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'exercise_favorites',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(exercise_id)'],
+      columns: [_column_27, _column_25],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape8 exercisePins = Shape8(
+    source: i0.VersionedTable(
+      entityName: 'exercise_pins',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(exercise_id)'],
+      columns: [_column_27, _column_3],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape9 gyms = Shape9(
+    source: i0.VersionedTable(
+      entityName: 'gyms',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_31,
+        _column_24,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape10 equipment = Shape10(
+    source: i0.VersionedTable(
+      entityName: 'equipment',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_32,
+        _column_33,
+        _column_34,
+        _column_35,
+        _column_36,
+        _column_37,
+        _column_38,
+        _column_39,
+        _column_31,
+        _column_24,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape11 exerciseEquipment = Shape11(
+    source: i0.VersionedTable(
+      entityName: 'exercise_equipment',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(exercise_id, equipment_id)'],
+      columns: [_column_27, _column_40, _column_41, _column_3],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape12 workoutSessions = Shape12(
+    source: i0.VersionedTable(
+      entityName: 'workout_sessions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_42,
+        _column_43,
+        _column_44,
+        _column_45,
+        _column_46,
+        _column_35,
+        _column_47,
+        _column_31,
+        _column_48,
+        _column_49,
+        _column_50,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape13 sessionExercises = Shape13(
+    source: i0.VersionedTable(
+      entityName: 'session_exercises',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_51,
+        _column_52,
+        _column_53,
+        _column_3,
+        _column_54,
+        _column_55,
+        _column_56,
+        _column_57,
+        _column_58,
+        _column_31,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape14 workoutSets = Shape14(
+    source: i0.VersionedTable(
+      entityName: 'workout_sets',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_59,
+        _column_3,
+        _column_60,
+        _column_61,
+        _column_36,
+        _column_62,
+        _column_63,
+        _column_64,
+        _column_65,
+        _column_66,
+        _column_67,
+        _column_68,
+        _column_31,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape15 templateFolders = Shape15(
+    source: i0.VersionedTable(
+      entityName: 'template_folders',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_0, _column_1, _column_3, _column_25, _column_26],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape16 workoutTemplates = Shape16(
+    source: i0.VersionedTable(
+      entityName: 'workout_templates',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_69,
+        _column_1,
+        _column_31,
+        _column_3,
+        _column_24,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape17 templateExercises = Shape17(
+    source: i0.VersionedTable(
+      entityName: 'template_exercises',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_70,
+        _column_52,
+        _column_71,
+        _column_3,
+        _column_57,
+        _column_58,
+        _column_31,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape18 templateSets = Shape18(
+    source: i0.VersionedTable(
+      entityName: 'template_sets',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_72,
+        _column_3,
+        _column_60,
+        _column_73,
+        _column_74,
+        _column_75,
+        _column_76,
+        _column_77,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape15 collections = Shape15(
+    source: i0.VersionedTable(
+      entityName: 'collections',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_0, _column_1, _column_3, _column_25, _column_26],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape19 collectionItems = Shape19(
+    source: i0.VersionedTable(
+      entityName: 'collection_items',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(collection_id, exercise_id)'],
+      columns: [_column_78, _column_27, _column_3, _column_25],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape20 tags = Shape20(
+    source: i0.VersionedTable(
+      entityName: 'tags',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_0, _column_1, _column_25, _column_26],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape21 exerciseTags = Shape21(
+    source: i0.VersionedTable(
+      entityName: 'exercise_tags',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(exercise_id, tag_id)'],
+      columns: [_column_27, _column_79],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape22 measurementTypes = Shape22(
+    source: i0.VersionedTable(
+      entityName: 'measurement_types',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_80,
+        _column_5,
+        _column_3,
+        _column_24,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape28 bodyMeasurements = Shape28(
+    source: i0.VersionedTable(
+      entityName: 'body_measurements',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_81,
+        _column_82,
+        _column_46,
+        _column_83,
+        _column_84,
+        _column_25,
+        _column_26,
+        _column_98,
+        _column_99,
+        _column_100,
+        _column_101,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape24 progressPhotos = Shape24(
+    source: i0.VersionedTable(
+      entityName: 'progress_photos',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_85,
+        _column_46,
+        _column_86,
+        _column_87,
+        _column_84,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape25 dailyCheckins = Shape25(
+    source: i0.VersionedTable(
+      entityName: 'daily_checkins',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_88,
+        _column_89,
+        _column_90,
+        _column_91,
+        _column_84,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape26 sorenessEntries = Shape26(
+    source: i0.VersionedTable(
+      entityName: 'soreness_entries',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(checkin_id, muscle_id)'],
+      columns: [_column_92, _column_28, _column_93],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape27 notes = Shape27(
+    source: i0.VersionedTable(
+      entityName: 'notes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [
+        'PRIMARY KEY(id)',
+        'CHECK((kind = \'general\')=(ref_id IS NULL))',
+      ],
+      columns: [
+        _column_0,
+        _column_94,
+        _column_95,
+        _column_96,
+        _column_97,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape29 healthDeletions = Shape29(
+    source: i0.VersionedTable(
+      entityName: 'health_deletions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(client_record_id)'],
+      columns: [_column_102, _column_103],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape30 insightDismissals = Shape30(
+    source: i0.VersionedTable(
+      entityName: 'insight_dismissals',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY("key")'],
+      columns: [_column_6, _column_104, _column_105],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index exercisesSearch = i1.Index(
+    'exercises_search',
+    'CREATE INDEX exercises_search ON exercises (search_text)',
+  );
+  final i1.Index exercisesCategory = i1.Index(
+    'exercises_category',
+    'CREATE INDEX exercises_category ON exercises (category_id)',
+  );
+  final i1.Index exerciseAliasesExercise = i1.Index(
+    'exercise_aliases_exercise',
+    'CREATE INDEX exercise_aliases_exercise ON exercise_aliases (exercise_id)',
+  );
+  final i1.Index workoutSessionsOneActive = i1.Index(
+    'workout_sessions_one_active',
+    'CREATE UNIQUE INDEX workout_sessions_one_active ON workout_sessions (status) WHERE status = \'active\' AND deleted_at IS NULL',
+  );
+  final i1.Index workoutSessionsStarted = i1.Index(
+    'workout_sessions_started',
+    'CREATE INDEX workout_sessions_started ON workout_sessions (started_at) WHERE deleted_at IS NULL',
+  );
+  final i1.Index workoutSessionsTemplate = i1.Index(
+    'workout_sessions_template',
+    'CREATE INDEX workout_sessions_template ON workout_sessions (template_id) WHERE template_id IS NOT NULL',
+  );
+  final i1.Index sessionExercisesExerciseEquipment = i1.Index(
+    'session_exercises_exercise_equipment',
+    'CREATE INDEX session_exercises_exercise_equipment ON session_exercises (exercise_id, equipment_id)',
+  );
+  final i1.Index sessionExercisesSessionOrder = i1.Index(
+    'session_exercises_session_order',
+    'CREATE INDEX session_exercises_session_order ON session_exercises (session_id, sort_key)',
+  );
+  final i1.Index workoutSetsOrder = i1.Index(
+    'workout_sets_order',
+    'CREATE INDEX workout_sets_order ON workout_sets (session_exercise_id, sort_key)',
+  );
+  final i1.Index workoutTemplatesFolderOrder = i1.Index(
+    'workout_templates_folder_order',
+    'CREATE INDEX workout_templates_folder_order ON workout_templates (folder_id, sort_key)',
+  );
+  final i1.Index templateExercisesOrder = i1.Index(
+    'template_exercises_order',
+    'CREATE INDEX template_exercises_order ON template_exercises (template_id, sort_key)',
+  );
+  final i1.Index templateExercisesExercise = i1.Index(
+    'template_exercises_exercise',
+    'CREATE INDEX template_exercises_exercise ON template_exercises (exercise_id)',
+  );
+  final i1.Index templateSetsOrder = i1.Index(
+    'template_sets_order',
+    'CREATE INDEX template_sets_order ON template_sets (template_exercise_id, sort_key)',
+  );
+  final i1.Index collectionItemsExercise = i1.Index(
+    'collection_items_exercise',
+    'CREATE INDEX collection_items_exercise ON collection_items (exercise_id)',
+  );
+  final i1.Index tagsName = i1.Index(
+    'tags_name',
+    'CREATE UNIQUE INDEX tags_name ON tags (name COLLATE NOCASE)',
+  );
+  final i1.Index exerciseTagsTag = i1.Index(
+    'exercise_tags_tag',
+    'CREATE INDEX exercise_tags_tag ON exercise_tags (tag_id)',
+  );
+  final i1.Index bodyMeasurementsTypeTime = i1.Index(
+    'body_measurements_type_time',
+    'CREATE INDEX body_measurements_type_time ON body_measurements (type_id, measured_at)',
+  );
+  final i1.Index bodyMeasurementsExternal = i1.Index(
+    'body_measurements_external',
+    'CREATE UNIQUE INDEX body_measurements_external ON body_measurements (external_id) WHERE external_id IS NOT NULL',
+  );
+  final i1.Index progressPhotosTaken = i1.Index(
+    'progress_photos_taken',
+    'CREATE INDEX progress_photos_taken ON progress_photos (taken_at)',
+  );
+  final i1.Index notesRef = i1.Index(
+    'notes_ref',
+    'CREATE INDEX notes_ref ON notes (kind, ref_id)',
+  );
+}
+
+class Shape28 extends i0.VersionedTable {
+  Shape28({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get typeId =>
+      columnsByName['type_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get measuredAt =>
+      columnsByName['measured_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get utcOffsetMinutes =>
+      columnsByName['utc_offset_minutes']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<double> get value =>
+      columnsByName['value']! as i1.GeneratedColumn<double>;
+  i1.GeneratedColumn<String> get note =>
+      columnsByName['note']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get source =>
+      columnsByName['source']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get externalId =>
+      columnsByName['external_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get externalOrigin =>
+      columnsByName['external_origin']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get exportedVersion =>
+      columnsByName['exported_version']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<String> _column_98(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'source',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL DEFAULT \'setwise\' CHECK (source IN (\'setwise\', \'health_connect\'))',
+      defaultValue: const i1.CustomExpression('\'setwise\''),
+    );
+i1.GeneratedColumn<String> _column_99(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'external_id',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<String> _column_100(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'external_origin',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<int> _column_101(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'exported_version',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NULL',
+    );
+
+class Shape29 extends i0.VersionedTable {
+  Shape29({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get clientRecordId =>
+      columnsByName['client_record_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<String> _column_102(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'client_record_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_103(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'deleted_at',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+
+class Shape30 extends i0.VersionedTable {
+  Shape30({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get key =>
+      columnsByName['key']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get fingerprint =>
+      columnsByName['fingerprint']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get dismissedAt =>
+      columnsByName['dismissed_at']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<String> _column_104(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'fingerprint',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_105(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'dismissed_at',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
+  required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -1988,6 +2767,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from1To2(migrator, schema);
         return 2;
+      case 2:
+        final schema = Schema3(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from2To3(migrator, schema);
+        return 3;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -1996,6 +2780,7 @@ i0.MigrationStepWithVersion migrationSteps({
 
 i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
+  required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
 }) => i0.VersionedSchema.stepByStepHelper(
-  step: migrationSteps(from1To2: from1To2),
+  step: migrationSteps(from1To2: from1To2, from2To3: from2To3),
 );

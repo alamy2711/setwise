@@ -15,7 +15,11 @@ import '../../backup/domain/backup.dart';
 import '../../body/domain/body.dart';
 import '../../progress/domain/e1rm.dart';
 import '../../progress/presentation/progress_format.dart';
+import '../../health/presentation/health_settings.dart';
+import '../../home_widget/presentation/home_widget_settings.dart';
+import '../../reminders/presentation/reminder_settings.dart';
 import '../domain/settings.dart';
+import 'settings_group.dart';
 
 /// Rest defaults outside this range are almost certainly typos.
 const int minRestSeconds = 15;
@@ -171,7 +175,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         : other;
 
     return [
-      _Group(title: l.settingsUnitsSection, children: [
+      SettingsGroup(title: l.settingsUnitsSection, children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(SwSpace.lg, SwSpace.md, SwSpace.lg, SwSpace.xs),
           child: Column(
@@ -218,7 +222,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           onTap: () => _editIncrement(l, LoadUnit.lb, s.incrementLb),
         ),
       ]),
-      _Group(title: l.settingsRestSection, children: [
+      SettingsGroup(title: l.settingsRestSection, children: [
         SwListRow(
           title: l.settingsRestDefault,
           subtitle: l.settingsRestDefaultHelp,
@@ -238,7 +242,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           onChanged: (v) => _setNotify(l, v),
         ),
       ]),
-      _Group(title: l.settingsWorkoutSection, children: [
+      SettingsGroup(title: l.settingsWorkoutSection, children: [
         SwSwitchRow(
           title: l.settingsKeepScreenOn,
           subtitle: l.settingsKeepScreenOnHelp,
@@ -246,7 +250,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           onChanged: (v) => _repo.set(SettingsKeys.keepScreenOn, v),
         ),
       ]),
-      _Group(title: l.settingsProgressSection, children: [
+      const HomeWidgetSettingsGroup(),
+      const ReminderSettingsGroup(),
+      SettingsGroup(title: l.settingsProgressSection, children: [
         Padding(
           padding: const EdgeInsets.all(SwSpace.lg),
           child: Column(
@@ -266,8 +272,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ],
           ),
         ),
+        SwSwitchRow(
+          title: l.settingsInsights,
+          subtitle: l.settingsInsightsHelp,
+          value: s.insightsEnabled,
+          onChanged: (v) => _repo.set(SettingsKeys.insightsEnabled, v),
+        ),
       ]),
-      _Group(title: l.settingsAppearanceSection, children: [
+      const HealthSettingsGroup(),
+      SettingsGroup(title: l.settingsAppearanceSection, children: [
         Padding(
           padding: const EdgeInsets.all(SwSpace.lg),
           child: SwSegmented<ThemeMode>(
@@ -281,7 +294,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
         ),
       ]),
-      _Group(title: l.settingsDataSection, children: [
+      SettingsGroup(title: l.settingsDataSection, children: [
         SwListRow(
           title: l.backupExport,
           subtitle: l.backupExportHelp,
@@ -303,38 +316,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         SwListRow(title: l.settingsCredits, trailing: chevron(), onTap: () => context.push(Routes.credits)),
       ]),
     ];
-  }
-}
-
-/// One settings group: a section header and a card of rows separated by rules.
-class _Group extends StatelessWidget {
-  const _Group({required this.title, required this.children});
-
-  final String title;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SwSectionHeader(title: title),
-        SwGutter(
-          child: SwCard(
-            padding: const EdgeInsets.symmetric(vertical: SwSpace.xs),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var i = 0; i < children.length; i++) ...[
-                  if (i > 0) const SwDivider(),
-                  children[i],
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
   }
 }
 

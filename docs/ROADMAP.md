@@ -1,7 +1,7 @@
 # Setwise — Implementation roadmap
 
-Status: Phases 0–1 done; Phases 2, 3 and 4 built and in review (see their status blocks). Last
-updated 2026-11-05.
+Status: Phases 0–1 done; Phases 2, 3 and 4 built and in review (see their status blocks); Phase 5
+in progress. Last updated 2026-11-05.
 
 Each phase ends with a report: what was built, files and modules, dependencies added, tests run,
 remaining issues, and the next phase. A feature counts as done only when it works end to end against
@@ -281,6 +281,18 @@ dev machine).
 Health Connect (opt-in: body weight read/write, steps read), a step summary, reminders through local
 notifications (optional, never guilt-based), rule-based insights with "why am I seeing this" showing
 the exact data, and a home-screen widget (start workout and last session).
+
+Decisions D20–D24 (ARCHITECTURE.md). Foundation, built first so the four features can be built side
+by side:
+
+- Schema v3: Health Connect columns on `body_measurements`, `health_deletions`,
+  `insight_dismissals` (DATABASE.md). Sync state is excluded from backups.
+- Settings keys for Health Connect, reminders and insights.
+- `AppService` (`core/lifecycle/`): started after the first frame and told on every resume, hosted
+  by the app root. Health, reminders and the widget each provide one.
+- Android: Health Connect permissions, rationale intent and Android 14 alias opening
+  `/health/privacy`, `FlutterFragmentActivity`, reboot receiver for scheduled notifications,
+  automatic deep links off.
 
 ## Phase 6 — Quality assurance
 

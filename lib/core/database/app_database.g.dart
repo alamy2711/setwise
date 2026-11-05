@@ -11711,6 +11711,50 @@ class $BodyMeasurementsTable extends BodyMeasurements
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    check: () => source.isIn(const ['setwise', 'health_connect']),
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('setwise'),
+  );
+  static const VerificationMeta _externalIdMeta = const VerificationMeta(
+    'externalId',
+  );
+  @override
+  late final GeneratedColumn<String> externalId = GeneratedColumn<String>(
+    'external_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _externalOriginMeta = const VerificationMeta(
+    'externalOrigin',
+  );
+  @override
+  late final GeneratedColumn<String> externalOrigin = GeneratedColumn<String>(
+    'external_origin',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _exportedVersionMeta = const VerificationMeta(
+    'exportedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> exportedVersion = GeneratedColumn<int>(
+    'exported_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -11721,6 +11765,10 @@ class $BodyMeasurementsTable extends BodyMeasurements
     note,
     createdAt,
     updatedAt,
+    source,
+    externalId,
+    externalOrigin,
+    exportedVersion,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -11796,6 +11844,36 @@ class $BodyMeasurementsTable extends BodyMeasurements
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    }
+    if (data.containsKey('external_id')) {
+      context.handle(
+        _externalIdMeta,
+        externalId.isAcceptableOrUnknown(data['external_id']!, _externalIdMeta),
+      );
+    }
+    if (data.containsKey('external_origin')) {
+      context.handle(
+        _externalOriginMeta,
+        externalOrigin.isAcceptableOrUnknown(
+          data['external_origin']!,
+          _externalOriginMeta,
+        ),
+      );
+    }
+    if (data.containsKey('exported_version')) {
+      context.handle(
+        _exportedVersionMeta,
+        exportedVersion.isAcceptableOrUnknown(
+          data['exported_version']!,
+          _exportedVersionMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -11837,6 +11915,22 @@ class $BodyMeasurementsTable extends BodyMeasurements
         DriftSqlType.int,
         data['${effectivePrefix}updated_at'],
       )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      externalId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}external_id'],
+      ),
+      externalOrigin: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}external_origin'],
+      ),
+      exportedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}exported_version'],
+      ),
     );
   }
 
@@ -11856,6 +11950,10 @@ class BodyMeasurementRow extends DataClass
   final String? note;
   final int createdAt;
   final int updatedAt;
+  final String source;
+  final String? externalId;
+  final String? externalOrigin;
+  final int? exportedVersion;
   const BodyMeasurementRow({
     required this.id,
     required this.typeId,
@@ -11865,6 +11963,10 @@ class BodyMeasurementRow extends DataClass
     this.note,
     required this.createdAt,
     required this.updatedAt,
+    required this.source,
+    this.externalId,
+    this.externalOrigin,
+    this.exportedVersion,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -11879,6 +11981,16 @@ class BodyMeasurementRow extends DataClass
     }
     map['created_at'] = Variable<int>(createdAt);
     map['updated_at'] = Variable<int>(updatedAt);
+    map['source'] = Variable<String>(source);
+    if (!nullToAbsent || externalId != null) {
+      map['external_id'] = Variable<String>(externalId);
+    }
+    if (!nullToAbsent || externalOrigin != null) {
+      map['external_origin'] = Variable<String>(externalOrigin);
+    }
+    if (!nullToAbsent || exportedVersion != null) {
+      map['exported_version'] = Variable<int>(exportedVersion);
+    }
     return map;
   }
 
@@ -11892,6 +12004,16 @@ class BodyMeasurementRow extends DataClass
       note: note == null && nullToAbsent ? const Value.absent() : Value(note),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
+      source: Value(source),
+      externalId: externalId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(externalId),
+      externalOrigin: externalOrigin == null && nullToAbsent
+          ? const Value.absent()
+          : Value(externalOrigin),
+      exportedVersion: exportedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(exportedVersion),
     );
   }
 
@@ -11909,6 +12031,10 @@ class BodyMeasurementRow extends DataClass
       note: serializer.fromJson<String?>(json['note']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      source: serializer.fromJson<String>(json['source']),
+      externalId: serializer.fromJson<String?>(json['externalId']),
+      externalOrigin: serializer.fromJson<String?>(json['externalOrigin']),
+      exportedVersion: serializer.fromJson<int?>(json['exportedVersion']),
     );
   }
   @override
@@ -11923,6 +12049,10 @@ class BodyMeasurementRow extends DataClass
       'note': serializer.toJson<String?>(note),
       'createdAt': serializer.toJson<int>(createdAt),
       'updatedAt': serializer.toJson<int>(updatedAt),
+      'source': serializer.toJson<String>(source),
+      'externalId': serializer.toJson<String?>(externalId),
+      'externalOrigin': serializer.toJson<String?>(externalOrigin),
+      'exportedVersion': serializer.toJson<int?>(exportedVersion),
     };
   }
 
@@ -11935,6 +12065,10 @@ class BodyMeasurementRow extends DataClass
     Value<String?> note = const Value.absent(),
     int? createdAt,
     int? updatedAt,
+    String? source,
+    Value<String?> externalId = const Value.absent(),
+    Value<String?> externalOrigin = const Value.absent(),
+    Value<int?> exportedVersion = const Value.absent(),
   }) => BodyMeasurementRow(
     id: id ?? this.id,
     typeId: typeId ?? this.typeId,
@@ -11944,6 +12078,14 @@ class BodyMeasurementRow extends DataClass
     note: note.present ? note.value : this.note,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
+    source: source ?? this.source,
+    externalId: externalId.present ? externalId.value : this.externalId,
+    externalOrigin: externalOrigin.present
+        ? externalOrigin.value
+        : this.externalOrigin,
+    exportedVersion: exportedVersion.present
+        ? exportedVersion.value
+        : this.exportedVersion,
   );
   BodyMeasurementRow copyWithCompanion(BodyMeasurementsCompanion data) {
     return BodyMeasurementRow(
@@ -11959,6 +12101,16 @@ class BodyMeasurementRow extends DataClass
       note: data.note.present ? data.note.value : this.note,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      source: data.source.present ? data.source.value : this.source,
+      externalId: data.externalId.present
+          ? data.externalId.value
+          : this.externalId,
+      externalOrigin: data.externalOrigin.present
+          ? data.externalOrigin.value
+          : this.externalOrigin,
+      exportedVersion: data.exportedVersion.present
+          ? data.exportedVersion.value
+          : this.exportedVersion,
     );
   }
 
@@ -11972,7 +12124,11 @@ class BodyMeasurementRow extends DataClass
           ..write('value: $value, ')
           ..write('note: $note, ')
           ..write('createdAt: $createdAt, ')
-          ..write('updatedAt: $updatedAt')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('source: $source, ')
+          ..write('externalId: $externalId, ')
+          ..write('externalOrigin: $externalOrigin, ')
+          ..write('exportedVersion: $exportedVersion')
           ..write(')'))
         .toString();
   }
@@ -11987,6 +12143,10 @@ class BodyMeasurementRow extends DataClass
     note,
     createdAt,
     updatedAt,
+    source,
+    externalId,
+    externalOrigin,
+    exportedVersion,
   );
   @override
   bool operator ==(Object other) =>
@@ -11999,7 +12159,11 @@ class BodyMeasurementRow extends DataClass
           other.value == this.value &&
           other.note == this.note &&
           other.createdAt == this.createdAt &&
-          other.updatedAt == this.updatedAt);
+          other.updatedAt == this.updatedAt &&
+          other.source == this.source &&
+          other.externalId == this.externalId &&
+          other.externalOrigin == this.externalOrigin &&
+          other.exportedVersion == this.exportedVersion);
 }
 
 class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
@@ -12011,6 +12175,10 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
   final Value<String?> note;
   final Value<int> createdAt;
   final Value<int> updatedAt;
+  final Value<String> source;
+  final Value<String?> externalId;
+  final Value<String?> externalOrigin;
+  final Value<int?> exportedVersion;
   final Value<int> rowid;
   const BodyMeasurementsCompanion({
     this.id = const Value.absent(),
@@ -12021,6 +12189,10 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
     this.note = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
+    this.source = const Value.absent(),
+    this.externalId = const Value.absent(),
+    this.externalOrigin = const Value.absent(),
+    this.exportedVersion = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   BodyMeasurementsCompanion.insert({
@@ -12032,6 +12204,10 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
     this.note = const Value.absent(),
     required int createdAt,
     required int updatedAt,
+    this.source = const Value.absent(),
+    this.externalId = const Value.absent(),
+    this.externalOrigin = const Value.absent(),
+    this.exportedVersion = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        typeId = Value(typeId),
@@ -12049,6 +12225,10 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
     Expression<String>? note,
     Expression<int>? createdAt,
     Expression<int>? updatedAt,
+    Expression<String>? source,
+    Expression<String>? externalId,
+    Expression<String>? externalOrigin,
+    Expression<int>? exportedVersion,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -12060,6 +12240,10 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
       if (note != null) 'note': note,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
+      if (source != null) 'source': source,
+      if (externalId != null) 'external_id': externalId,
+      if (externalOrigin != null) 'external_origin': externalOrigin,
+      if (exportedVersion != null) 'exported_version': exportedVersion,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -12073,6 +12257,10 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
     Value<String?>? note,
     Value<int>? createdAt,
     Value<int>? updatedAt,
+    Value<String>? source,
+    Value<String?>? externalId,
+    Value<String?>? externalOrigin,
+    Value<int?>? exportedVersion,
     Value<int>? rowid,
   }) {
     return BodyMeasurementsCompanion(
@@ -12084,6 +12272,10 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
       note: note ?? this.note,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      source: source ?? this.source,
+      externalId: externalId ?? this.externalId,
+      externalOrigin: externalOrigin ?? this.externalOrigin,
+      exportedVersion: exportedVersion ?? this.exportedVersion,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -12115,6 +12307,18 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
     if (updatedAt.present) {
       map['updated_at'] = Variable<int>(updatedAt.value);
     }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (externalId.present) {
+      map['external_id'] = Variable<String>(externalId.value);
+    }
+    if (externalOrigin.present) {
+      map['external_origin'] = Variable<String>(externalOrigin.value);
+    }
+    if (exportedVersion.present) {
+      map['exported_version'] = Variable<int>(exportedVersion.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -12132,6 +12336,10 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
           ..write('note: $note, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
+          ..write('source: $source, ')
+          ..write('externalId: $externalId, ')
+          ..write('externalOrigin: $externalOrigin, ')
+          ..write('exportedVersion: $exportedVersion, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -13895,6 +14103,511 @@ class NotesCompanion extends UpdateCompanion<NoteRow> {
   }
 }
 
+class $HealthDeletionsTable extends HealthDeletions
+    with TableInfo<$HealthDeletionsTable, HealthDeletionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HealthDeletionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _clientRecordIdMeta = const VerificationMeta(
+    'clientRecordId',
+  );
+  @override
+  late final GeneratedColumn<String> clientRecordId = GeneratedColumn<String>(
+    'client_record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [clientRecordId, deletedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'health_deletions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HealthDeletionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('client_record_id')) {
+      context.handle(
+        _clientRecordIdMeta,
+        clientRecordId.isAcceptableOrUnknown(
+          data['client_record_id']!,
+          _clientRecordIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_clientRecordIdMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deletedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {clientRecordId};
+  @override
+  HealthDeletionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HealthDeletionRow(
+      clientRecordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}client_record_id'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      )!,
+    );
+  }
+
+  @override
+  $HealthDeletionsTable createAlias(String alias) {
+    return $HealthDeletionsTable(attachedDatabase, alias);
+  }
+}
+
+class HealthDeletionRow extends DataClass
+    implements Insertable<HealthDeletionRow> {
+  final String clientRecordId;
+  final int deletedAt;
+  const HealthDeletionRow({
+    required this.clientRecordId,
+    required this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['client_record_id'] = Variable<String>(clientRecordId);
+    map['deleted_at'] = Variable<int>(deletedAt);
+    return map;
+  }
+
+  HealthDeletionsCompanion toCompanion(bool nullToAbsent) {
+    return HealthDeletionsCompanion(
+      clientRecordId: Value(clientRecordId),
+      deletedAt: Value(deletedAt),
+    );
+  }
+
+  factory HealthDeletionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HealthDeletionRow(
+      clientRecordId: serializer.fromJson<String>(json['clientRecordId']),
+      deletedAt: serializer.fromJson<int>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'clientRecordId': serializer.toJson<String>(clientRecordId),
+      'deletedAt': serializer.toJson<int>(deletedAt),
+    };
+  }
+
+  HealthDeletionRow copyWith({String? clientRecordId, int? deletedAt}) =>
+      HealthDeletionRow(
+        clientRecordId: clientRecordId ?? this.clientRecordId,
+        deletedAt: deletedAt ?? this.deletedAt,
+      );
+  HealthDeletionRow copyWithCompanion(HealthDeletionsCompanion data) {
+    return HealthDeletionRow(
+      clientRecordId: data.clientRecordId.present
+          ? data.clientRecordId.value
+          : this.clientRecordId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HealthDeletionRow(')
+          ..write('clientRecordId: $clientRecordId, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(clientRecordId, deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HealthDeletionRow &&
+          other.clientRecordId == this.clientRecordId &&
+          other.deletedAt == this.deletedAt);
+}
+
+class HealthDeletionsCompanion extends UpdateCompanion<HealthDeletionRow> {
+  final Value<String> clientRecordId;
+  final Value<int> deletedAt;
+  final Value<int> rowid;
+  const HealthDeletionsCompanion({
+    this.clientRecordId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HealthDeletionsCompanion.insert({
+    required String clientRecordId,
+    required int deletedAt,
+    this.rowid = const Value.absent(),
+  }) : clientRecordId = Value(clientRecordId),
+       deletedAt = Value(deletedAt);
+  static Insertable<HealthDeletionRow> custom({
+    Expression<String>? clientRecordId,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (clientRecordId != null) 'client_record_id': clientRecordId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HealthDeletionsCompanion copyWith({
+    Value<String>? clientRecordId,
+    Value<int>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return HealthDeletionsCompanion(
+      clientRecordId: clientRecordId ?? this.clientRecordId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (clientRecordId.present) {
+      map['client_record_id'] = Variable<String>(clientRecordId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HealthDeletionsCompanion(')
+          ..write('clientRecordId: $clientRecordId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $InsightDismissalsTable extends InsightDismissals
+    with TableInfo<$InsightDismissalsTable, InsightDismissalRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $InsightDismissalsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fingerprintMeta = const VerificationMeta(
+    'fingerprint',
+  );
+  @override
+  late final GeneratedColumn<String> fingerprint = GeneratedColumn<String>(
+    'fingerprint',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dismissedAtMeta = const VerificationMeta(
+    'dismissedAt',
+  );
+  @override
+  late final GeneratedColumn<int> dismissedAt = GeneratedColumn<int>(
+    'dismissed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, fingerprint, dismissedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'insight_dismissals';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<InsightDismissalRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('fingerprint')) {
+      context.handle(
+        _fingerprintMeta,
+        fingerprint.isAcceptableOrUnknown(
+          data['fingerprint']!,
+          _fingerprintMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_fingerprintMeta);
+    }
+    if (data.containsKey('dismissed_at')) {
+      context.handle(
+        _dismissedAtMeta,
+        dismissedAt.isAcceptableOrUnknown(
+          data['dismissed_at']!,
+          _dismissedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_dismissedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  InsightDismissalRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return InsightDismissalRow(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      fingerprint: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fingerprint'],
+      )!,
+      dismissedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}dismissed_at'],
+      )!,
+    );
+  }
+
+  @override
+  $InsightDismissalsTable createAlias(String alias) {
+    return $InsightDismissalsTable(attachedDatabase, alias);
+  }
+}
+
+class InsightDismissalRow extends DataClass
+    implements Insertable<InsightDismissalRow> {
+  final String key;
+  final String fingerprint;
+  final int dismissedAt;
+  const InsightDismissalRow({
+    required this.key,
+    required this.fingerprint,
+    required this.dismissedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['fingerprint'] = Variable<String>(fingerprint);
+    map['dismissed_at'] = Variable<int>(dismissedAt);
+    return map;
+  }
+
+  InsightDismissalsCompanion toCompanion(bool nullToAbsent) {
+    return InsightDismissalsCompanion(
+      key: Value(key),
+      fingerprint: Value(fingerprint),
+      dismissedAt: Value(dismissedAt),
+    );
+  }
+
+  factory InsightDismissalRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return InsightDismissalRow(
+      key: serializer.fromJson<String>(json['key']),
+      fingerprint: serializer.fromJson<String>(json['fingerprint']),
+      dismissedAt: serializer.fromJson<int>(json['dismissedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'fingerprint': serializer.toJson<String>(fingerprint),
+      'dismissedAt': serializer.toJson<int>(dismissedAt),
+    };
+  }
+
+  InsightDismissalRow copyWith({
+    String? key,
+    String? fingerprint,
+    int? dismissedAt,
+  }) => InsightDismissalRow(
+    key: key ?? this.key,
+    fingerprint: fingerprint ?? this.fingerprint,
+    dismissedAt: dismissedAt ?? this.dismissedAt,
+  );
+  InsightDismissalRow copyWithCompanion(InsightDismissalsCompanion data) {
+    return InsightDismissalRow(
+      key: data.key.present ? data.key.value : this.key,
+      fingerprint: data.fingerprint.present
+          ? data.fingerprint.value
+          : this.fingerprint,
+      dismissedAt: data.dismissedAt.present
+          ? data.dismissedAt.value
+          : this.dismissedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InsightDismissalRow(')
+          ..write('key: $key, ')
+          ..write('fingerprint: $fingerprint, ')
+          ..write('dismissedAt: $dismissedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, fingerprint, dismissedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is InsightDismissalRow &&
+          other.key == this.key &&
+          other.fingerprint == this.fingerprint &&
+          other.dismissedAt == this.dismissedAt);
+}
+
+class InsightDismissalsCompanion extends UpdateCompanion<InsightDismissalRow> {
+  final Value<String> key;
+  final Value<String> fingerprint;
+  final Value<int> dismissedAt;
+  final Value<int> rowid;
+  const InsightDismissalsCompanion({
+    this.key = const Value.absent(),
+    this.fingerprint = const Value.absent(),
+    this.dismissedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  InsightDismissalsCompanion.insert({
+    required String key,
+    required String fingerprint,
+    required int dismissedAt,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       fingerprint = Value(fingerprint),
+       dismissedAt = Value(dismissedAt);
+  static Insertable<InsightDismissalRow> custom({
+    Expression<String>? key,
+    Expression<String>? fingerprint,
+    Expression<int>? dismissedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (dismissedAt != null) 'dismissed_at': dismissedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  InsightDismissalsCompanion copyWith({
+    Value<String>? key,
+    Value<String>? fingerprint,
+    Value<int>? dismissedAt,
+    Value<int>? rowid,
+  }) {
+    return InsightDismissalsCompanion(
+      key: key ?? this.key,
+      fingerprint: fingerprint ?? this.fingerprint,
+      dismissedAt: dismissedAt ?? this.dismissedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (fingerprint.present) {
+      map['fingerprint'] = Variable<String>(fingerprint.value);
+    }
+    if (dismissedAt.present) {
+      map['dismissed_at'] = Variable<int>(dismissedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InsightDismissalsCompanion(')
+          ..write('key: $key, ')
+          ..write('fingerprint: $fingerprint, ')
+          ..write('dismissedAt: $dismissedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -13951,6 +14664,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $NotesTable notes = $NotesTable(this);
+  late final $HealthDeletionsTable healthDeletions = $HealthDeletionsTable(
+    this,
+  );
+  late final $InsightDismissalsTable insightDismissals =
+      $InsightDismissalsTable(this);
   late final Index exercisesSearch = Index(
     'exercises_search',
     'CREATE INDEX exercises_search ON exercises (search_text)',
@@ -14019,6 +14737,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'body_measurements_type_time',
     'CREATE INDEX body_measurements_type_time ON body_measurements (type_id, measured_at)',
   );
+  late final Index bodyMeasurementsExternal = Index(
+    'body_measurements_external',
+    'CREATE UNIQUE INDEX body_measurements_external ON body_measurements (external_id) WHERE external_id IS NOT NULL',
+  );
   late final Index progressPhotosTaken = Index(
     'progress_photos_taken',
     'CREATE INDEX progress_photos_taken ON progress_photos (taken_at)',
@@ -14062,6 +14784,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     dailyCheckins,
     sorenessEntries,
     notes,
+    healthDeletions,
+    insightDismissals,
     exercisesSearch,
     exercisesCategory,
     exerciseAliasesExercise,
@@ -14079,6 +14803,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     tagsName,
     exerciseTagsTag,
     bodyMeasurementsTypeTime,
+    bodyMeasurementsExternal,
     progressPhotosTaken,
     notesRef,
   ];
@@ -25648,6 +26373,10 @@ typedef $$BodyMeasurementsTableCreateCompanionBuilder =
       Value<String?> note,
       required int createdAt,
       required int updatedAt,
+      Value<String> source,
+      Value<String?> externalId,
+      Value<String?> externalOrigin,
+      Value<int?> exportedVersion,
       Value<int> rowid,
     });
 typedef $$BodyMeasurementsTableUpdateCompanionBuilder =
@@ -25660,6 +26389,10 @@ typedef $$BodyMeasurementsTableUpdateCompanionBuilder =
       Value<String?> note,
       Value<int> createdAt,
       Value<int> updatedAt,
+      Value<String> source,
+      Value<String?> externalId,
+      Value<String?> externalOrigin,
+      Value<int?> exportedVersion,
       Value<int> rowid,
     });
 
@@ -25739,6 +26472,26 @@ class $$BodyMeasurementsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get externalId => $composableBuilder(
+    column: $table.externalId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get externalOrigin => $composableBuilder(
+    column: $table.externalOrigin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get exportedVersion => $composableBuilder(
+    column: $table.exportedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$MeasurementTypesTableFilterComposer get typeId {
     final $$MeasurementTypesTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -25807,6 +26560,26 @@ class $$BodyMeasurementsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get externalId => $composableBuilder(
+    column: $table.externalId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get externalOrigin => $composableBuilder(
+    column: $table.externalOrigin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get exportedVersion => $composableBuilder(
+    column: $table.exportedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$MeasurementTypesTableOrderingComposer get typeId {
     final $$MeasurementTypesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -25864,6 +26637,24 @@ class $$BodyMeasurementsTableAnnotationComposer
 
   GeneratedColumn<int> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<String> get externalId => $composableBuilder(
+    column: $table.externalId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get externalOrigin => $composableBuilder(
+    column: $table.externalOrigin,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get exportedVersion => $composableBuilder(
+    column: $table.exportedVersion,
+    builder: (column) => column,
+  );
 
   $$MeasurementTypesTableAnnotationComposer get typeId {
     final $$MeasurementTypesTableAnnotationComposer composer = $composerBuilder(
@@ -25927,6 +26718,10 @@ class $$BodyMeasurementsTableTableManager
                 Value<String?> note = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<String?> externalId = const Value.absent(),
+                Value<String?> externalOrigin = const Value.absent(),
+                Value<int?> exportedVersion = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => BodyMeasurementsCompanion(
                 id: id,
@@ -25937,6 +26732,10 @@ class $$BodyMeasurementsTableTableManager
                 note: note,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
+                source: source,
+                externalId: externalId,
+                externalOrigin: externalOrigin,
+                exportedVersion: exportedVersion,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -25949,6 +26748,10 @@ class $$BodyMeasurementsTableTableManager
                 Value<String?> note = const Value.absent(),
                 required int createdAt,
                 required int updatedAt,
+                Value<String> source = const Value.absent(),
+                Value<String?> externalId = const Value.absent(),
+                Value<String?> externalOrigin = const Value.absent(),
+                Value<int?> exportedVersion = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => BodyMeasurementsCompanion.insert(
                 id: id,
@@ -25959,6 +26762,10 @@ class $$BodyMeasurementsTableTableManager
                 note: note,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
+                source: source,
+                externalId: externalId,
+                externalOrigin: externalOrigin,
+                exportedVersion: exportedVersion,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -27279,6 +28086,356 @@ typedef $$NotesTableProcessedTableManager =
       NoteRow,
       PrefetchHooks Function()
     >;
+typedef $$HealthDeletionsTableCreateCompanionBuilder =
+    HealthDeletionsCompanion Function({
+      required String clientRecordId,
+      required int deletedAt,
+      Value<int> rowid,
+    });
+typedef $$HealthDeletionsTableUpdateCompanionBuilder =
+    HealthDeletionsCompanion Function({
+      Value<String> clientRecordId,
+      Value<int> deletedAt,
+      Value<int> rowid,
+    });
+
+class $$HealthDeletionsTableFilterComposer
+    extends Composer<_$AppDatabase, $HealthDeletionsTable> {
+  $$HealthDeletionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get clientRecordId => $composableBuilder(
+    column: $table.clientRecordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$HealthDeletionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $HealthDeletionsTable> {
+  $$HealthDeletionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get clientRecordId => $composableBuilder(
+    column: $table.clientRecordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$HealthDeletionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HealthDeletionsTable> {
+  $$HealthDeletionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get clientRecordId => $composableBuilder(
+    column: $table.clientRecordId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+}
+
+class $$HealthDeletionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HealthDeletionsTable,
+          HealthDeletionRow,
+          $$HealthDeletionsTableFilterComposer,
+          $$HealthDeletionsTableOrderingComposer,
+          $$HealthDeletionsTableAnnotationComposer,
+          $$HealthDeletionsTableCreateCompanionBuilder,
+          $$HealthDeletionsTableUpdateCompanionBuilder,
+          (
+            HealthDeletionRow,
+            BaseReferences<
+              _$AppDatabase,
+              $HealthDeletionsTable,
+              HealthDeletionRow
+            >,
+          ),
+          HealthDeletionRow,
+          PrefetchHooks Function()
+        > {
+  $$HealthDeletionsTableTableManager(
+    _$AppDatabase db,
+    $HealthDeletionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HealthDeletionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HealthDeletionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HealthDeletionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> clientRecordId = const Value.absent(),
+                Value<int> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HealthDeletionsCompanion(
+                clientRecordId: clientRecordId,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String clientRecordId,
+                required int deletedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => HealthDeletionsCompanion.insert(
+                clientRecordId: clientRecordId,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$HealthDeletionsTable, HealthDeletionRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $HealthDeletionsTable,
+                    HealthDeletionRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$HealthDeletionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HealthDeletionsTable,
+      HealthDeletionRow,
+      $$HealthDeletionsTableFilterComposer,
+      $$HealthDeletionsTableOrderingComposer,
+      $$HealthDeletionsTableAnnotationComposer,
+      $$HealthDeletionsTableCreateCompanionBuilder,
+      $$HealthDeletionsTableUpdateCompanionBuilder,
+      (
+        HealthDeletionRow,
+        BaseReferences<_$AppDatabase, $HealthDeletionsTable, HealthDeletionRow>,
+      ),
+      HealthDeletionRow,
+      PrefetchHooks Function()
+    >;
+typedef $$InsightDismissalsTableCreateCompanionBuilder =
+    InsightDismissalsCompanion Function({
+      required String key,
+      required String fingerprint,
+      required int dismissedAt,
+      Value<int> rowid,
+    });
+typedef $$InsightDismissalsTableUpdateCompanionBuilder =
+    InsightDismissalsCompanion Function({
+      Value<String> key,
+      Value<String> fingerprint,
+      Value<int> dismissedAt,
+      Value<int> rowid,
+    });
+
+class $$InsightDismissalsTableFilterComposer
+    extends Composer<_$AppDatabase, $InsightDismissalsTable> {
+  $$InsightDismissalsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fingerprint => $composableBuilder(
+    column: $table.fingerprint,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get dismissedAt => $composableBuilder(
+    column: $table.dismissedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$InsightDismissalsTableOrderingComposer
+    extends Composer<_$AppDatabase, $InsightDismissalsTable> {
+  $$InsightDismissalsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fingerprint => $composableBuilder(
+    column: $table.fingerprint,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get dismissedAt => $composableBuilder(
+    column: $table.dismissedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$InsightDismissalsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $InsightDismissalsTable> {
+  $$InsightDismissalsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get fingerprint => $composableBuilder(
+    column: $table.fingerprint,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get dismissedAt => $composableBuilder(
+    column: $table.dismissedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$InsightDismissalsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $InsightDismissalsTable,
+          InsightDismissalRow,
+          $$InsightDismissalsTableFilterComposer,
+          $$InsightDismissalsTableOrderingComposer,
+          $$InsightDismissalsTableAnnotationComposer,
+          $$InsightDismissalsTableCreateCompanionBuilder,
+          $$InsightDismissalsTableUpdateCompanionBuilder,
+          (
+            InsightDismissalRow,
+            BaseReferences<
+              _$AppDatabase,
+              $InsightDismissalsTable,
+              InsightDismissalRow
+            >,
+          ),
+          InsightDismissalRow,
+          PrefetchHooks Function()
+        > {
+  $$InsightDismissalsTableTableManager(
+    _$AppDatabase db,
+    $InsightDismissalsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$InsightDismissalsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$InsightDismissalsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$InsightDismissalsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> key = const Value.absent(),
+                Value<String> fingerprint = const Value.absent(),
+                Value<int> dismissedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InsightDismissalsCompanion(
+                key: key,
+                fingerprint: fingerprint,
+                dismissedAt: dismissedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String key,
+                required String fingerprint,
+                required int dismissedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => InsightDismissalsCompanion.insert(
+                key: key,
+                fingerprint: fingerprint,
+                dismissedAt: dismissedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$InsightDismissalsTable, InsightDismissalRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $InsightDismissalsTable,
+                    InsightDismissalRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$InsightDismissalsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $InsightDismissalsTable,
+      InsightDismissalRow,
+      $$InsightDismissalsTableFilterComposer,
+      $$InsightDismissalsTableOrderingComposer,
+      $$InsightDismissalsTableAnnotationComposer,
+      $$InsightDismissalsTableCreateCompanionBuilder,
+      $$InsightDismissalsTableUpdateCompanionBuilder,
+      (
+        InsightDismissalRow,
+        BaseReferences<
+          _$AppDatabase,
+          $InsightDismissalsTable,
+          InsightDismissalRow
+        >,
+      ),
+      InsightDismissalRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -27341,4 +28498,8 @@ class $AppDatabaseManager {
       $$SorenessEntriesTableTableManager(_db, _db.sorenessEntries);
   $$NotesTableTableManager get notes =>
       $$NotesTableTableManager(_db, _db.notes);
+  $$HealthDeletionsTableTableManager get healthDeletions =>
+      $$HealthDeletionsTableTableManager(_db, _db.healthDeletions);
+  $$InsightDismissalsTableTableManager get insightDismissals =>
+      $$InsightDismissalsTableTableManager(_db, _db.insightDismissals);
 }

@@ -1,17 +1,20 @@
 # Setwise — Database schema
 
-Status: schema version 2 implemented in Phase 4 (`lib/core/database/`, dumps in
+Status: schema version 3 implemented in Phase 5 (`lib/core/database/`, dumps in
 `drift_schemas/setwise/`). Last updated 2026-11-05.
 
 **What each version contains.** v1 (Phase 2) holds reference data, exercises, aliases, muscles,
 favourites, pins, gyms, equipment, exercise–equipment links, sessions, session exercises, sets
 and settings. v2 (Phase 4) adds the template, collection, tag, body, recovery and notes tables and
 one index on `workout_sessions(template_id)`. The v1 → v2 step only creates tables and indexes and
-inserts the built-in measurement types (D19), so no existing row is rewritten. Search history is
-not built. Differences from the original proposal are marked *(v1)* or *(v2)* below.
+inserts the built-in measurement types (D19), so no existing row is rewritten. v3 (Phase 5) adds
+four columns to `body_measurements` for Health Connect (D20), the `health_deletions` tombstones and
+`insight_dismissals` (D23). The v2 → v3 step only adds columns with defaults, one partial index and
+two tables. Search history is not built. Differences from the original proposal are marked *(v1)*,
+*(v2)* or *(v3)* below.
 
 SQLite through Drift. `PRAGMA foreign_keys = ON`, WAL journal. The decisions behind this design
-(D1–D19) are in [ARCHITECTURE.md](ARCHITECTURE.md#4-key-decisions).
+(D1–D24) are in [ARCHITECTURE.md](ARCHITECTURE.md#4-key-decisions).
 
 ## Conventions
 
@@ -233,7 +236,7 @@ Deleting a folder moves its templates out of any folder. Deleting a template cle
 | Table | Columns | Notes |
 | --- | --- | --- |
 | measurement_types | id, name, kind (`mass` \| `length` \| `percent`), is_custom, sort_key, archived_at, timestamps | Built-in (D19), with slug ids: body_weight, body_fat, waist, chest, hips, arms, thighs. A custom type with readings is archived, not deleted |
-| body_measurements | id, type_id RESTRICT, measured_at, utc_offset_minutes, value ≥ 0, note, timestamps | Canonical units: kg, cm, % (D16). Index (type_id, measured_at) |
+| body_measurements | id, type_id RESTRICT, measured_at, utc_offset_minutes, value ≥ 0, note, timestamps; *(v3)* source (`setwise` \| `health_connect`, default `setwise`), external_id NULL, external_origin NULL, exported_version NULL | Canonical units: kg, cm, % (D16). Index (type_id, measured_at). *(v3)* Unique partial index on external_id. Imported readings carry the Health Connect record id and the writing app's package, and are read-only. `exported_version` is the `updated_at` last written to Health Connect (D20) |
 | progress_photos | id, taken_at, utc_offset_minutes, file_name UNIQUE, pose (`front` \| `side` \| `back` \| `other`) NULL, note, timestamps | The files live in the app's private storage (D17). Only the file name is stored, limited to `[A-Za-z0-9_-]` plus an image extension |
 | daily_checkins | id, day (`YYYY-MM-DD` UNIQUE, local), sleep_minutes (0–1440), energy (1–5), is_rest_day, note, timestamps | One per calendar day. Saving one with nothing in it deletes it |
 | soreness_entries | checkin_id CASCADE, muscle_id, level (1–3) | *(v2)* PK is (checkin_id, muscle_id), with no id column. Levels: a little, sore, very sore |
@@ -242,11 +245,30 @@ Deleting a folder moves its templates out of any folder. Deleting a template cle
 Pinned exercise notes show while logging that exercise, and pinned machine notes show while logging
 on that machine.
 
+## Phase 5: Health Connect and insights (v3)
+
+| Table | Columns | Notes |
+| --- | --- | --- |
+| health_deletions | client_record_id PK, deleted_at | A reading that had been copied to Health Connect and was then deleted in Setwise. Written in the same transaction as the delete; the next sync deletes the copy and the row (D20). Undo removes it |
+| insight_dismissals | key PK, fingerprint, dismissed_at | `key` = rule + subject (`plateau:<exercise>:<equipment>`). The insight stays hidden while its current fingerprint equals the stored one (D23) |
+
+Steps are read from Health Connect when shown and never stored (D21). Insights are computed when
+shown (D6, D23); only dismissals are stored.
+
+**Device state is not backed up.** `health_deletions` and `body_measurements.exported_version`
+describe this phone's Health Connect, so exports leave them out. A restore keeps this phone's
+tombstones, and adds one for every reading this phone had exported that the backup doesn't bring
+back. Restored readings have no `exported_version`, so they are offered to Health Connect again: an
+upsert by client record id, which never duplicates.
+
 ## Settings
 
 **app_settings**: `key TEXT PK`, `value TEXT` (JSON). This covers the default unit, global
 increments, rest defaults, auto-start rest, theme, the e1RM formula, keep-screen-on (D9), and from Phase 4 the length unit for body
-measurements (`unit.length`) and the library order (`library.sort`).
+measurements (`unit.length`) and the library order (`library.sort`). Phase 5 adds `health.enabled`,
+`health.lastSyncAt`, `reminder.workout.enabled`, `reminder.workout.days` (ISO weekdays, `"1,3,5"`),
+`reminder.workout.minutes` and `reminder.checkin.minutes` (minutes after local midnight),
+`reminder.checkin.enabled` and `insights.enabled`.
 
 ## Migrations and integrity
 

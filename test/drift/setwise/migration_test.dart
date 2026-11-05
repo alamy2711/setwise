@@ -90,4 +90,39 @@ void main() {
       await db.close();
     });
   });
+
+  group('v2 → v3', () {
+    test('matches the v3 schema dump', () async {
+      final db = AppDatabase(await verifier.startAt(2));
+      await verifier.migrateAndValidate(db, 3);
+      await db.close();
+    });
+
+    test('keeps body readings, marks them as logged in Setwise and adds the Phase 5 tables', () async {
+      final schema = await verifier.schemaAt(2);
+      final raw = schema.rawDatabase;
+      raw.execute(
+        "INSERT INTO measurement_types (id, name, kind, is_custom, sort_key, created_at, updated_at) "
+        "VALUES ('body_weight', 'Body weight', 'mass', 0, 'A0', 1, 1)",
+      );
+      raw.execute(
+        "INSERT INTO body_measurements (id, type_id, measured_at, utc_offset_minutes, value, note, created_at, updated_at) "
+        "VALUES ('m1', 'body_weight', 1000, 60, 81.5, 'Morning', 1000, 1000)",
+      );
+
+      final db = AppDatabase(schema.newConnection());
+      await verifier.migrateAndValidate(db, 3);
+
+      final m = await (db.select(db.bodyMeasurements)..where((t) => t.id.equals('m1'))).getSingle();
+      expect(m.value, 81.5);
+      expect(m.note, 'Morning');
+      expect(m.source, 'setwise');
+      expect(m.externalId, isNull);
+      expect(m.exportedVersion, isNull);
+      expect(await db.select(db.healthDeletions).get(), isEmpty);
+      expect(await db.select(db.insightDismissals).get(), isEmpty);
+      expect(await db.customSelect('PRAGMA foreign_key_check').get(), isEmpty);
+      await db.close();
+    });
+  });
 }

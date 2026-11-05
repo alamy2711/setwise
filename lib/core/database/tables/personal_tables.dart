@@ -74,8 +74,16 @@ class MeasurementTypes extends Table {
 }
 
 /// One reading, in the type's canonical unit: kg, cm or % (D16).
+///
+/// *(v3, Phase 5)* `source` says where it came from (D20). Readings logged in Setwise may be copied
+/// to Health Connect; `exported_version` is the `updated_at` last written there (NULL: not yet).
+/// Readings imported from Health Connect carry its record id (`external_id`) and the package
+/// that wrote them (`external_origin`), and are read-only in Setwise.
 @DataClassName('BodyMeasurementRow')
 @TableIndex(name: 'body_measurements_type_time', columns: {#typeId, #measuredAt})
+@TableIndex.sql(
+  'CREATE UNIQUE INDEX body_measurements_external ON body_measurements (external_id) WHERE external_id IS NOT NULL',
+)
 class BodyMeasurements extends Table {
   TextColumn get id => text()();
   TextColumn get typeId => text().references(MeasurementTypes, #id, onDelete: KeyAction.restrict)();
@@ -85,6 +93,12 @@ class BodyMeasurements extends Table {
   TextColumn get note => text().nullable()();
   IntColumn get createdAt => integer()();
   IntColumn get updatedAt => integer()();
+  // v3 (Phase 5)
+  TextColumn get source =>
+      text().withDefault(const Constant('setwise')).check(source.isIn(const ['setwise', 'health_connect']))();
+  TextColumn get externalId => text().nullable()();
+  TextColumn get externalOrigin => text().nullable()();
+  IntColumn get exportedVersion => integer().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

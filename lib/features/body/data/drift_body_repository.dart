@@ -22,6 +22,9 @@ BodyMeasurement _measurement(BodyMeasurementRow r) => BodyMeasurement(
       utcOffsetMinutes: r.utcOffsetMinutes,
       value: r.value,
       note: r.note,
+      source: MeasurementSource.fromDb(r.source),
+      externalId: r.externalId,
+      externalOrigin: r.externalOrigin,
     );
 
 ProgressPhoto _photo(ProgressPhotoRow r) => ProgressPhoto(
@@ -166,36 +169,59 @@ class DriftBodyRepository implements BodyRepository {
     return id;
   }
 
-  @override
-  Future<void> updateMeasurement(String id, {double? value, DateTime? at, String? note}) =>
-      (_db.update(_db.bodyMeasurements)..where((t) => t.id.equals(id))).write(BodyMeasurementsCompanion(
-        value: value == null ? const Value.absent() : Value(value),
-        measuredAt: at == null ? const Value.absent() : Value(at.ms),
-        utcOffsetMinutes: at == null ? const Value.absent() : Value(at.timeZoneOffset.inMinutes),
-        note: note == null ? const Value.absent() : Value(_clean(note)),
-        updatedAt: Value(_now),
-      ));
+  Future<BodyMeasurementRow> _editable(String id) async {
+    final row = await (_db.select(_db.bodyMeasurements)..where((t) => t.id.equals(id))).getSingle();
+    if (row.source != MeasurementSource.setwise.dbValue) {
+      throw StateError('Readings imported from Health Connect are read-only');
+    }
+    return row;
+  }
 
   @override
-  Future<BodyMeasurement> deleteMeasurement(String id) => _db.transaction(() async {
-        final row = await (_db.select(_db.bodyMeasurements)..where((t) => t.id.equals(id))).getSingle();
-        await (_db.delete(_db.bodyMeasurements)..where((t) => t.id.equals(id))).go();
-        return _measurement(row);
+  Future<void> updateMeasurement(String id, {double? value, DateTime? at, String? note}) => _db.transaction(() async {
+        await _editable(id);
+        await (_db.update(_db.bodyMeasurements)..where((t) => t.id.equals(id))).write(BodyMeasurementsCompanion(
+          value: value == null ? const Value.absent() : Value(value),
+          measuredAt: at == null ? const Value.absent() : Value(at.ms),
+          utcOffsetMinutes: at == null ? const Value.absent() : Value(at.timeZoneOffset.inMinutes),
+          note: note == null ? const Value.absent() : Value(_clean(note)),
+          updatedAt: Value(_now),
+        ));
       });
 
   @override
-  Future<void> restoreMeasurement(BodyMeasurement m) => _db.into(_db.bodyMeasurements).insert(
-        BodyMeasurementsCompanion.insert(
-          id: m.id,
-          typeId: m.typeId,
-          measuredAt: m.measuredAt.ms,
-          utcOffsetMinutes: m.utcOffsetMinutes,
-          value: m.value,
-          note: Value(m.note),
-          createdAt: _now,
-          updatedAt: _now,
-        ),
-      );
+  Future<BodyMeasurement> deleteMeasurement(String id) => _db.transaction(() async {
+        final row = await _editable(id);
+        await (_db.delete(_db.bodyMeasurements)..where((t) => t.id.equals(id))).go();
+        if (row.exportedVersion != null) {
+          await _db.into(_db.healthDeletions).insertOnConflictUpdate(
+                HealthDeletionsCompanion.insert(clientRecordId: id, deletedAt: _now),
+              );
+        }
+        return _measurement(row);
+      });
+
+  /// Undo puts the reading back as it was. It is exported again on the next sync (a Health
+  /// Connect upsert by client record id), and any tombstone for it is dropped.
+  @override
+  Future<void> restoreMeasurement(BodyMeasurement m) => _db.transaction(() async {
+        await (_db.delete(_db.healthDeletions)..where((t) => t.clientRecordId.equals(m.id))).go();
+        await _db.into(_db.bodyMeasurements).insert(
+              BodyMeasurementsCompanion.insert(
+                id: m.id,
+                typeId: m.typeId,
+                measuredAt: m.measuredAt.ms,
+                utcOffsetMinutes: m.utcOffsetMinutes,
+                value: m.value,
+                note: Value(m.note),
+                createdAt: _now,
+                updatedAt: _now,
+                source: Value(m.source.dbValue),
+                externalId: Value(m.externalId),
+                externalOrigin: Value(m.externalOrigin),
+              ),
+            );
+      });
 
   // ---------------------------------------------------------------------------------------------
   // Photos

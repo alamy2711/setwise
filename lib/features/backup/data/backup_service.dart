@@ -27,12 +27,19 @@ class BackupService {
   /// Where the database file lives, for the pre-restore safety copy. Null in tests.
   final DatabaseLocation? location;
 
-  /// Tables in dependency order (as declared on the database: parents before children).
-  List<TableInfo<Table, Object?>> get _tables => _db.allTables.toList();
+  /// State that describes this phone rather than the user's data: Health Connect sync
+  /// bookkeeping (D20). It is never exported, and a restore leaves it to this phone.
+  static const deviceTables = {'health_deletions'};
+  static const deviceColumns = {'exported_version'};
 
-  /// Stored columns only: the generated `load_kg` is recomputed by SQLite.
+  /// Tables in dependency order (as declared on the database: parents before children).
+  List<TableInfo<Table, Object?>> get _tables =>
+      [for (final t in _db.allTables) if (!deviceTables.contains(t.actualTableName)) t];
+
+  /// Stored columns only: the generated `load_kg` is recomputed by SQLite, and device state is
+  /// left out.
   static List<GeneratedColumn<Object>> storedColumns(TableInfo<Table, Object?> t) =>
-      [for (final c in t.$columns) if (c.generatedAs == null) c];
+      [for (final c in t.$columns) if (c.generatedAs == null && !deviceColumns.contains(c.name)) c];
 
   static List<String> _primaryKey(TableInfo<Table, Object?> t) {
     final pk = t.$primaryKey;
@@ -128,7 +135,8 @@ class BackupService {
 
   /// Brings tables written by an older schema up to the current one, mirroring the Drift
   /// migrations. v1 → v2 only added tables, so a v1 backup simply has none of them, and the
-  /// built-in measurement types are added after the restore (D19).
+  /// built-in measurement types are added after the restore (D19). v2 → v3 added tables and
+  /// columns with defaults, which the insert leaves to SQLite.
   Map<String, Object?> upgradeBackup(int fromVersion, Map<String, Object?> tables) => tables;
 
   // ---------------------------------------------------------------------------------------------
@@ -143,6 +151,12 @@ class BackupService {
     try {
       await _db.transaction(() async {
         await _db.customStatement('PRAGMA defer_foreign_keys = ON');
+        // Readings this phone copied to Health Connect. Those the backup doesn't bring back get a
+        // tombstone below, so the next sync removes their copies there too (D20).
+        final exported = await _db
+            .customSelect('SELECT id FROM body_measurements WHERE exported_version IS NOT NULL')
+            .map((r) => r.read<String>('id'))
+            .get();
         // RESTRICT actions fire immediately even when checks are deferred, so children go first.
         for (final t in tables.reversed) {
           await _db.customStatement('DELETE FROM ${_q(t.actualTableName)}');
@@ -156,6 +170,16 @@ class BackupService {
               [for (final c in cols) _sqlValue(row[c])],
             );
           }
+        }
+        if (exported.isNotEmpty) {
+          final kept = {
+            for (final r in await _db.customSelect('SELECT id FROM body_measurements').get()) r.read<String>('id'),
+          };
+          final now = clock.now().ms;
+          await _db.batch((b) => b.insertAll(_db.healthDeletions, [
+                for (final id in exported)
+                  if (!kept.contains(id)) HealthDeletionsCompanion.insert(clientRecordId: id, deletedAt: now),
+              ], mode: InsertMode.insertOrReplace));
         }
         final broken = await _db.customSelect('PRAGMA foreign_key_check').get();
         if (broken.isNotEmpty) {

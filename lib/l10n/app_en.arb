@@ -879,6 +879,8 @@
   "settingsProgressSection": "Progress",
   "settingsE1rmFormula": "e1RM formula",
   "settingsE1rmHelp": "How estimated one-rep maxes are worked out, for every chart and record.",
+  "settingsInsights": "Show insights",
+  "settingsInsightsHelp": "Patterns spotted in your own log, such as a lift that has stopped moving. Worked out on this phone from rules you can read.",
   "e1rmEpley": "Epley",
   "e1rmBrzycki": "Brzycki",
   "devSampleHistory": "Fill with 5 years of sample workouts",

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:setwise/core/database/app_database.dart';
 import 'package:setwise/core/database/seed/builtin_rows.dart';
@@ -86,6 +87,61 @@ void main() {
       expect(imperial.toDisplay(MeasurementKind.percent, 15), 15);
       expect(imperial.symbol(MeasurementKind.length), 'in');
       expect(metric.symbol(MeasurementKind.percent), '%');
+    });
+  });
+
+  group('Health Connect sources (D20)', () {
+    test('a new reading is logged in Setwise and not exported yet', () async {
+      final id = await body.addMeasurement('body_weight', value: 80, at: clock.now());
+      final m = (await body.watchMeasurements('body_weight').first).single;
+      expect(m.id, id);
+      expect(m.source, MeasurementSource.setwise);
+      expect(m.isImported, isFalse);
+      final row = await (db.select(db.bodyMeasurements)..where((t) => t.id.equals(id))).getSingle();
+      expect(row.exportedVersion, isNull);
+    });
+
+    test('deleting an exported reading leaves a tombstone; undo removes it', () async {
+      final id = await body.addMeasurement('body_weight', value: 80, at: clock.now());
+      await (db.update(db.bodyMeasurements)..where((t) => t.id.equals(id)))
+          .write(const BodyMeasurementsCompanion(exportedVersion: Value(1)));
+      final deleted = await body.deleteMeasurement(id);
+      expect((await db.select(db.healthDeletions).get()).map((r) => r.clientRecordId), [id]);
+      await body.restoreMeasurement(deleted);
+      expect(await db.select(db.healthDeletions).get(), isEmpty);
+      final row = await (db.select(db.bodyMeasurements)..where((t) => t.id.equals(id))).getSingle();
+      expect(row.exportedVersion, isNull, reason: 'offered to Health Connect again on the next sync');
+    });
+
+    test('deleting a reading that was never exported leaves no tombstone', () async {
+      final id = await body.addMeasurement('body_weight', value: 80, at: clock.now());
+      await body.deleteMeasurement(id);
+      expect(await db.select(db.healthDeletions).get(), isEmpty);
+    });
+
+    test('imported readings are read-only, and undo keeps their source', () async {
+      await db.into(db.bodyMeasurements).insert(BodyMeasurementsCompanion.insert(
+            id: 'hc1',
+            typeId: 'body_weight',
+            measuredAt: clock.now().millisecondsSinceEpoch,
+            utcOffsetMinutes: 0,
+            value: 79.5,
+            createdAt: 1,
+            updatedAt: 1,
+            source: const Value('health_connect'),
+            externalId: const Value('record-1'),
+            externalOrigin: const Value('com.example.scale'),
+          ));
+      final m = (await body.watchMeasurements('body_weight').first).single;
+      expect(m.isImported, isTrue);
+      expect(m.externalId, 'record-1');
+      expect(m.externalOrigin, 'com.example.scale');
+      expect(() => body.updateMeasurement('hc1', value: 70), throwsStateError);
+      expect(() => body.deleteMeasurement('hc1'), throwsStateError);
+      await (db.delete(db.bodyMeasurements)..where((t) => t.id.equals('hc1'))).go();
+      await body.restoreMeasurement(m);
+      final back = (await body.watchMeasurements('body_weight').first).single;
+      expect([back.source, back.externalId, back.externalOrigin], [MeasurementSource.healthConnect, 'record-1', 'com.example.scale']);
     });
   });
 

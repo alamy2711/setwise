@@ -19,6 +19,14 @@ class Settings {
     this.e1rmFormula = E1rmFormula.epley,
     this.lengthUnit = LengthUnit.cm,
     this.librarySort = ExerciseSort.name,
+    this.healthEnabled = false,
+    this.healthLastSyncMs,
+    this.workoutReminderEnabled = false,
+    this.workoutReminderDays = const {DateTime.monday, DateTime.wednesday, DateTime.friday},
+    this.workoutReminderMinutes = 18 * 60,
+    this.checkinReminderEnabled = false,
+    this.checkinReminderMinutes = 8 * 60,
+    this.insightsEnabled = true,
   });
 
   final LoadUnit defaultUnit;
@@ -38,6 +46,30 @@ class Settings {
 
   /// The library's order.
   final ExerciseSort librarySort;
+
+  // Phase 5
+
+  /// Health Connect sync is on: body weight both ways, steps read (D20, D21). Off by default;
+  /// permissions are asked for only when the user turns it on.
+  final bool healthEnabled;
+
+  /// When the last Health Connect sync finished, epoch ms. Null before the first.
+  final int? healthLastSyncMs;
+
+  /// A reminder on [workoutReminderDays] at [workoutReminderMinutes] after local midnight. Days
+  /// with a workout already logged are skipped (D22).
+  final bool workoutReminderEnabled;
+
+  /// ISO weekdays, [DateTime.monday] (1) to [DateTime.sunday] (7).
+  final Set<int> workoutReminderDays;
+  final int workoutReminderMinutes;
+
+  /// A daily reminder to fill in the recovery check-in, skipped once today's exists (D22).
+  final bool checkinReminderEnabled;
+  final int checkinReminderMinutes;
+
+  /// Rule-based insights on Progress (D23).
+  final bool insightsEnabled;
 
   /// Units for body measurements: mass follows the default load unit.
   MeasurementUnits get measurementUnits => MeasurementUnits(mass: defaultUnit, length: lengthUnit);
@@ -76,9 +108,35 @@ class Settings {
       e1rmFormula: E1rmFormula.fromDb(m[SettingsKeys.e1rmFormula]),
       lengthUnit: LengthUnit.fromDb(m[SettingsKeys.lengthUnit]),
       librarySort: ExerciseSort.fromDb(m[SettingsKeys.librarySort]),
+      healthEnabled: read(SettingsKeys.healthEnabled, d.healthEnabled),
+      healthLastSyncMs: (m[SettingsKeys.healthLastSync] as num?)?.toInt(),
+      workoutReminderEnabled: read(SettingsKeys.workoutReminderEnabled, d.workoutReminderEnabled),
+      workoutReminderDays: switch (m[SettingsKeys.workoutReminderDays]) {
+        final String v => parseWeekdays(v),
+        _ => d.workoutReminderDays,
+      },
+      workoutReminderMinutes: _minutes(m[SettingsKeys.workoutReminderMinutes], d.workoutReminderMinutes),
+      checkinReminderEnabled: read(SettingsKeys.checkinReminderEnabled, d.checkinReminderEnabled),
+      checkinReminderMinutes: _minutes(m[SettingsKeys.checkinReminderMinutes], d.checkinReminderMinutes),
+      insightsEnabled: read(SettingsKeys.insightsEnabled, d.insightsEnabled),
     );
   }
 }
+
+/// A time of day in minutes after midnight, or [fallback] when missing or out of range.
+int _minutes(Object? v, int fallback) {
+  final n = (v as num?)?.toInt();
+  return n == null || n < 0 || n >= 24 * 60 ? fallback : n;
+}
+
+/// "1,3,5" → {1, 3, 5}. Anything that isn't an ISO weekday is dropped. An empty string is no days.
+Set<int> parseWeekdays(String v) => {
+      for (final part in v.split(','))
+        if (int.tryParse(part.trim()) case final d? when d >= DateTime.monday && d <= DateTime.sunday) d,
+    };
+
+/// {5, 1, 3} → "1,3,5", the stored form of [Settings.workoutReminderDays].
+String formatWeekdays(Set<int> days) => (days.toList()..sort()).join(',');
 
 abstract final class SettingsKeys {
   static const defaultUnit = 'unit.default';
@@ -92,6 +150,15 @@ abstract final class SettingsKeys {
   static const e1rmFormula = 'progress.e1rmFormula';
   static const lengthUnit = 'unit.length';
   static const librarySort = 'library.sort';
+  // Phase 5
+  static const healthEnabled = 'health.enabled';
+  static const healthLastSync = 'health.lastSyncAt';
+  static const workoutReminderEnabled = 'reminder.workout.enabled';
+  static const workoutReminderDays = 'reminder.workout.days';
+  static const workoutReminderMinutes = 'reminder.workout.minutes';
+  static const checkinReminderEnabled = 'reminder.checkin.enabled';
+  static const checkinReminderMinutes = 'reminder.checkin.minutes';
+  static const insightsEnabled = 'insights.enabled';
 }
 
 abstract interface class SettingsRepository {

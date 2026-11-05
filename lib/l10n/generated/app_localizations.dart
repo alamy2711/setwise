@@ -2777,6 +2777,18 @@ abstract class AppLocalizations {
   /// **'How estimated one-rep maxes are worked out, for every chart and record.'**
   String get settingsE1rmHelp;
 
+  /// No description provided for @settingsInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Show insights'**
+  String get settingsInsights;
+
+  /// No description provided for @settingsInsightsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns spotted in your own log, such as a lift that has stopped moving. Worked out on this phone from rules you can read.'**
+  String get settingsInsightsHelp;
+
   /// No description provided for @e1rmEpley.
   ///
   /// In en, this message translates to:

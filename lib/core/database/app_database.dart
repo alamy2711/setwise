@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import 'seed/builtin_rows.dart';
+import 'tables/advanced_tables.dart';
 import 'tables/equipment_tables.dart';
 import 'tables/exercise_tables.dart';
 import 'tables/personal_tables.dart';
@@ -49,12 +50,15 @@ part 'app_database.g.dart';
     DailyCheckins,
     SorenessEntries,
     Notes,
+    // Schema v3 (Phase 5)
+    HealthDeletions,
+    InsightDismissals,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
-  static const int currentSchemaVersion = 2;
+  static const int currentSchemaVersion = 3;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -103,6 +107,17 @@ class AppDatabase extends _$AppDatabase {
               await m.createIndex(index);
             }
             await ensureBuiltinRows(this, nowMs: DateTime.now().millisecondsSinceEpoch);
+          },
+          // Phase 5: Health Connect columns on body readings (existing rows become 'setwise'), sync
+          // tombstones and insight dismissals. Additive only, like v1 → v2.
+          from2To3: (m, schema) async {
+            final readings = schema.bodyMeasurements;
+            for (final column in [readings.source, readings.externalId, readings.externalOrigin, readings.exportedVersion]) {
+              await m.addColumn(readings, column);
+            }
+            await m.createIndex(schema.bodyMeasurementsExternal);
+            await m.createTable(schema.healthDeletions);
+            await m.createTable(schema.insightDismissals);
           },
         ),
         beforeOpen: (details) async {

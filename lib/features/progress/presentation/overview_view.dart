@@ -21,6 +21,7 @@ import '../domain/records.dart';
 import 'period_bar.dart';
 import 'progress_charts.dart';
 import 'progress_format.dart';
+import '../../insights/presentation/insights_section.dart';
 
 /// The overview's slivers, below the Overview/Exercises switch.
 class OverviewSlivers extends ConsumerWidget {
@@ -34,6 +35,8 @@ class OverviewSlivers extends ConsumerWidget {
 
     return SliverMainAxisGroup(
       slivers: [
+        // Insights are about now, whatever period is picked below (D23).
+        const SliverToBoxAdapter(child: InsightsSection()),
         const SliverToBoxAdapter(child: SwGutter(top: SwSpace.sm, child: PeriodBar())),
         ...switch (data) {
           AsyncValue(value: final d?) => _sections(context, ref, d),

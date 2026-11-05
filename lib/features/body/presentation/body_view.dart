@@ -19,6 +19,7 @@ import '../domain/body.dart';
 import 'body_format.dart';
 import 'measurement_sheet.dart';
 import 'photo_widgets.dart';
+import '../../health/presentation/steps_summary.dart';
 
 /// The Progress tab's Body view: measurements, progress photos and recovery. Works from the first
 /// day, with or without workouts.
@@ -30,6 +31,7 @@ class BodySlivers extends StatelessWidget {
     return const SliverMainAxisGroup(
       slivers: [
         SliverToBoxAdapter(child: _MeasurementsSection()),
+        SliverToBoxAdapter(child: StepsSummaryCard()),
         SliverToBoxAdapter(child: _PhotosSection()),
         SliverToBoxAdapter(child: _RecoverySection()),
       ],

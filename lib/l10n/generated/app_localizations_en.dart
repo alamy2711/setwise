@@ -1592,6 +1592,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'How estimated one-rep maxes are worked out, for every chart and record.';
 
   @override
+  String get settingsInsights => 'Show insights';
+
+  @override
+  String get settingsInsightsHelp =>
+      'Patterns spotted in your own log, such as a lift that has stopped moving. Worked out on this phone from rules you can read.';
+
+  @override
   String get e1rmEpley => 'Epley';
 
   @override

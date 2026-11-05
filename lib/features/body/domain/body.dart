@@ -84,6 +84,22 @@ class MeasurementType {
   final bool archived;
 }
 
+/// Where a reading came from (D20).
+enum MeasurementSource {
+  /// Logged in Setwise. Editable; body weight may be copied to Health Connect.
+  setwise('setwise'),
+
+  /// Imported from Health Connect. Read-only here: it is changed or removed in the app that wrote
+  /// it, and the next sync follows.
+  healthConnect('health_connect');
+
+  const MeasurementSource(this.dbValue);
+
+  final String dbValue;
+
+  static MeasurementSource fromDb(String v) => v == 'health_connect' ? healthConnect : setwise;
+}
+
 class BodyMeasurement {
   const BodyMeasurement({
     required this.id,
@@ -92,6 +108,9 @@ class BodyMeasurement {
     required this.utcOffsetMinutes,
     required this.value,
     this.note,
+    this.source = MeasurementSource.setwise,
+    this.externalId,
+    this.externalOrigin,
   });
 
   final String id;
@@ -102,6 +121,16 @@ class BodyMeasurement {
   /// Canonical: kg, cm or %.
   final double value;
   final String? note;
+
+  final MeasurementSource source;
+
+  /// The Health Connect record id, for imported readings.
+  final String? externalId;
+
+  /// The package name of the app that wrote an imported reading to Health Connect.
+  final String? externalOrigin;
+
+  bool get isImported => source == MeasurementSource.healthConnect;
 }
 
 /// One type's latest reading and the one before it, for the Body overview.
@@ -168,9 +197,12 @@ abstract interface class BodyRepository {
   /// A type's readings, oldest first.
   Stream<List<BodyMeasurement>> watchMeasurements(String typeId);
   Future<String> addMeasurement(String typeId, {required double value, required DateTime at, String? note});
+  /// Imported readings are read-only: throws [StateError] for one.
   Future<void> updateMeasurement(String id, {double? value, DateTime? at, String? note});
 
-  /// Deletes and returns the reading, for Undo with [restoreMeasurement].
+  /// Deletes and returns the reading, for Undo with [restoreMeasurement]. A reading that was
+  /// copied to Health Connect leaves a tombstone, so the next sync deletes the copy too (D20).
+  /// Imported readings are read-only: throws [StateError] for one.
   Future<BodyMeasurement> deleteMeasurement(String id);
   Future<void> restoreMeasurement(BodyMeasurement m);
 
