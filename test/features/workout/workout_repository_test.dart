@@ -354,6 +354,7 @@ void main() {
       expect(history.first.exerciseNames, ['Squat']);
       expect(history.last.volumeKg, 960, reason: 'warm-up excluded: 60×8 + 60×8');
       expect(history.last.completedSets, 3);
+      expect(history.last.categoryIds, ['chest']);
     });
 
     test('trash, restore, and purge after 30 days', () async {

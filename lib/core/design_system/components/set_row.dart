@@ -35,7 +35,9 @@ class SwSetLedgerHeader extends StatelessWidget {
 
   final String setLabel;
   final String lastLabel;
-  final String loadLabel;
+
+  /// Null for exercises without a load (reps only, time only): the column is left out.
+  final String? loadLabel;
   final String repsLabel;
 
   @override
@@ -58,10 +60,11 @@ class SwSetLedgerHeader extends StatelessWidget {
                 Expanded(
                   child: Text(lastLabel, style: style, maxLines: 1, overflow: TextOverflow.ellipsis),
                 ),
-                SizedBox(
-                  width: cols.load,
-                  child: Text(loadLabel, style: style, textAlign: TextAlign.center, maxLines: 1),
-                ),
+                if (loadLabel != null)
+                  SizedBox(
+                    width: cols.load,
+                    child: Text(loadLabel!, style: style, textAlign: TextAlign.center, maxLines: 1),
+                  ),
                 SizedBox(
                   width: cols.reps,
                   child: Text(repsLabel, style: style, textAlign: TextAlign.center, maxLines: 1),
@@ -112,7 +115,11 @@ class SwSetRow extends StatelessWidget {
     this.onTapLoad,
     this.onTapReps,
     this.onLongPress,
+    this.showLoad = true,
   });
+
+  /// False for exercises without a load; matches a header with a null `loadLabel`.
+  final bool showLoad;
 
   /// "1", "2"… for working sets, a letter for warm-up / drop / failure.
   final String badge;
@@ -207,7 +214,7 @@ class SwSetRow extends StatelessWidget {
                             ),
                           ),
                   ),
-                  _ValueCell(width: cols.load, value: load, onTap: onTapLoad),
+                  if (showLoad) _ValueCell(width: cols.load, value: load, onTap: onTapLoad),
                   _ValueCell(width: cols.reps, value: reps, onTap: onTapReps),
                   SizedBox(
                     width: cols.check,

@@ -117,13 +117,12 @@ not all up front.
 | go_router | 18.1.x | 1 | Declarative routing, bottom-nav shell, deep links |
 | flutter_svg | 2.3.x | 1 | Logo mark |
 | lucide_icons_flutter | 4.0.x | 1 | One consistent outline icon set (ISC licence), so screens don't look like stock Material |
-| drift, drift_flutter | 2.35.x / 0.3.x | 2 | Database (`sqlite3` 3.x bundles SQLite via build hooks; `sqlite3_flutter_libs` is end-of-life) |
-| freezed_annotation, json_annotation | 3.1.x / 4.12.x | 2 | Immutable domain models, backup DTOs |
+| drift, sqlite3 | 2.35.x / 3.x | 2 | Database. `sqlite3` 3.x bundles SQLite via build hooks. *(Phase 2)* `drift_flutter` was dropped: the app opens `NativeDatabase` on a known file itself, because the pre-migration copy and backup restore need the path. It sets SQLite's temp directory, the one thing `drift_flutter` added |
 | uuid | 4.6.x | 2 | UUIDv7 IDs |
 | intl | 0.20.x | 1 | Number/date formatting, l10n |
 | path_provider | 2.1.x | 2 | DB and photo locations |
 | collection | 1.19.x | 2 | Grouping/sorting helpers |
-| flutter_local_notifications + timezone | 22.3.x / 0.11.x | 2 | Rest-timer-finished notification |
+| flutter_local_notifications + timezone | 22.3.x / 0.11.x | 2 | Rest timer: a live system countdown (chronometer) and a "rest over" alert, scheduled at a UTC instant, so no timezone lookup is needed. The alert is exact when the user allows exact alarms (Android 14+ asks), otherwise inexact |
 | wakelock_plus | 1.8.x | 2 | Optional "keep screen on during workout" |
 | fl_chart | 1.3.x | 3 | Charts (wrapped in design-system chart components) |
 | share_plus, file_picker, archive | 13.x / 13.x / latest | 2 (end) | Backup export/import |
@@ -131,8 +130,12 @@ not all up front.
 | health | 13.3.x | 5 | Health Connect (weight, steps), opt-in |
 | home_widget | 0.10.x | 5 | Home-screen widget |
 
-**Dev**: build_runner, drift_dev, riverpod_generator, freezed, json_serializable, mocktail,
-flutter_launcher_icons, flutter_native_splash, integration_test (SDK).
+**Dev**: build_runner, drift_dev, riverpod_generator, flutter_launcher_icons, flutter_native_splash,
+integration_test (SDK).
+
+*(Phase 2)* freezed, json_serializable and mocktail were not added. Domain models are small,
+hand-written immutable classes; backups use plain maps. Tests run against real in-memory SQLite
+instead of mocks. Any of the three can be added later if a need appears.
 
 **Considered and not used**: google_fonts (runtime fetch, see D10), shared_preferences (D9),
 sqlite3_flutter_libs (end-of-life), get_it (Riverpod covers DI), isar/hive (D1), vibration

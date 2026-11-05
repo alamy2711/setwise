@@ -154,12 +154,6 @@ abstract class AppLocalizations {
   /// **'Start workout'**
   String get startWorkout;
 
-  /// No description provided for @notBuiltYet.
-  ///
-  /// In en, this message translates to:
-  /// **'Workout logging arrives in the next build.'**
-  String get notBuiltYet;
-
   /// No description provided for @historyTitle.
   ///
   /// In en, this message translates to:
@@ -315,6 +309,612 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set {number} done'**
   String setCompleted(String number);
+
+  /// No description provided for @workoutTitleFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout'**
+  String get workoutTitleFallback;
+
+  /// No description provided for @workoutTitleTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} and {b}'**
+  String workoutTitleTwo(String a, String b);
+
+  /// No description provided for @workoutTitleThree.
+  ///
+  /// In en, this message translates to:
+  /// **'{a}, {b} and {c}'**
+  String workoutTitleThree(String a, String b, String c);
+
+  /// No description provided for @workoutElapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min in'**
+  String workoutElapsed(int minutes);
+
+  /// No description provided for @workoutFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get workoutFinish;
+
+  /// No description provided for @workoutAddExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Add exercise'**
+  String get workoutAddExercise;
+
+  /// No description provided for @workoutAddSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add set'**
+  String get workoutAddSet;
+
+  /// No description provided for @workoutEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first exercise'**
+  String get workoutEmptyTitle;
+
+  /// No description provided for @workoutEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from your pinned and recent exercises, or search the library.'**
+  String get workoutEmptyMessage;
+
+  /// No description provided for @workoutNoneActiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No workout in progress'**
+  String get workoutNoneActiveTitle;
+
+  /// No description provided for @workoutNoneActiveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Start one from the Train tab whenever you\'re ready.'**
+  String get workoutNoneActiveMessage;
+
+  /// No description provided for @workoutFinishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish workout?'**
+  String get workoutFinishTitle;
+
+  /// No description provided for @workoutFinishMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 set ticked.} other{{count} sets ticked.}}'**
+  String workoutFinishMessage(int count);
+
+  /// No description provided for @workoutFinishUnticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets you didn\'t tick stay as not done if they have values, and empty ones are removed.'**
+  String get workoutFinishUnticked;
+
+  /// No description provided for @workoutFinishNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing ticked yet'**
+  String get workoutFinishNothingTitle;
+
+  /// No description provided for @workoutFinishNothingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No set was ticked, so there is nothing to save. Discard this workout?'**
+  String get workoutFinishNothingMessage;
+
+  /// No description provided for @workoutDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard workout'**
+  String get workoutDiscard;
+
+  /// No description provided for @workoutDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this workout?'**
+  String get workoutDiscardTitle;
+
+  /// No description provided for @workoutDiscardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was ticked, so it will be deleted.'**
+  String get workoutDiscardEmpty;
+
+  /// No description provided for @workoutDiscardTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{It moves to the trash with its 1 ticked set.} other{It moves to the trash with its {count} ticked sets.}} You can restore it for 30 days.'**
+  String workoutDiscardTrash(int count);
+
+  /// No description provided for @workoutRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename workout'**
+  String get workoutRename;
+
+  /// No description provided for @workoutNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get workoutNameLabel;
+
+  /// No description provided for @workoutNameHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to name it after what you trained.'**
+  String get workoutNameHelper;
+
+  /// No description provided for @workoutNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout notes'**
+  String get workoutNotes;
+
+  /// No description provided for @workoutNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get workoutNotesLabel;
+
+  /// No description provided for @workoutMinimize.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to tabs'**
+  String get workoutMinimize;
+
+  /// No description provided for @workoutInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout in progress'**
+  String get workoutInProgress;
+
+  /// No description provided for @workoutResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get workoutResume;
+
+  /// No description provided for @workoutSetsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No sets yet} =1{1 set} other{{count} sets}}'**
+  String workoutSetsCount(int count);
+
+  /// No description provided for @workoutOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout options'**
+  String get workoutOptions;
+
+  /// No description provided for @lastTimeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time on {machine}, {date}'**
+  String lastTimeOn(String machine, String date);
+
+  /// No description provided for @lastTimeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time {date}'**
+  String lastTimeDate(String date);
+
+  /// No description provided for @lastTimeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No history yet'**
+  String get lastTimeNone;
+
+  /// No description provided for @noMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'No machine'**
+  String get noMachine;
+
+  /// No description provided for @exerciseOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise options'**
+  String get exerciseOptions;
+
+  /// No description provided for @exerciseMenuChangeMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'Change machine'**
+  String get exerciseMenuChangeMachine;
+
+  /// No description provided for @exerciseMenuNewMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'New machine'**
+  String get exerciseMenuNewMachine;
+
+  /// No description provided for @exerciseMenuCopyLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy last time'**
+  String get exerciseMenuCopyLast;
+
+  /// No description provided for @exerciseMenuRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest time'**
+  String get exerciseMenuRest;
+
+  /// No description provided for @exerciseMenuNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for this exercise'**
+  String get exerciseMenuNotes;
+
+  /// No description provided for @exerciseMenuSuperset.
+  ///
+  /// In en, this message translates to:
+  /// **'Superset with next'**
+  String get exerciseMenuSuperset;
+
+  /// No description provided for @exerciseMenuLeaveSuperset.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave superset'**
+  String get exerciseMenuLeaveSuperset;
+
+  /// No description provided for @exerciseMenuMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get exerciseMenuMoveUp;
+
+  /// No description provided for @exerciseMenuMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get exerciseMenuMoveDown;
+
+  /// No description provided for @exerciseMenuDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise details'**
+  String get exerciseMenuDetails;
+
+  /// No description provided for @exerciseMenuRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from workout'**
+  String get exerciseMenuRemove;
+
+  /// No description provided for @exerciseRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String exerciseRemoved(String name);
+
+  /// No description provided for @copiedLastTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied last time\'s sets'**
+  String get copiedLastTime;
+
+  /// No description provided for @supersetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Superset'**
+  String get supersetLabel;
+
+  /// No description provided for @setRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Set removed'**
+  String get setRemoved;
+
+  /// No description provided for @setMenuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {badge}'**
+  String setMenuTitle(String badge);
+
+  /// No description provided for @setMenuType.
+  ///
+  /// In en, this message translates to:
+  /// **'Set type'**
+  String get setMenuType;
+
+  /// No description provided for @setMenuRpe.
+  ///
+  /// In en, this message translates to:
+  /// **'RPE'**
+  String get setMenuRpe;
+
+  /// No description provided for @setMenuRir.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps in reserve'**
+  String get setMenuRir;
+
+  /// No description provided for @setMenuUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get setMenuUnit;
+
+  /// No description provided for @setMenuNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get setMenuNote;
+
+  /// No description provided for @setMenuDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate set'**
+  String get setMenuDuplicate;
+
+  /// No description provided for @setMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete set'**
+  String get setMenuDelete;
+
+  /// No description provided for @setMenuNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get setMenuNone;
+
+  /// No description provided for @timeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get timeLabel;
+
+  /// No description provided for @timeSecondsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, seconds'**
+  String timeSecondsTitle(String name);
+
+  /// No description provided for @distanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'km'**
+  String get distanceLabel;
+
+  /// No description provided for @restLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get restLabel;
+
+  /// No description provided for @restSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get restSkip;
+
+  /// No description provided for @restLess.
+  ///
+  /// In en, this message translates to:
+  /// **'15 seconds less'**
+  String get restLess;
+
+  /// No description provided for @restMore.
+  ///
+  /// In en, this message translates to:
+  /// **'15 seconds more'**
+  String get restMore;
+
+  /// No description provided for @restOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest over'**
+  String get restOver;
+
+  /// No description provided for @restChannelRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest timer'**
+  String get restChannelRunning;
+
+  /// No description provided for @restChannelDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest finished'**
+  String get restChannelDone;
+
+  /// No description provided for @restRunningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resting'**
+  String get restRunningTitle;
+
+  /// No description provided for @restDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for your next set.'**
+  String get restDoneBody;
+
+  /// No description provided for @restSecondsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest, seconds'**
+  String get restSecondsTitle;
+
+  /// No description provided for @restUseDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use default ({seconds} s)'**
+  String restUseDefault(int seconds);
+
+  /// No description provided for @setSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {badge}. Last time {last}. Today {today}. {state}'**
+  String setSemantic(String badge, String last, String today, String state);
+
+  /// No description provided for @semanticsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get semanticsDone;
+
+  /// No description provided for @semanticsNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done'**
+  String get semanticsNotDone;
+
+  /// No description provided for @semanticsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get semanticsNone;
+
+  /// No description provided for @historyTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get historyTrash;
+
+  /// No description provided for @historyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get historyToday;
+
+  /// No description provided for @historyYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get historyYesterday;
+
+  /// No description provided for @historyMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String historyMinutes(int minutes);
+
+  /// No description provided for @volumeKg.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kg'**
+  String volumeKg(String value);
+
+  /// No description provided for @sessionEditTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Times'**
+  String get sessionEditTimes;
+
+  /// No description provided for @sessionStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get sessionStarted;
+
+  /// No description provided for @sessionEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get sessionEnded;
+
+  /// No description provided for @sessionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete workout'**
+  String get sessionDelete;
+
+  /// No description provided for @sessionDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout moved to trash'**
+  String get sessionDeleted;
+
+  /// No description provided for @sessionNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This workout no longer exists.'**
+  String get sessionNotFound;
+
+  /// No description provided for @sessionNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get sessionNotes;
+
+  /// No description provided for @trashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get trashTitle;
+
+  /// No description provided for @trashEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash is empty'**
+  String get trashEmptyTitle;
+
+  /// No description provided for @trashEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted workouts stay here for 30 days, then they\'re removed for good.'**
+  String get trashEmptyMessage;
+
+  /// No description provided for @trashRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get trashRestore;
+
+  /// No description provided for @trashDeleteForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good'**
+  String get trashDeleteForever;
+
+  /// No description provided for @trashDeleteForeverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good?'**
+  String get trashDeleteForeverTitle;
+
+  /// No description provided for @trashDeleteForeverMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This workout can\'t be restored afterwards.'**
+  String get trashDeleteForeverMessage;
+
+  /// No description provided for @trashDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Removed today} =1{1 day left} other{{count} days left}}'**
+  String trashDaysLeft(int count);
+
+  /// No description provided for @trashRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout restored'**
+  String get trashRestored;
+
+  /// No description provided for @trainPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get trainPinned;
+
+  /// No description provided for @trainRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent workouts'**
+  String get trainRecent;
+
+  /// No description provided for @trainSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get trainSeeAll;
 
   /// No description provided for @unitKg.
   ///

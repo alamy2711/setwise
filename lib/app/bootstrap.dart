@@ -9,8 +9,10 @@ import '../core/database/app_database.dart';
 import '../core/database/connection.dart';
 import '../core/database/database_providers.dart';
 import '../core/database/seed/dataset_seeder.dart';
-import '../features/workout/data/drift_workout_repository.dart';
+import '../core/notifications/notification_permission.dart';
+import '../core/notifications/rest_notifications.dart';
 import '../core/time/clock.dart';
+import '../features/workout/data/drift_workout_repository.dart';
 import 'app.dart';
 
 /// Starts the app: framework bindings, error handling, the database, then the root widget.
@@ -33,12 +35,15 @@ Future<void> bootstrap() async {
 
   final location = await DatabaseLocation.resolve();
   final db = await openAppDatabase(location);
+  final notifications = PluginRestNotifications();
 
   runApp(
     ProviderScope(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
         databaseLocationProvider.overrideWithValue(location),
+        restNotificationsProvider.overrideWithValue(notifications),
+        notificationPermissionProvider.overrideWithValue(notifications),
       ],
       child: const SetwiseApp(),
     ),

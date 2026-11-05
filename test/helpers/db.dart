@@ -3,11 +3,14 @@ import 'package:drift/native.dart';
 import 'package:setwise/core/database/app_database.dart';
 import 'package:setwise/core/database/seed/dataset_seeder.dart';
 import 'package:setwise/core/time/clock.dart';
+import 'package:setwise/core/units/load.dart';
+import 'package:setwise/features/workout/domain/workout.dart';
 
 /// A fresh in-memory database with foreign keys on, like the app's.
 AppDatabase memoryDb() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
-  return AppDatabase(NativeDatabase.memory());
+  // Closing streams synchronously keeps widget tests free of pending timers.
+  return AppDatabase(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
 }
 
 /// A clock that starts at a fixed local time and moves only when told.
@@ -84,4 +87,11 @@ Future<AppDatabase> seededDb({Clock? clock}) async {
   final db = memoryDb();
   await DatasetSeeder(db, clock: clock ?? testClock()).seed(fixtureDataset());
   return db;
+}
+
+/// 100 kg × 5, a typical logged set for tests.
+class SetPatchFixture {
+  const SetPatchFixture();
+
+  SetPatch get patch => const SetPatch(load: Load(100, LoadUnit.kg), reps: 5);
 }

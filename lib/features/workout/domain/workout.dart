@@ -135,6 +135,7 @@ class SessionSummary {
     required this.exerciseNames,
     required this.completedSets,
     required this.volumeKg,
+    this.categoryIds = const [],
     this.deletedAt,
   });
 
@@ -148,6 +149,9 @@ class SessionSummary {
 
   /// Sum of load_kg × reps over completed non-warm-up sets. `level` loads are excluded.
   final double volumeKg;
+
+  /// Categories trained, most sets first. Used to title untitled workouts.
+  final List<String> categoryIds;
   final DateTime? deletedAt;
 
   Duration? get duration => endedAt?.difference(startedAt);

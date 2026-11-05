@@ -613,9 +613,34 @@ class DriftWorkoutRepository implements WorkoutRepository {
          WHERE se.session_id = s.id AND w.completed_at IS NOT NULL) AS done_sets,
       (SELECT COALESCE(SUM(w.load_kg * w.reps), 0) FROM workout_sets w
          JOIN session_exercises se ON se.id = w.session_exercise_id
-         WHERE se.session_id = s.id AND w.completed_at IS NOT NULL AND w.set_type != 'warmup') AS volume
+         WHERE se.session_id = s.id AND w.completed_at IS NOT NULL AND w.set_type != 'warmup') AS volume,
+      ($_categoriesSql) AS categories
     FROM workout_sessions s
   ''';
+
+  /// Category ids of a session's exercises, most-trained first (by ticked sets, then order).
+  static const _categoriesSql = '''
+    SELECT group_concat(cat, ',' ORDER BY n DESC, first_key) FROM (
+      SELECT e.category_id AS cat, COUNT(w.id) AS n, MIN(se.sort_key) AS first_key
+      FROM session_exercises se
+      JOIN exercises e ON e.id = se.exercise_id
+      LEFT JOIN workout_sets w ON w.session_exercise_id = se.id AND w.completed_at IS NOT NULL
+      WHERE se.session_id = s.id
+      GROUP BY e.category_id
+    )
+  ''';
+
+  /// [_categoriesSql] for one session, for titling the active or opened workout.
+  Stream<List<String>> watchSessionCategories(String sessionId) => _db
+      .customSelect(
+        'SELECT ($_categoriesSql) AS categories FROM workout_sessions s WHERE s.id = ?',
+        variables: [Variable.withString(sessionId)],
+        readsFrom: {_db.workoutSessions, _db.sessionExercises, _db.workoutSets, _db.exercises},
+      )
+      .watch()
+      .map((rows) => _splitIds(rows.firstOrNull?.read<String?>('categories')));
+
+  static List<String> _splitIds(String? s) => s == null || s.isEmpty ? const [] : s.split(',');
 
   SessionSummary _summary(QueryRow r) {
     final s = _db.workoutSessions.map(r.data);
@@ -629,6 +654,7 @@ class DriftWorkoutRepository implements WorkoutRepository {
       exerciseNames: names == null || names.isEmpty ? const [] : names.split(String.fromCharCode(31)),
       completedSets: r.read<int>('done_sets'),
       volumeKg: r.read<double>('volume'),
+      categoryIds: _splitIds(r.read<String?>('categories')),
       deletedAt: s.deletedAt == null ? null : fromMs(s.deletedAt!),
     );
   }

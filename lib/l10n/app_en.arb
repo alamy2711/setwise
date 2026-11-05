@@ -10,7 +10,6 @@
   "trainEmptyTitle": "Nothing logged yet",
   "trainEmptyMessage": "Start a workout whenever you like. Every set you log is remembered for next time.",
   "startWorkout": "Start workout",
-  "notBuiltYet": "Workout logging arrives in the next build.",
   "historyTitle": "History",
   "historyEmptyTitle": "No workouts yet",
   "historyEmptyMessage": "Finished workouts appear here, newest first. Two in one day is fine.",
@@ -44,6 +43,240 @@
       }
     }
   },
+  "workoutTitleFallback": "Workout",
+  "workoutTitleTwo": "{a} and {b}",
+  "@workoutTitleTwo": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutTitleThree": "{a}, {b} and {c}",
+  "@workoutTitleThree": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutElapsed": "{minutes} min in",
+  "@workoutElapsed": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutFinish": "Finish",
+  "workoutAddExercise": "Add exercise",
+  "workoutAddSet": "Add set",
+  "workoutEmptyTitle": "Add your first exercise",
+  "workoutEmptyMessage": "Pick from your pinned and recent exercises, or search the library.",
+  "workoutNoneActiveTitle": "No workout in progress",
+  "workoutNoneActiveMessage": "Start one from the Train tab whenever you're ready.",
+  "workoutFinishTitle": "Finish workout?",
+  "workoutFinishMessage": "{count, plural, =1{1 set ticked.} other{{count} sets ticked.}}",
+  "@workoutFinishMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutFinishUnticked": "Sets you didn't tick stay as not done if they have values, and empty ones are removed.",
+  "workoutFinishNothingTitle": "Nothing ticked yet",
+  "workoutFinishNothingMessage": "No set was ticked, so there is nothing to save. Discard this workout?",
+  "workoutDiscard": "Discard workout",
+  "workoutDiscardTitle": "Discard this workout?",
+  "workoutDiscardEmpty": "Nothing was ticked, so it will be deleted.",
+  "workoutDiscardTrash": "{count, plural, =1{It moves to the trash with its 1 ticked set.} other{It moves to the trash with its {count} ticked sets.}} You can restore it for 30 days.",
+  "@workoutDiscardTrash": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutRename": "Rename workout",
+  "workoutNameLabel": "Name",
+  "workoutNameHelper": "Leave empty to name it after what you trained.",
+  "workoutNotes": "Workout notes",
+  "workoutNotesLabel": "Notes",
+  "workoutMinimize": "Back to tabs",
+  "workoutInProgress": "Workout in progress",
+  "workoutResume": "Resume",
+  "workoutSetsCount": "{count, plural, =0{No sets yet} =1{1 set} other{{count} sets}}",
+  "@workoutSetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutOptions": "Workout options",
+  "lastTimeOn": "Last time on {machine}, {date}",
+  "@lastTimeOn": {
+    "placeholders": {
+      "machine": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lastTimeDate": "Last time {date}",
+  "@lastTimeDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lastTimeNone": "No history yet",
+  "noMachine": "No machine",
+  "exerciseOptions": "Exercise options",
+  "exerciseMenuChangeMachine": "Change machine",
+  "exerciseMenuNewMachine": "New machine",
+  "exerciseMenuCopyLast": "Copy last time",
+  "exerciseMenuRest": "Rest time",
+  "exerciseMenuNotes": "Note for this exercise",
+  "exerciseMenuSuperset": "Superset with next",
+  "exerciseMenuLeaveSuperset": "Leave superset",
+  "exerciseMenuMoveUp": "Move up",
+  "exerciseMenuMoveDown": "Move down",
+  "exerciseMenuDetails": "Exercise details",
+  "exerciseMenuRemove": "Remove from workout",
+  "exerciseRemoved": "{name} removed",
+  "@exerciseRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "copiedLastTime": "Copied last time's sets",
+  "supersetLabel": "Superset",
+  "setRemoved": "Set removed",
+  "setMenuTitle": "Set {badge}",
+  "@setMenuTitle": {
+    "placeholders": {
+      "badge": {
+        "type": "String"
+      }
+    }
+  },
+  "setMenuType": "Set type",
+  "setMenuRpe": "RPE",
+  "setMenuRir": "Reps in reserve",
+  "setMenuUnit": "Unit",
+  "setMenuNote": "Note",
+  "setMenuDuplicate": "Duplicate set",
+  "setMenuDelete": "Delete set",
+  "setMenuNone": "None",
+  "timeLabel": "Time",
+  "timeSecondsTitle": "{name}, seconds",
+  "@timeSecondsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceLabel": "km",
+  "restLabel": "Rest",
+  "restSkip": "Skip",
+  "restLess": "15 seconds less",
+  "restMore": "15 seconds more",
+  "restOver": "Rest over",
+  "restChannelRunning": "Rest timer",
+  "restChannelDone": "Rest finished",
+  "restRunningTitle": "Resting",
+  "restDoneBody": "Time for your next set.",
+  "restSecondsTitle": "Rest, seconds",
+  "restUseDefault": "Use default ({seconds} s)",
+  "@restUseDefault": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "setSemantic": "Set {badge}. Last time {last}. Today {today}. {state}",
+  "@setSemantic": {
+    "placeholders": {
+      "badge": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "today": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "semanticsDone": "Done",
+  "semanticsNotDone": "Not done",
+  "semanticsNone": "none",
+  "historyTrash": "Trash",
+  "historyToday": "Today",
+  "historyYesterday": "Yesterday",
+  "historyMinutes": "{minutes} min",
+  "@historyMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "volumeKg": "{value} kg",
+  "@volumeKg": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionEditTimes": "Times",
+  "sessionStarted": "Started",
+  "sessionEnded": "Ended",
+  "sessionDelete": "Delete workout",
+  "sessionDeleted": "Workout moved to trash",
+  "sessionNotFound": "This workout no longer exists.",
+  "sessionNotes": "Notes",
+  "trashTitle": "Trash",
+  "trashEmptyTitle": "Trash is empty",
+  "trashEmptyMessage": "Deleted workouts stay here for 30 days, then they're removed for good.",
+  "trashRestore": "Restore",
+  "trashDeleteForever": "Delete for good",
+  "trashDeleteForeverTitle": "Delete for good?",
+  "trashDeleteForeverMessage": "This workout can't be restored afterwards.",
+  "trashDaysLeft": "{count, plural, =0{Removed today} =1{1 day left} other{{count} days left}}",
+  "@trashDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashRestored": "Workout restored",
+  "trainPinned": "Pinned",
+  "trainRecent": "Recent workouts",
+  "trainSeeAll": "See all",
   "unitKg": "kg",
   "unitLb": "lb",
   "actionSave": "Save",

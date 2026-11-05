@@ -41,9 +41,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startWorkout => 'Start workout';
 
   @override
-  String get notBuiltYet => 'Workout logging arrives in the next build.';
-
-  @override
   String get historyTitle => 'History';
 
   @override
@@ -126,6 +123,375 @@ class AppLocalizationsEn extends AppLocalizations {
   String setCompleted(String number) {
     return 'Set $number done';
   }
+
+  @override
+  String get workoutTitleFallback => 'Workout';
+
+  @override
+  String workoutTitleTwo(String a, String b) {
+    return '$a and $b';
+  }
+
+  @override
+  String workoutTitleThree(String a, String b, String c) {
+    return '$a, $b and $c';
+  }
+
+  @override
+  String workoutElapsed(int minutes) {
+    return '$minutes min in';
+  }
+
+  @override
+  String get workoutFinish => 'Finish';
+
+  @override
+  String get workoutAddExercise => 'Add exercise';
+
+  @override
+  String get workoutAddSet => 'Add set';
+
+  @override
+  String get workoutEmptyTitle => 'Add your first exercise';
+
+  @override
+  String get workoutEmptyMessage =>
+      'Pick from your pinned and recent exercises, or search the library.';
+
+  @override
+  String get workoutNoneActiveTitle => 'No workout in progress';
+
+  @override
+  String get workoutNoneActiveMessage =>
+      'Start one from the Train tab whenever you\'re ready.';
+
+  @override
+  String get workoutFinishTitle => 'Finish workout?';
+
+  @override
+  String workoutFinishMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sets ticked.',
+      one: '1 set ticked.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get workoutFinishUnticked =>
+      'Sets you didn\'t tick stay as not done if they have values, and empty ones are removed.';
+
+  @override
+  String get workoutFinishNothingTitle => 'Nothing ticked yet';
+
+  @override
+  String get workoutFinishNothingMessage =>
+      'No set was ticked, so there is nothing to save. Discard this workout?';
+
+  @override
+  String get workoutDiscard => 'Discard workout';
+
+  @override
+  String get workoutDiscardTitle => 'Discard this workout?';
+
+  @override
+  String get workoutDiscardEmpty =>
+      'Nothing was ticked, so it will be deleted.';
+
+  @override
+  String workoutDiscardTrash(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'It moves to the trash with its $count ticked sets.',
+      one: 'It moves to the trash with its 1 ticked set.',
+    );
+    return '$_temp0 You can restore it for 30 days.';
+  }
+
+  @override
+  String get workoutRename => 'Rename workout';
+
+  @override
+  String get workoutNameLabel => 'Name';
+
+  @override
+  String get workoutNameHelper =>
+      'Leave empty to name it after what you trained.';
+
+  @override
+  String get workoutNotes => 'Workout notes';
+
+  @override
+  String get workoutNotesLabel => 'Notes';
+
+  @override
+  String get workoutMinimize => 'Back to tabs';
+
+  @override
+  String get workoutInProgress => 'Workout in progress';
+
+  @override
+  String get workoutResume => 'Resume';
+
+  @override
+  String workoutSetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sets',
+      one: '1 set',
+      zero: 'No sets yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get workoutOptions => 'Workout options';
+
+  @override
+  String lastTimeOn(String machine, String date) {
+    return 'Last time on $machine, $date';
+  }
+
+  @override
+  String lastTimeDate(String date) {
+    return 'Last time $date';
+  }
+
+  @override
+  String get lastTimeNone => 'No history yet';
+
+  @override
+  String get noMachine => 'No machine';
+
+  @override
+  String get exerciseOptions => 'Exercise options';
+
+  @override
+  String get exerciseMenuChangeMachine => 'Change machine';
+
+  @override
+  String get exerciseMenuNewMachine => 'New machine';
+
+  @override
+  String get exerciseMenuCopyLast => 'Copy last time';
+
+  @override
+  String get exerciseMenuRest => 'Rest time';
+
+  @override
+  String get exerciseMenuNotes => 'Note for this exercise';
+
+  @override
+  String get exerciseMenuSuperset => 'Superset with next';
+
+  @override
+  String get exerciseMenuLeaveSuperset => 'Leave superset';
+
+  @override
+  String get exerciseMenuMoveUp => 'Move up';
+
+  @override
+  String get exerciseMenuMoveDown => 'Move down';
+
+  @override
+  String get exerciseMenuDetails => 'Exercise details';
+
+  @override
+  String get exerciseMenuRemove => 'Remove from workout';
+
+  @override
+  String exerciseRemoved(String name) {
+    return '$name removed';
+  }
+
+  @override
+  String get copiedLastTime => 'Copied last time\'s sets';
+
+  @override
+  String get supersetLabel => 'Superset';
+
+  @override
+  String get setRemoved => 'Set removed';
+
+  @override
+  String setMenuTitle(String badge) {
+    return 'Set $badge';
+  }
+
+  @override
+  String get setMenuType => 'Set type';
+
+  @override
+  String get setMenuRpe => 'RPE';
+
+  @override
+  String get setMenuRir => 'Reps in reserve';
+
+  @override
+  String get setMenuUnit => 'Unit';
+
+  @override
+  String get setMenuNote => 'Note';
+
+  @override
+  String get setMenuDuplicate => 'Duplicate set';
+
+  @override
+  String get setMenuDelete => 'Delete set';
+
+  @override
+  String get setMenuNone => 'None';
+
+  @override
+  String get timeLabel => 'Time';
+
+  @override
+  String timeSecondsTitle(String name) {
+    return '$name, seconds';
+  }
+
+  @override
+  String get distanceLabel => 'km';
+
+  @override
+  String get restLabel => 'Rest';
+
+  @override
+  String get restSkip => 'Skip';
+
+  @override
+  String get restLess => '15 seconds less';
+
+  @override
+  String get restMore => '15 seconds more';
+
+  @override
+  String get restOver => 'Rest over';
+
+  @override
+  String get restChannelRunning => 'Rest timer';
+
+  @override
+  String get restChannelDone => 'Rest finished';
+
+  @override
+  String get restRunningTitle => 'Resting';
+
+  @override
+  String get restDoneBody => 'Time for your next set.';
+
+  @override
+  String get restSecondsTitle => 'Rest, seconds';
+
+  @override
+  String restUseDefault(int seconds) {
+    return 'Use default ($seconds s)';
+  }
+
+  @override
+  String setSemantic(String badge, String last, String today, String state) {
+    return 'Set $badge. Last time $last. Today $today. $state';
+  }
+
+  @override
+  String get semanticsDone => 'Done';
+
+  @override
+  String get semanticsNotDone => 'Not done';
+
+  @override
+  String get semanticsNone => 'none';
+
+  @override
+  String get historyTrash => 'Trash';
+
+  @override
+  String get historyToday => 'Today';
+
+  @override
+  String get historyYesterday => 'Yesterday';
+
+  @override
+  String historyMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String volumeKg(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String get sessionEditTimes => 'Times';
+
+  @override
+  String get sessionStarted => 'Started';
+
+  @override
+  String get sessionEnded => 'Ended';
+
+  @override
+  String get sessionDelete => 'Delete workout';
+
+  @override
+  String get sessionDeleted => 'Workout moved to trash';
+
+  @override
+  String get sessionNotFound => 'This workout no longer exists.';
+
+  @override
+  String get sessionNotes => 'Notes';
+
+  @override
+  String get trashTitle => 'Trash';
+
+  @override
+  String get trashEmptyTitle => 'Trash is empty';
+
+  @override
+  String get trashEmptyMessage =>
+      'Deleted workouts stay here for 30 days, then they\'re removed for good.';
+
+  @override
+  String get trashRestore => 'Restore';
+
+  @override
+  String get trashDeleteForever => 'Delete for good';
+
+  @override
+  String get trashDeleteForeverTitle => 'Delete for good?';
+
+  @override
+  String get trashDeleteForeverMessage =>
+      'This workout can\'t be restored afterwards.';
+
+  @override
+  String trashDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'Removed today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trashRestored => 'Workout restored';
+
+  @override
+  String get trainPinned => 'Pinned';
+
+  @override
+  String get trainRecent => 'Recent workouts';
+
+  @override
+  String get trainSeeAll => 'See all';
 
   @override
   String get unitKg => 'kg';

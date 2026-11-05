@@ -6,10 +6,13 @@ import '../core/navigation/placeholder_screen.dart';
 import '../features/dev_catalog/presentation/catalog_screen.dart';
 import '../features/dev_catalog/presentation/workout_preview_screen.dart';
 import '../features/history/presentation/history_screen.dart';
+import '../features/history/presentation/session_screen.dart';
+import '../features/history/presentation/trash_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/shell/presentation/app_shell.dart';
 import '../features/train/presentation/train_screen.dart';
+import '../features/workout/presentation/workout_screen.dart';
 
 /// Route paths in one place, so screens never build path strings by hand.
 ///
@@ -60,9 +63,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
 
       // Workout and history
-      GoRoute(path: Routes.workout, builder: (_, _) => const PlaceholderScreen(name: 'Workout')),
-      GoRoute(path: Routes.session, builder: (_, s) => PlaceholderScreen(name: 'Session ${_id(s)}')),
-      GoRoute(path: Routes.trash, builder: (_, _) => const PlaceholderScreen(name: 'Trash')),
+      GoRoute(path: Routes.workout, builder: (_, _) => const WorkoutScreen()),
+      GoRoute(path: Routes.session, builder: (_, s) => SessionScreen(sessionId: _id(s))),
+      GoRoute(path: Routes.trash, builder: (_, _) => const TrashScreen()),
 
       // Library
       GoRoute(path: Routes.exerciseNew, builder: (_, _) => const PlaceholderScreen(name: 'New exercise')),

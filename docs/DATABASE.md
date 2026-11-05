@@ -1,6 +1,13 @@
 # Setwise — Database schema
 
-Status: Phase 0 proposal, schema version 1. Last updated 2026-11-05.
+Status: schema version 1 implemented in Phase 2 (`lib/core/database/`, dump in
+`drift_schemas/setwise/drift_schema_v1.json`). Last updated 2026-11-05.
+
+**What v1 contains.** v1 holds the tables Phase 2 uses: reference data, exercises, aliases,
+muscles, favourites, pins, gyms, equipment, exercise–equipment links, sessions, session exercises,
+sets and settings. The collections, tags, search history, template, body, recovery and notes
+tables arrive with their phases as schema v2+ through generated migrations. Differences from the
+original proposal are marked *(v1)* below.
 
 SQLite through Drift. `PRAGMA foreign_keys = ON`, WAL journal. The decisions behind this design
 (D1–D12) are in [ARCHITECTURE.md](ARCHITECTURE.md#4-key-decisions).
@@ -67,14 +74,15 @@ workout_templates ──< template_exercises ──< template_sets              
 | license_code, license_author | TEXT NULL | Per-entry attribution for bundled data (e.g. `CC-BY-SA 4`, author). Shown on the detail screen |
 | variation_of_id | TEXT FK NULL | Self-reference: "Incline DB Press" is a variation of "DB Press" |
 | default_rest_seconds | INTEGER NULL | Overrides the global rest default |
+| search_text | TEXT | *(v1)* Normalized name, custom name and aliases in one indexed column. Kept in sync by the repository and the seeder |
 | archived_at | INTEGER NULL | Hidden from pickers. History is kept (D5) |
 | created_at, updated_at | INTEGER | |
 
 **exercise_muscles**: `exercise_id`, `muscle_id`, `role` (`primary` | `secondary`). PK is
 (exercise_id, muscle_id).
 
-**exercise_aliases**: `id`, `exercise_id`, `alias`. "Chest fly", "Pec deck" and "Butterfly" can all
-find the same exercise.
+**exercise_aliases**: `id`, `exercise_id`, `alias`, `is_custom` *(v1)*. "Chest fly", "Pec deck" and
+"Butterfly" can all find the same exercise. Dataset updates replace only rows with `is_custom = 0`.
 
 Search matches a normalized (lowercased, accent-folded) name, custom name and aliases. About 1,000
 rows make an indexed `LIKE` search instant. FTS5 is only added if that stops being true.
@@ -128,9 +136,10 @@ logging.
 | started_at, ended_at | ended_at NULL while active |
 | utc_offset_minutes | Offset at start. Day bucketing uses it |
 | gym_id | FK NULL |
-| template_id | FK NULL, `ON DELETE SET NULL`. Provenance only |
+| template_id | TEXT NULL. Provenance only. *(v1)* The foreign key is added with the templates table in Phase 4 |
 | notes | |
 | rest_timer_ends_at | INTEGER NULL. Lets the rest timer survive process death |
+| rest_timer_total_ms | INTEGER NULL *(v1)*. The rest length, for the progress bar after a restart |
 | deleted_at | Trash (D8) |
 | created_at, updated_at | |
 
@@ -171,6 +180,15 @@ Indexes: `workout_sets(session_exercise_id, sort_key)`,
 **"Previous performance"** for an exercise on a machine is the most recent *finished*, non-deleted
 session containing the same (exercise_id, equipment_id) with at least one completed set. If there
 is none, it falls back to the same exercise on any equipment, labeled with that machine's name.
+"No machine" is its own key (`equipment_id IS NULL`). When a finished workout is edited, only
+sessions that started before it count. Today's sets are matched to last time's by set type and
+position: today's second working set is compared with last time's second working set, so adding a
+warm-up doesn't shift every comparison.
+
+**Finishing a workout** removes rows that hold no data: sets that are not ticked and have no values,
+then exercises left without sets. A set with values that isn't ticked is kept as "not done" and is
+ignored by stats. **Discarding** an active workout deletes it only when no set was ticked; otherwise
+it goes to the trash.
 
 ## Templates
 
