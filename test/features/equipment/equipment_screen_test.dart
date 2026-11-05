@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:setwise/app/providers.dart';
 import 'package:setwise/app/router.dart';
+import 'package:setwise/core/design_system/components/library_tiles.dart';
 import 'package:setwise/core/design_system/design_system.dart';
 import 'package:setwise/features/equipment/domain/equipment.dart';
 
@@ -16,18 +17,18 @@ void main() {
     await h.tap(find.byTooltip('New equipment'));
 
     await tester.enterText(fieldLabeled('Name'), 'Plate-loaded row');
-    await h.tap(find.widgetWithText(SwChip, 'Machine'));
+    await h.tap(find.widgetWithText(SwIconTile, 'Machine'));
     await h.tap(find.widgetWithText(SwChip, 'New gym'));
     await tester.enterText(fieldLabeled('Gym name'), 'City gym');
     await h.tap(find.widgetWithText(SwButton, 'Create'));
     expect(tester.widget<SwChip>(find.widgetWithText(SwChip, 'City gym')).selected, isTrue);
     await h.tap(find.text('lb'));
 
-    // Step: the second "Not set" row. Type 5 on the keypad.
-    await h.tap(find.text('Not set').last);
+    // Step: type 5 on the keypad.
+    await h.tap(find.text('Step'));
     await h.tap(find.bySemanticsLabel('5'));
     await h.tap(find.text('Done'));
-    expect(find.text('5'), findsOneWidget);
+    expect(find.text('± 5 lb', findRichText: true), findsOneWidget);
 
     await h.tap(find.widgetWithText(SwButton, 'Save'));
     final row = (await h.run(() => h.db.select(h.db.equipment).get())).single;
@@ -37,7 +38,7 @@ void main() {
     expect(row.gymId, isNotNull);
 
     expect(find.text('Plate-loaded row'), findsOneWidget);
-    expect(find.text('Machine · lb · ± 5 · City gym'), findsOneWidget);
+    expect(find.text('lb · ± 5 · City gym'), findsOneWidget, reason: 'the type is the icon');
     await h.dispose();
   });
 

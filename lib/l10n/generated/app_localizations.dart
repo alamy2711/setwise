@@ -5372,6 +5372,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drag to reorder'**
   String get workoutV2Reorder;
+
+  /// No description provided for @libraryV2ThumbLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{muscles} · {equipment}'**
+  String libraryV2ThumbLabel(String muscles, String equipment);
+
+  /// No description provided for @libraryV2TapMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap muscles to filter'**
+  String get libraryV2TapMuscles;
+
+  /// No description provided for @libraryV2ShowResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No matches} =1{Show 1 exercise} other{Show {count} exercises}}'**
+  String libraryV2ShowResults(int count);
+
+  /// No description provided for @libraryV2Last.
+  ///
+  /// In en, this message translates to:
+  /// **'Last'**
+  String get libraryV2Last;
+
+  /// No description provided for @libraryV2Best.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get libraryV2Best;
+
+  /// No description provided for @libraryV2AddToWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to workout'**
+  String get libraryV2AddToWorkout;
+
+  /// No description provided for @libraryV2AddedToWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your workout'**
+  String get libraryV2AddedToWorkout;
+
+  /// No description provided for @libraryV2OpenWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get libraryV2OpenWorkout;
+
+  /// No description provided for @libraryV2Steps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 step} other{{count} steps}}'**
+  String libraryV2Steps(int count);
+
+  /// No description provided for @libraryV2MoreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get libraryV2MoreDetails;
+
+  /// No description provided for @libraryV2PickerAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Add 1 exercise} other{Add {count} exercises}}'**
+  String libraryV2PickerAdd(int count);
+
+  /// No description provided for @libraryV2FormMusclesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the figure to mark muscles'**
+  String get libraryV2FormMusclesHint;
+
+  /// No description provided for @libraryV2NoMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'No muscles marked'**
+  String get libraryV2NoMuscles;
 }
 
 class _AppLocalizationsDelegate

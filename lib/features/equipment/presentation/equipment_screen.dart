@@ -4,12 +4,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
+import '../../../core/design_system/components/library_tiles.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/l10n/labels.dart';
 import '../../../core/units/load.dart';
 import '../../../core/units/number_format.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/application/exercise_providers.dart';
+import '../../exercises/presentation/exercise_filters.dart';
 import '../../exercises/presentation/exercise_row.dart';
 import '../../notes/domain/note.dart';
 import '../../notes/presentation/note_widgets.dart';
@@ -49,6 +51,7 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
   bool _missing = false;
   bool _saving = false;
   bool _submitted = false;
+  bool _more = false;
 
   bool get _isEdit => widget.equipmentId != null;
 
@@ -87,6 +90,7 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
       };
       _baseLoad = e.baseLoad;
       _increment = e.increment;
+      _more = [e.brand, e.model, e.notes].any((t) => t != null && t.isNotEmpty);
     });
   }
 
@@ -187,181 +191,350 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
+    final c = sw.colors;
     final taxonomy = ref.watch(exerciseTaxonomyProvider).value;
     final gyms = ref.watch(gymsProvider).value ?? const <Gym>[];
     final linkName = widget.linkExerciseId == null
         ? null
         : ref.watch(exerciseDetailProvider(widget.linkExerciseId!)).value?.exercise.displayName;
+    final bottom = MediaQuery.paddingOf(context).bottom;
 
     Widget label(String text, {bool error = false}) => Padding(
-          padding: const EdgeInsets.only(top: SwSpace.xl, bottom: SwSpace.xs),
-          child: Text(text, style: sw.text.label.copyWith(color: error ? sw.colors.negative : sw.colors.muted)),
+          padding: const EdgeInsets.only(top: SwSpace.xxl, bottom: SwSpace.sm),
+          child: Text(text, style: sw.text.heading.copyWith(fontSize: 18, color: error ? c.negative : c.ink)),
         );
-    Widget helper(String text, {bool error = false}) => Padding(
+    Widget errorText(String text) => Padding(
           padding: const EdgeInsets.only(top: SwSpace.xs),
-          child: Text(text, style: sw.text.caption.copyWith(color: error ? sw.colors.negative : sw.colors.faint)),
+          child: Semantics(liveRegion: true, child: Text(text, style: sw.text.caption.copyWith(color: c.negative))),
         );
-    Widget numberRow(String title, double? value, VoidCallback onTap, VoidCallback onClear) => SwCard(
-          padding: EdgeInsets.zero,
-          color: sw.colors.raised,
-          child: SwListRow(
-            title: value == null ? l.libraryNotSet : formatLogNumber(value),
-            onTap: onTap,
-            trailing: value == null
-                ? null
-                : SwIconButton(icon: SwIcons.x, semanticLabel: l.libraryClearValue, onPressed: onClear),
-          ),
-        );
+    final unit = _loadUnit?.label(l);
 
     return Scaffold(
-      body: SwScrollPage(
-        title: _isEdit ? (_existing?.name ?? l.equipmentEditTitle) : l.equipmentNewTitle,
-        leading: SwIconButton(
-          icon: _isEdit ? SwIcons.arrowLeft : SwIcons.x,
-          semanticLabel: _isEdit ? l.actionBack : l.actionCancel,
-          onPressed: () => context.pop(),
-        ),
-        actions: [
-          if (_existing != null)
-            SwIconButton(
-              icon: _existing!.archived ? SwIcons.archiveRestore : SwIcons.archive,
-              semanticLabel: _existing!.archived ? l.actionUnarchive : l.actionArchive,
-              onPressed: _toggleArchive,
+      backgroundColor: c.ground,
+      body: Stack(
+        children: [
+          SwScrollPage(
+            title: _isEdit ? (_existing?.name ?? l.equipmentEditTitle) : l.equipmentNewTitle,
+            bottomPadding: SwSize.button + SwSpace.x4 + bottom,
+            leading: SwIconButton(
+              icon: _isEdit ? SwIcons.arrowLeft : SwIcons.x,
+              semanticLabel: _isEdit ? l.actionBack : l.actionCancel,
+              onPressed: () => context.pop(),
             ),
-          const SizedBox(width: SwSpace.xs),
-        ],
-        slivers: [
-          if (_missing)
-            SliverToBoxAdapter(
-              child: SwGutter(top: SwSpace.lg, child: SwCard(child: Text(l.equipmentNotFound, style: sw.text.body))),
-            )
-          else if (_loading || taxonomy == null)
-            const SliverToBoxAdapter(child: SwGutter(top: SwSpace.lg, child: SwSkeleton(width: double.infinity, height: 48)))
-          else
-            SliverToBoxAdapter(
-              child: SwGutter(
-                top: SwSpace.md,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (_existing?.archived ?? false)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: SwSpace.md),
-                        child: SwCard(
-                          color: sw.colors.raised,
-                          child: Text(l.equipmentArchivedNote, style: sw.text.body.copyWith(color: sw.colors.muted)),
-                        ),
-                      ),
-                    SwTextField(
-                      label: l.equipmentName,
-                      controller: _name,
-                      hint: l.equipmentNameHint,
-                      error: _nameError(l),
-                      autofocus: !_isEdit,
-                      onChanged: (_) => _submitted ? setState(() {}) : null,
-                    ),
-                    if (linkName != null) ...[
-                      const SizedBox(height: SwSpace.lg),
-                      SwTextField(
-                        label: l.equipmentSetupNoteFor(linkName),
-                        controller: _setupNote,
-                        hint: l.exerciseSetupNoteHint,
-                        helper: l.exerciseSetupNoteHelper,
-                      ),
-                    ],
-                    label(l.equipmentKind, error: _kindError(l) != null),
-                    Wrap(
-                      spacing: SwSpace.sm,
+            actions: [
+              if (_existing != null)
+                SwIconButton(
+                  icon: _existing!.archived ? SwIcons.archiveRestore : SwIcons.archive,
+                  semanticLabel: _existing!.archived ? l.actionUnarchive : l.actionArchive,
+                  onPressed: _toggleArchive,
+                ),
+              const SizedBox(width: SwSpace.xs),
+            ],
+            slivers: [
+              if (_missing)
+                SliverToBoxAdapter(
+                  child: SwGutter(
+                    top: SwSpace.lg,
+                    child: SwCard(child: Text(l.equipmentNotFound, style: sw.text.body)),
+                  ),
+                )
+              else if (_loading || taxonomy == null)
+                const SliverToBoxAdapter(
+                  child: SwGutter(top: SwSpace.lg, child: SwSkeleton(width: double.infinity, height: 48)),
+                )
+              else
+                SliverToBoxAdapter(
+                  child: SwGutter(
+                    top: SwSpace.md,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        for (final k in taxonomy.equipmentKinds)
-                          SwChip(
-                            label: k.name,
-                            selected: _kindId == k.id,
-                            onChanged: (on) => setState(() => _kindId = on ? k.id : _kindId),
+                        if (_existing?.archived ?? false)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: SwSpace.md),
+                            child: SwCard(
+                              color: c.raised,
+                              child: Text(l.equipmentArchivedNote, style: sw.text.body.copyWith(color: c.muted)),
+                            ),
                           ),
-                      ],
-                    ),
-                    if (_kindError(l) != null) helper(_kindError(l)!, error: true),
-                    label(l.equipmentGym),
-                    Wrap(
-                      spacing: SwSpace.sm,
-                      children: [
-                        SwChip(
-                          label: l.equipmentGymNone,
-                          selected: _gymId == null,
-                          onChanged: (_) => setState(() => _gymId = null),
+                        SwTextField(
+                          label: l.equipmentName,
+                          controller: _name,
+                          hint: l.equipmentNameHint,
+                          error: _nameError(l),
+                          autofocus: !_isEdit,
+                          onChanged: (_) => _submitted ? setState(() {}) : null,
                         ),
-                        for (final g in gyms)
-                          SwChip(
-                            label: g.name,
-                            selected: _gymId == g.id,
-                            onChanged: (on) => setState(() => _gymId = on ? g.id : null),
+                        if (linkName != null) ...[
+                          const SizedBox(height: SwSpace.lg),
+                          SwTextField(
+                            label: l.equipmentSetupNoteFor(linkName),
+                            controller: _setupNote,
+                            hint: l.exerciseSetupNoteHint,
                           ),
-                        SwChip(label: l.gymNew, icon: SwIcons.plus, selected: false, onChanged: (_) => _newGym()),
+                        ],
+                        label(l.equipmentKind, error: _kindError(l) != null),
+                        SwTileGrid(
+                          columns: 3,
+                          children: [
+                            for (final k in byCommonness(taxonomy.equipmentKinds))
+                              SwIconTile(
+                                icon: SwIcons.forEquipmentKind(k.id),
+                                label: k.name,
+                                selected: _kindId == k.id,
+                                onTap: () => setState(() => _kindId = k.id),
+                              ),
+                          ],
+                        ),
+                        if (_kindError(l) != null) errorText(_kindError(l)!),
+                        label(l.equipmentGym),
+                        Wrap(
+                          spacing: SwSpace.sm,
+                          children: [
+                            SwChip(
+                              label: l.equipmentGymNone,
+                              selected: _gymId == null,
+                              onChanged: (_) => setState(() => _gymId = null),
+                            ),
+                            for (final g in gyms)
+                              SwChip(
+                                label: g.name,
+                                selected: _gymId == g.id,
+                                onChanged: (on) => setState(() => _gymId = on ? g.id : null),
+                              ),
+                            SwChip(label: l.gymNew, icon: SwIcons.plus, selected: false, onChanged: (_) => _newGym()),
+                          ],
+                        ),
+                        label(l.equipmentUnit),
+                        SwSegmented<_UnitChoice>(
+                          segments: [
+                            (_UnitChoice.defaultUnit, l.unitDefault),
+                            (_UnitChoice.kg, l.unitKg),
+                            (_UnitChoice.lb, l.unitLb),
+                            (_UnitChoice.level, l.unitLevelLong),
+                          ],
+                          value: _unit,
+                          onChanged: (u) => setState(() => _unit = u),
+                        ),
+                        const SizedBox(height: SwSpace.md),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _NumberTile(
+                                icon: SwIcons.barbell,
+                                label: l.equipmentBaseLoad,
+                                value: _baseLoad,
+                                unit: unit,
+                                onTap: () => _pickNumber(
+                                  title: l.equipmentBaseLoad,
+                                  current: _baseLoad,
+                                  onPicked: (v) => setState(() => _baseLoad = v),
+                                ),
+                                onClear: () => setState(() => _baseLoad = null),
+                              ),
+                            ),
+                            const SizedBox(width: SwSpace.sm),
+                            Expanded(
+                              child: _NumberTile(
+                                icon: SwIcons.arrowUpDown,
+                                label: l.equipmentIncrement,
+                                value: _increment,
+                                unit: unit,
+                                prefix: '± ',
+                                onTap: () => _pickNumber(
+                                  title: l.equipmentIncrement,
+                                  current: _increment,
+                                  onPicked: (v) {
+                                    if (v != null && v <= 0) {
+                                      SwToast.show(
+                                        context,
+                                        message: l.equipmentIncrementInvalid,
+                                        tone: SwToastTone.negative,
+                                      );
+                                      return;
+                                    }
+                                    setState(() => _increment = v);
+                                  },
+                                ),
+                                onClear: () => setState(() => _increment = null),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        // Brand, model, description: optional typing, folded away.
+                        const SizedBox(height: SwSpace.xl),
+                        SwPressable(
+                          onTap: () => setState(() => _more = !_more),
+                          borderRadius: SwRadius.mdAll,
+                          semanticLabel: l.libraryV2MoreDetails,
+                          selected: _more,
+                          child: SizedBox(
+                            height: SwSize.touch,
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(l.libraryV2MoreDetails, style: sw.text.heading.copyWith(fontSize: 18)),
+                                ),
+                                AnimatedRotation(
+                                  turns: _more ? 0.5 : 0,
+                                  duration: SwMotion.duration(context, SwMotion.base),
+                                  child: SwIcon(SwIcons.chevronDown, size: SwSize.icon, color: c.muted),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        if (_more) ...[
+                          const SizedBox(height: SwSpace.sm),
+                          SwTextField(
+                            label: l.equipmentBrand,
+                            controller: _brand,
+                            textCapitalization: TextCapitalization.words,
+                          ),
+                          const SizedBox(height: SwSpace.lg),
+                          SwTextField(
+                            label: l.equipmentModel,
+                            controller: _model,
+                            textCapitalization: TextCapitalization.words,
+                          ),
+                          const SizedBox(height: SwSpace.lg),
+                          SwTextField(label: l.equipmentNotes, controller: _notes, maxLines: 4),
+                        ],
                       ],
                     ),
-                    label(l.equipmentUnit),
-                    SwSegmented<_UnitChoice>(
-                      segments: [
-                        (_UnitChoice.defaultUnit, l.unitDefault),
-                        (_UnitChoice.kg, l.unitKg),
-                        (_UnitChoice.lb, l.unitLb),
-                        (_UnitChoice.level, l.unitLevelLong),
-                      ],
-                      value: _unit,
-                      onChanged: (u) => setState(() => _unit = u),
-                    ),
-                    helper(l.equipmentUnitHelper),
-                    label(l.equipmentBaseLoad),
-                    numberRow(
-                      l.equipmentBaseLoad,
-                      _baseLoad,
-                      () => _pickNumber(
-                        title: l.equipmentBaseLoad,
-                        current: _baseLoad,
-                        onPicked: (v) => setState(() => _baseLoad = v),
-                      ),
-                      () => setState(() => _baseLoad = null),
-                    ),
-                    helper(l.equipmentBaseLoadHelper),
-                    label(l.equipmentIncrement),
-                    numberRow(
-                      l.equipmentIncrement,
-                      _increment,
-                      () => _pickNumber(
-                        title: l.equipmentIncrement,
-                        current: _increment,
-                        onPicked: (v) {
-                          if (v != null && v <= 0) {
-                            SwToast.show(context, message: l.equipmentIncrementInvalid, tone: SwToastTone.negative);
-                            return;
-                          }
-                          setState(() => _increment = v);
-                        },
-                      ),
-                      () => setState(() => _increment = null),
-                    ),
-                    helper(l.equipmentIncrementHelper),
-                    const SizedBox(height: SwSpace.xl),
-                    SwTextField(label: l.equipmentBrand, controller: _brand, textCapitalization: TextCapitalization.words),
-                    const SizedBox(height: SwSpace.lg),
-                    SwTextField(label: l.equipmentModel, controller: _model, textCapitalization: TextCapitalization.words),
-                    const SizedBox(height: SwSpace.lg),
-                    SwTextField(label: l.equipmentNotes, controller: _notes, maxLines: 4),
-                    const SizedBox(height: SwSpace.x3),
-                    SwButton(label: l.actionSave, expand: true, loading: _saving, onPressed: _save),
-                  ],
+                  ),
+                ),
+              if (_existing != null) ...[
+                SliverToBoxAdapter(child: SwSectionHeader(title: l.equipmentLinkedExercises)),
+                SliverToBoxAdapter(child: _LinkedExercises(equipmentId: _existing!.id)),
+                SliverToBoxAdapter(
+                  child: NotesSection(kind: NoteKind.equipment, refId: _existing!.id, emptyMessage: l.noteMachineEmpty),
+                ),
+              ],
+            ],
+          ),
+          if (!_missing)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [c.ground.withValues(alpha: 0), c.ground, c.ground],
+                    stops: const [0, 0.3, 1],
+                  ),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.xl, SwSpace.gutter, SwSpace.md + bottom),
+                  child: SwButton(
+                    label: l.actionSave,
+                    icon: SwIcons.check,
+                    variant: SwButtonVariant.accent,
+                    expand: true,
+                    loading: _saving,
+                    onPressed: _loading ? null : _save,
+                  ),
                 ),
               ),
             ),
-          if (_existing != null) ...[
-            SliverToBoxAdapter(child: SwSectionHeader(title: l.equipmentLinkedExercises)),
-            SliverToBoxAdapter(child: SwGutter(child: _LinkedExercises(equipmentId: _existing!.id))),
-            SliverToBoxAdapter(
-              child: NotesSection(kind: NoteKind.equipment, refId: _existing!.id, emptyMessage: l.noteMachineEmpty),
-            ),
-          ],
         ],
+      ),
+    );
+  }
+}
+
+/// A number setting as a tile: icon and name over the value in big figures, "–" when unset.
+class _NumberTile extends StatelessWidget {
+  const _NumberTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.unit,
+    required this.onTap,
+    required this.onClear,
+    this.prefix = '',
+  });
+
+  final SwIconData icon;
+  final String label;
+  final double? value;
+  final String? unit;
+  final String prefix;
+  final VoidCallback onTap;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final sw = context.sw;
+    final c = sw.colors;
+    final v = value;
+    final shown = v == null ? '–' : '$prefix${formatLogNumber(v)}';
+    return Semantics(
+      label: label,
+      value: v == null ? l.libraryNotSet : '$shown ${unit ?? ''}'.trim(),
+      child: Container(
+        height: 96,
+        decoration: BoxDecoration(color: c.raised, borderRadius: SwRadius.mdAll),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: SwPressable(
+                onTap: onTap,
+                borderRadius: SwRadius.mdAll,
+                child: Padding(
+                  padding: const EdgeInsets.all(SwSpace.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          SwIcon(icon, size: SwSize.iconSmall, color: c.muted),
+                          const SizedBox(width: SwSpace.xs + 2),
+                          Expanded(
+                            child: Text(
+                              label,
+                              style: sw.text.caption.copyWith(color: c.muted),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(text: shown, style: sw.text.numberL),
+                            if (v != null && unit != null)
+                              TextSpan(text: ' $unit', style: sw.text.label.copyWith(color: c.muted)),
+                          ],
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            if (v != null)
+              Positioned(
+                right: 0,
+                bottom: 0,
+                child: SwIconButton(
+                  icon: SwIcons.x,
+                  color: c.muted,
+                  semanticLabel: l.libraryClearValue,
+                  onPressed: onClear,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -378,25 +551,12 @@ class _LinkedExercises extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
     final ids = ref.watch(linkedExerciseIdsProvider(equipmentId));
-    return SwCard(
-      padding: EdgeInsets.zero,
-      child: ids.when(
-        loading: () => const Padding(padding: EdgeInsets.all(SwSpace.lg), child: SwSkeleton(width: 160, height: 18)),
-        error: (_, _) => SwErrorBlock(message: l.genericError),
-        data: (list) => list.isEmpty
-            ? Padding(
-                padding: const EdgeInsets.all(SwSpace.lg),
-                child: Text(l.equipmentLinkedEmpty, style: sw.text.body.copyWith(color: sw.colors.muted)),
-              )
-            : Column(
-                children: [
-                  for (var i = 0; i < list.length; i++) ...[
-                    if (i > 0) const SwDivider(),
-                    _LinkedExerciseRow(exerciseId: list[i], equipmentId: equipmentId),
-                  ],
-                ],
-              ),
-      ),
+    return ids.when(
+      loading: () => const SwGutter(child: SwSkeleton(width: 160, height: 18)),
+      error: (_, _) => SwErrorBlock(message: l.genericError),
+      data: (list) => list.isEmpty
+          ? SwGutter(child: Text(l.equipmentLinkedEmpty, style: sw.text.body.copyWith(color: sw.colors.muted)))
+          : Column(children: [for (final id in list) _LinkedExerciseRow(exerciseId: id, equipmentId: equipmentId)]),
     );
   }
 }
@@ -409,17 +569,18 @@ class _LinkedExerciseRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final name = ref.watch(exerciseDetailProvider(exerciseId)).value?.exercise.displayName;
+    final exercise = ref.watch(exerciseDetailProvider(exerciseId)).value?.exercise;
     final note = ref
         .watch(linkedEquipmentProvider(exerciseId))
         .value
         ?.where((m) => m.equipment.id == equipmentId)
         .firstOrNull
         ?.setupNotes;
-    return SwListRow(
-      title: name ?? '',
-      subtitle: note,
-      trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: context.sw.colors.faint),
+    if (exercise == null) return const SizedBox(height: ExerciseRow.extent);
+    return ExerciseRow(
+      exercise: exercise,
+      taxonomy: ref.watch(exerciseTaxonomyProvider).value,
+      meta: note == null || note.isEmpty ? null : note,
       onTap: () => context.push<void>(Routes.exercisePath(exerciseId)),
     );
   }

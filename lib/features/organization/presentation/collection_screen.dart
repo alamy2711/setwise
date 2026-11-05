@@ -90,60 +90,48 @@ class CollectionScreen extends ConsumerWidget {
                   ),
                 ),
               )
-            else
-              SliverToBoxAdapter(
-                child: SwGutter(
-                  top: SwSpace.md,
-                  child: SwCard(
-                    padding: const EdgeInsets.symmetric(vertical: SwSpace.xs),
-                    child: Column(
-                      children: [
-                        for (var i = 0; i < visible.length; i++) ...[
-                          if (i > 0) const SwDivider(),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: ExerciseRow(
-                                  exercise: visible[i],
-                                  taxonomy: taxonomy,
-                                  pinned: pinned.contains(visible[i].id),
-                                  favorite: favorites.contains(visible[i].id),
-                                  onTap: () => context.push<void>(Routes.exercisePath(visible[i].id)),
-                                ),
-                              ),
-                              SwIconButton(
-                                icon: SwIcons.ellipsisVertical,
-                                semanticLabel: l.collectionRowOptions(visible[i].displayName),
-                                onPressed: () => _openRowMenu(context, ref, ids, visible, i),
-                              ),
-                              const SizedBox(width: SwSpace.xs),
-                            ],
-                          ),
-                        ],
-                      ],
-                    ),
+            else ...[
+              const SliverToBoxAdapter(child: SizedBox(height: SwSpace.sm)),
+              SliverFixedExtentList.builder(
+                itemExtent: ExerciseRow.extent,
+                itemCount: visible.length,
+                itemBuilder: (context, i) => ExerciseRow(
+                  exercise: visible[i],
+                  taxonomy: taxonomy,
+                  pinned: pinned.contains(visible[i].id),
+                  favorite: favorites.contains(visible[i].id),
+                  padding: const EdgeInsets.only(left: SwSpace.gutter, right: SwSpace.xs),
+                  trailing: SwIconButton(
+                    icon: SwIcons.ellipsisVertical,
+                    color: sw.colors.muted,
+                    semanticLabel: l.collectionRowOptions(visible[i].displayName),
+                    onPressed: () => _openRowMenu(context, ref, ids, visible, i),
                   ),
+                  onTap: () => context.push<void>(Routes.exercisePath(visible[i].id)),
                 ),
               ),
+            ],
           ],
         );
       },
     );
   }
 
-  /// Adds one exercise from the picker, or creates the exercise typed there and adds that.
+  /// Adds the exercises ticked in the picker, in the order they were ticked, or creates the
+  /// exercise typed there and adds that.
   Future<void> _add(BuildContext context, WidgetRef ref, List<String> ids) async {
     final org = ref.read(organizationRepositoryProvider);
-    final picked = await showExercisePicker(context, exclude: ids.toSet());
-    if (!context.mounted) return;
-    switch (picked) {
-      case PickedExercise(:final exerciseId):
-        await org.addToCollection(collectionId, exerciseId);
-      case CreateExerciseRequest(:final name):
-        final id = await context.push<String>(Routes.exerciseNew, extra: name);
-        if (id != null) await org.addToCollection(collectionId, id);
-      case null:
-        break;
+    final picked = await showExercisePickerMulti(context, exclude: ids.toSet());
+    if (!context.mounted || picked == null) return;
+    for (final result in picked) {
+      switch (result) {
+        case PickedExercise(:final exerciseId):
+          await org.addToCollection(collectionId, exerciseId);
+        case CreateExerciseRequest(:final name):
+          if (!context.mounted) return;
+          final id = await context.push<String>(Routes.exerciseNew, extra: name);
+          if (id != null) await org.addToCollection(collectionId, id);
+      }
     }
   }
 

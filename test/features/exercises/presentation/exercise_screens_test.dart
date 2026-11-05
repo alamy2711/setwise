@@ -4,16 +4,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:setwise/app/providers.dart';
 import 'package:setwise/app/router.dart';
+import 'package:setwise/core/database/app_database.dart' show ExerciseRow;
+import 'package:setwise/core/design_system/components/library_tiles.dart';
 import 'package:setwise/core/design_system/design_system.dart';
 import 'package:setwise/features/equipment/domain/equipment.dart';
 import 'package:setwise/features/exercises/domain/exercise.dart';
 import 'package:setwise/features/exercises/domain/tracking_type.dart';
+import 'package:setwise/core/units/load.dart';
+import 'package:setwise/features/workout/domain/workout.dart';
 
 import '../../library/library_harness.dart';
 
 void main() {
+  /// The custom exercise named [name] and its muscles by role, read from the tables.
+  Future<(ExerciseRow, Map<String, String>)> customNamed(LibraryHarness h, String name) async {
+    final e = (await h.run(() => h.db.select(h.db.exercises).get())).where((e) => e.name == name).single;
+    final muscles = await h.run(() => h.db.select(h.db.exerciseMuscles).get());
+    return (e, {for (final m in muscles) if (m.exerciseId == e.id) m.muscleId: m.role});
+  }
+
+  /// The exercise page's own scrollable (the variations scroll sideways inside it).
+  final page = find.byType(Scrollable).first;
+
   group('exercise form', () {
-    testWidgets('validates, creates a custom exercise, and the library finds it', (tester) async {
+    testWidgets('validates, creates a custom exercise by tapping, and the library finds it', (tester) async {
       final h = await LibraryHarness.pump(tester);
       await h.tap(find.byTooltip('New exercise'));
       await h.tap(find.widgetWithText(SwButton, 'Save'));
@@ -21,22 +35,51 @@ void main() {
       expect(find.text('Choose a category.'), findsOneWidget);
 
       await tester.enterText(fieldLabeled('Name'), 'Cable row zz');
-      await h.tap(find.widgetWithText(SwChip, 'Back').last);
-      await h.tap(find.widgetWithText(SwChip, 'Lats').first);
+      // Main muscle, then switch the figure to "also works" for a secondary one.
+      await h.tapMuscle('Lats');
+      await h.tap(find.text('Also works'));
+      await h.tapMuscle('Triceps');
+      await h.tap(find.widgetWithText(SwIconTile, 'Cable'));
+      await h.tap(find.widgetWithText(SwVisualChip, 'Back').last);
+      await h.tap(find.widgetWithText(SwPressable, 'Reps only'));
+      await h.tap(find.text('More details'));
       await tester.enterText(fieldLabeled('Other names'), 'Low row, seated cable row');
       await h.tap(find.widgetWithText(SwButton, 'Save'));
+
+      final (created, muscles) = await customNamed(h, 'Cable row zz');
+      expect(created.categoryId, 'back');
+      expect(created.equipmentKindId, 'cable');
+      expect(created.trackingType, 'reps_only');
+      expect(muscles, {'lats': 'primary', 'triceps': 'secondary'});
 
       // Saving opens the new exercise.
       expect(find.text('Cable row zz'), findsOneWidget);
       expect(find.text('Lats'), findsOneWidget);
-      expect(find.text('Low row, seated cable row'), findsOneWidget);
+      expect(find.text('Triceps'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Low row, seated cable row'), 300, scrollable: page);
 
+      await tester.scrollUntilVisible(find.byTooltip('Back'), -300, scrollable: page);
       await h.tap(find.byTooltip('Back'));
       await tester.enterText(find.byType(TextField).first, 'low row');
       await h.settle();
       expect(find.text('1 exercise'), findsOneWidget);
       expect(find.text('Cable row zz'), findsOneWidget);
-      expect(find.text('Back · Your exercise'), findsOneWidget);
+      expect(find.text('Your exercise'), findsOneWidget);
+      await h.dispose();
+    });
+
+    testWidgets('a muscle is either main or also worked, never both', (tester) async {
+      final h = await LibraryHarness.pump(tester);
+      unawaited(h.router.push(Routes.exerciseNew));
+      await h.settle();
+      await h.tapMuscle('Chest');
+      await h.tap(find.text('Also works'));
+      await h.tapMuscle('Chest');
+      await tester.enterText(fieldLabeled('Name'), 'Squeeze press');
+      await h.tap(find.widgetWithText(SwVisualChip, 'Chest').last);
+      await h.tap(find.widgetWithText(SwButton, 'Save'));
+      final (_, muscles) = await customNamed(h, 'Squeeze press');
+      expect(muscles, {'chest': 'secondary'});
       await h.dispose();
     });
 
@@ -47,43 +90,99 @@ void main() {
       expect(find.textContaining('comes with Setwise'), findsOneWidget);
       expect(find.text('From the library: Flat bench'), findsOneWidget);
 
+      // Dataset fields can't be changed: tapping the figure or another type does nothing.
+      await h.tapMuscle('Lats');
+      await h.tap(find.widgetWithText(SwIconTile, 'Cable'));
+
       await tester.enterText(fieldLabeled('Name'), 'Bench, rack 3');
       await h.tap(find.widgetWithText(SwButton, 'Save'));
 
       final e = (await h.run(() => h.container.read(exerciseRepositoryProvider).getExercise('wger:bench')))!;
       expect(e.customName, 'Bench, rack 3');
       expect(e.name, 'Bench press');
+      expect(e.equipmentKindId, 'barbell');
       final detail = (await h.run(() => h.container.read(exerciseRepositoryProvider).watchDetail('wger:bench').first))!;
       expect(detail.userAliases, isEmpty, reason: 'dataset aliases are not copied into user aliases');
+      expect(detail.muscles, {'chest': MuscleRole.primary, 'triceps': MuscleRole.secondary});
       await h.dispose();
     });
   });
 
   group('exercise detail', () {
-    testWidgets('favourite and pin toggles persist', (tester) async {
+    testWidgets('shows what it works and needs, and favourite and pin toggles persist', (tester) async {
       final h = await LibraryHarness.pump(tester, location: Routes.exercisePath('wger:bench'));
       expect(find.text('Bench press'), findsOneWidget);
-      expect(find.text('Chest · Barbell · Weight and reps'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('Exercise data: wger.de · CC-BY-SA 4 · wger.de'), 300);
-      await tester.scrollUntilVisible(find.widgetWithText(SwChip, 'Favourite'), -300);
+      expect(find.text('Barbell'), findsOneWidget);
+      expect(find.text('Chest'), findsOneWidget);
+      expect(find.text('Triceps'), findsOneWidget);
+      expect(find.byType(SwBodyMap), findsWidgets);
+      expect(find.text('Step one.'), findsNothing, reason: 'instructions start folded');
+      final attribution = find.text('Exercise data: wger.de · CC-BY-SA 4 · wger.de');
+      await tester.scrollUntilVisible(attribution, 300, scrollable: page);
+      await h.tap(find.text('How to do it'));
+      expect(find.text('Step one.'), findsOneWidget);
+      await tester.scrollUntilVisible(find.byTooltip('Favourite'), -300, scrollable: page);
 
-      await h.tap(find.widgetWithText(SwChip, 'Favourite'));
-      await h.tap(find.widgetWithText(SwChip, 'Pin'));
+      await h.tap(find.byTooltip('Favourite'));
+      await h.tap(find.byTooltip('Pin'));
       // Read the tables directly: a second watcher of a query the screen already watches can wait
       // forever for its first event under fake async.
       expect((await h.run(() => h.db.select(h.db.exerciseFavorites).get())).map((r) => r.exerciseId), ['wger:bench']);
       expect((await h.run(() => h.db.select(h.db.exercisePins).get())).map((r) => r.exerciseId), ['wger:bench']);
 
-      await h.tap(find.widgetWithText(SwChip, 'Favourite'));
+      await h.tap(find.byTooltip('Favourite'));
       expect(await h.run(() => h.db.select(h.db.exerciseFavorites).get()), isEmpty);
+      await h.dispose();
+    });
+
+    testWidgets('starts a workout with the exercise, then adds to the one in progress', (tester) async {
+      final h = await LibraryHarness.pump(tester, location: Routes.exercisePath('wger:squat'));
+      await h.tap(find.widgetWithText(SwButton, 'Start workout'));
+      expect(h.router.state.uri.path, Routes.workout);
+      final sessions = await h.run(() => h.db.select(h.db.workoutSessions).get());
+      expect(sessions.single.status, 'active');
+      expect((await h.run(() => h.db.select(h.db.sessionExercises).get())).map((e) => e.exerciseId), ['wger:squat']);
+
+      unawaited(h.router.push(Routes.exercisePath('wger:bench')));
+      await h.settle();
+      await h.tap(find.widgetWithText(SwButton, 'Add to workout'));
+      expect(find.text('Added to your workout'), findsOneWidget);
+      expect((await h.run(() => h.db.select(h.db.workoutSessions).get())).length, 1, reason: 'never two at once');
+      expect(
+        (await h.run(() => h.db.select(h.db.sessionExercises).get())).map((e) => e.exerciseId),
+        ['wger:squat', 'wger:bench'],
+      );
+      await h.dispose();
+    });
+
+    testWidgets('shows last time and the best set as figures once it has history', (tester) async {
+      final h = await LibraryHarness.pump(tester, location: Routes.exercisePath('wger:bench'));
+      expect(find.text('Best'), findsNothing);
+      final workouts = h.container.read(workoutRepositoryProvider);
+      for (final (kg, reps) in [(100.0, 5), (90.0, 8)]) {
+        await h.run(() async {
+          final s = await workouts.startSession();
+          await workouts.addExercise(s, 'wger:bench');
+          final set = (await workouts.getSession(s))!.exercises.single.sets.single;
+          await workouts.completeSet(set.id, patch: SetPatch(load: Load(kg, LoadUnit.kg), reps: reps));
+          await workouts.finishSession(s);
+        });
+      }
+      await h.settle();
+      expect(find.text('Last'), findsOneWidget);
+      expect(find.text('90 kg × 8'), findsOneWidget);
+      expect(find.text('Best'), findsOneWidget);
+      expect(find.text('100 kg × 5'), findsOneWidget);
+      await h.tap(find.text('100 kg × 5'));
+      expect(h.router.state.uri.path, Routes.exerciseProgressPath('wger:bench'));
       await h.dispose();
     });
 
     testWidgets('shows variations both ways and navigates between them', (tester) async {
       final h = await LibraryHarness.pump(tester, location: Routes.exercisePath('wger:incline'));
-      expect(find.text('Variation of'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Variation of'), 300, scrollable: page);
       await h.tap(find.text('Bench press'));
-      expect(find.text('Variations'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Variations'), 300, scrollable: page);
       expect(find.text('Incline bench press'), findsOneWidget);
       await h.dispose();
     });

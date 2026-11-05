@@ -3230,4 +3230,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workoutV2Reorder => 'Drag to reorder';
+
+  @override
+  String libraryV2ThumbLabel(String muscles, String equipment) {
+    return '$muscles · $equipment';
+  }
+
+  @override
+  String get libraryV2TapMuscles => 'Tap muscles to filter';
+
+  @override
+  String libraryV2ShowResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count exercises',
+      one: 'Show 1 exercise',
+      zero: 'No matches',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryV2Last => 'Last';
+
+  @override
+  String get libraryV2Best => 'Best';
+
+  @override
+  String get libraryV2AddToWorkout => 'Add to workout';
+
+  @override
+  String get libraryV2AddedToWorkout => 'Added to your workout';
+
+  @override
+  String get libraryV2OpenWorkout => 'Open';
+
+  @override
+  String libraryV2Steps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryV2MoreDetails => 'More details';
+
+  @override
+  String libraryV2PickerAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count exercises',
+      one: 'Add 1 exercise',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryV2FormMusclesHint => 'Tap the figure to mark muscles';
+
+  @override
+  String get libraryV2NoMuscles => 'No muscles marked';
 }

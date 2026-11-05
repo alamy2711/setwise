@@ -6,6 +6,8 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../organization/domain/organization.dart';
 import '../application/exercise_providers.dart';
 import '../domain/exercise.dart';
+import 'exercise_filters.dart';
+import 'exercise_row.dart';
 
 /// What the picker returns: an exercise, or a request to create one with the typed name.
 sealed class PickerResult {
@@ -24,8 +26,9 @@ class CreateExerciseRequest extends PickerResult {
   final String name;
 }
 
-/// The smart exercise picker: one sheet, search at the top, then pinned → favourites → often →
-/// recent → all (ROADMAP Phase 2.3). Exercises in [exclude] are hidden.
+/// The smart exercise picker: one sheet, search and picture filters at the top, then pinned →
+/// favourites → often → recent → all (ROADMAP Phase 2.3). One tap on a row picks it. Exercises
+/// in [exclude] are hidden.
 Future<PickerResult?> showExercisePicker(
   BuildContext context, {
   String? title,
@@ -39,10 +42,26 @@ Future<PickerResult?> showExercisePicker(
   );
 }
 
+/// The picker with a tick on every row: returns the ticked exercises in the order they were
+/// ticked, or a single [CreateExerciseRequest].
+Future<List<PickerResult>?> showExercisePickerMulti(
+  BuildContext context, {
+  String? title,
+  Set<String> exclude = const {},
+}) {
+  return showSwSheet<List<PickerResult>>(
+    context: context,
+    title: title ?? AppLocalizations.of(context).pickerTitle,
+    expand: true,
+    builder: (_) => ExercisePicker(exclude: exclude, multi: true),
+  );
+}
+
 class ExercisePicker extends ConsumerStatefulWidget {
-  const ExercisePicker({super.key, this.exclude = const {}});
+  const ExercisePicker({super.key, this.exclude = const {}, this.multi = false});
 
   final Set<String> exclude;
+  final bool multi;
 
   @override
   ConsumerState<ExercisePicker> createState() => _ExercisePickerState();
@@ -52,6 +71,8 @@ class _ExercisePickerState extends ConsumerState<ExercisePicker> {
   final _search = TextEditingController();
   String _text = '';
   String? _categoryId;
+  Set<String> _kinds = const {};
+  final List<String> _picked = [];
 
   @override
   void dispose() {
@@ -59,102 +80,137 @@ class _ExercisePickerState extends ConsumerState<ExercisePicker> {
     super.dispose();
   }
 
+  void _create(String name) {
+    final result = CreateExerciseRequest(name);
+    Navigator.of(context).pop(widget.multi ? <PickerResult>[result] : result);
+  }
+
+  void _tap(String id) {
+    if (!widget.multi) {
+      Navigator.of(context).pop(PickedExercise(id));
+      return;
+    }
+    setState(() => _picked.contains(id) ? _picked.remove(id) : _picked.add(id));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
-    final query = ExerciseQuery(text: _text, categoryIds: {?_categoryId});
+    final query = ExerciseQuery(text: _text, categoryIds: {?_categoryId}, equipmentKindIds: _kinds);
     final exercises = ref.watch(exercisesProvider(query));
     final taxonomy = ref.watch(exerciseTaxonomyProvider).value;
     final pinned = ref.watch(pinnedIdsProvider).value ?? const [];
     final favorites = ref.watch(favoriteIdsProvider).value ?? const {};
     final usage = ref.watch(exerciseUsageProvider).value ?? const [];
+    final bottom = MediaQuery.paddingOf(context).bottom;
 
-    return Column(
+    return Stack(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.xs, SwSpace.gutter, SwSpace.xs),
-          child: SwSearchField(
-            controller: _search,
-            hint: l.searchExercisesHint,
-            clearLabel: l.actionClear,
-            onChanged: (v) => setState(() => _text = v),
-          ),
-        ),
-        if (taxonomy != null)
-          SizedBox(
-            height: SwSize.touch,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: SwSpace.gutter),
-              children: [
-                for (final c in taxonomy.categories)
-                  Padding(
-                    padding: const EdgeInsets.only(right: SwSpace.sm),
-                    child: SwChip(
-                      label: c.name,
-                      selected: _categoryId == c.id,
-                      onChanged: (on) => setState(() => _categoryId = on ? c.id : null),
-                    ),
-                  ),
-              ],
+        Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.xs, SwSpace.gutter, SwSpace.xs),
+              child: SwSearchField(
+                controller: _search,
+                hint: l.searchExercisesHint,
+                clearLabel: l.actionClear,
+                onChanged: (v) => setState(() => _text = v),
+              ),
             ),
-          ),
-        Expanded(
-          child: exercises.when(
-            loading: () => const SizedBox.shrink(),
-            error: (e, _) => SwErrorBlock(message: l.genericError),
-            data: (all) {
-              final visible = [for (final e in all) if (!widget.exclude.contains(e.id)) e];
-              final groups = buildPickerGroups(
-                all: visible,
-                pinnedIds: pinned,
-                favoriteIds: favorites,
-                usage: usage,
-                query: _text,
-              );
-              final typed = _text.trim();
-              return CustomScrollView(
-                slivers: [
-                  if (visible.isEmpty && typed.isNotEmpty)
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.lg, SwSpace.gutter, SwSpace.sm),
-                        child: Text(l.pickerNoResults(typed), style: sw.text.body.copyWith(color: sw.colors.muted)),
-                      ),
-                    ),
-                  for (final g in groups) ...[
-                    SliverToBoxAdapter(child: SwSectionHeader(title: _sectionTitle(l, g.section))),
-                    SliverList.builder(
-                      itemCount: g.exercises.length,
-                      itemBuilder: (context, i) => _PickerRow(
-                        exercise: g.exercises[i],
-                        meta: _meta(taxonomy, g.exercises[i]),
-                        pinned: pinned.contains(g.exercises[i].id),
-                        favorite: favorites.contains(g.exercises[i].id),
-                        onTap: () => Navigator.of(context).pop(PickedExercise(g.exercises[i].id)),
-                      ),
-                    ),
-                  ],
-                  if (typed.isNotEmpty)
-                    SliverToBoxAdapter(
-                      child: SwGutter(
-                        top: SwSpace.md,
-                        child: SwButton(
-                          label: l.pickerCreate(typed),
-                          icon: SwIcons.plus,
-                          variant: SwButtonVariant.secondary,
-                          expand: true,
-                          onPressed: () => Navigator.of(context).pop(CreateExerciseRequest(typed)),
+            if (taxonomy != null) ...[
+              CategoryChipRow(
+                categories: taxonomy.categories,
+                selected: _categoryId,
+                onChanged: (id) => setState(() => _categoryId = id),
+              ),
+              const SizedBox(height: SwSpace.xs),
+              EquipmentChipRow(
+                kinds: taxonomy.equipmentKinds,
+                selected: _kinds,
+                onChanged: (ids) => setState(() => _kinds = ids),
+              ),
+            ],
+            Expanded(
+              child: exercises.when(
+                loading: () => const SizedBox.shrink(),
+                error: (e, _) => SwErrorBlock(message: l.genericError),
+                data: (all) {
+                  final visible = [for (final e in all) if (!widget.exclude.contains(e.id)) e];
+                  final groups = buildPickerGroups(
+                    all: visible,
+                    pinnedIds: pinned,
+                    favoriteIds: favorites,
+                    usage: usage,
+                    query: _text,
+                  );
+                  final typed = _text.trim();
+                  return CustomScrollView(
+                    slivers: [
+                      if (visible.isEmpty && typed.isNotEmpty)
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.lg, SwSpace.gutter, SwSpace.sm),
+                            child: Text(l.pickerNoResults(typed), style: sw.text.body.copyWith(color: sw.colors.muted)),
+                          ),
+                        ),
+                      for (final g in groups) ...[
+                        SliverToBoxAdapter(child: _GroupHeader(title: _sectionTitle(l, g.section))),
+                        SliverFixedExtentList.builder(
+                          itemExtent: ExerciseRow.extent,
+                          itemCount: g.exercises.length,
+                          itemBuilder: (context, i) {
+                            final e = g.exercises[i];
+                            return ExerciseRow(
+                              exercise: e,
+                              taxonomy: taxonomy,
+                              pinned: pinned.contains(e.id),
+                              favorite: favorites.contains(e.id),
+                              selected: widget.multi ? _picked.contains(e.id) : null,
+                              trailing: const _AddMark(),
+                              onTap: () => _tap(e.id),
+                            );
+                          },
+                        ),
+                      ],
+                      if (typed.isNotEmpty)
+                        SliverToBoxAdapter(
+                          child: SwGutter(
+                            top: SwSpace.md,
+                            child: SwButton(
+                              label: l.pickerCreate(typed),
+                              icon: SwIcons.plus,
+                              variant: SwButtonVariant.secondary,
+                              expand: true,
+                              onPressed: () => _create(typed),
+                            ),
+                          ),
+                        ),
+                      SliverToBoxAdapter(
+                        child: SizedBox(
+                          height: SwSpace.x3 + bottom + (_picked.isEmpty ? 0 : SwSize.button + SwSpace.lg),
                         ),
                       ),
-                    ),
-                  SliverToBoxAdapter(child: SizedBox(height: SwSpace.x3 + MediaQuery.paddingOf(context).bottom)),
-                ],
-              );
-            },
-          ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ],
         ),
+        if (widget.multi && _picked.isNotEmpty)
+          Positioned(
+            left: SwSpace.gutter,
+            right: SwSpace.gutter,
+            bottom: SwSpace.lg + bottom,
+            child: SwButton(
+              label: l.libraryV2PickerAdd(_picked.length),
+              icon: SwIcons.plus,
+              variant: SwButtonVariant.accent,
+              expand: true,
+              onPressed: () => Navigator.of(context).pop([for (final id in _picked) PickedExercise(id)]),
+            ),
+          ),
       ],
     );
   }
@@ -169,48 +225,34 @@ class _ExercisePickerState extends ConsumerState<ExercisePicker> {
       };
 }
 
-/// "Chest · Barbell" for a row's meta line.
-String? _meta(ExerciseTaxonomy? t, Exercise e) {
-  if (t == null) return null;
-  final parts = [
-    t.category(e.categoryId)?.name,
-    t.equipmentKind(e.equipmentKindId)?.name,
-  ].whereType<String>();
-  return parts.isEmpty ? null : parts.join(' · ');
-}
+class _GroupHeader extends StatelessWidget {
+  const _GroupHeader({required this.title});
 
-class _PickerRow extends StatelessWidget {
-  const _PickerRow({
-    required this.exercise,
-    required this.meta,
-    required this.pinned,
-    required this.favorite,
-    required this.onTap,
-  });
-
-  final Exercise exercise;
-  final String? meta;
-  final bool pinned;
-  final bool favorite;
-  final VoidCallback onTap;
+  final String title;
 
   @override
   Widget build(BuildContext context) {
-    final faint = context.sw.colors.faint;
-    return SwListRow(
-      title: exercise.displayName,
-      subtitle: meta,
-      onTap: onTap,
-      trailing: pinned || favorite
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (pinned) SwIcon(SwIcons.pin, size: SwSize.iconSmall, color: faint),
-                if (pinned && favorite) const SizedBox(width: SwSpace.xs),
-                if (favorite) SwIcon(SwIcons.star, size: SwSize.iconSmall, color: faint),
-              ],
-            )
-          : null,
+    final sw = context.sw;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.lg, SwSpace.gutter, SwSpace.xs),
+      child: Semantics(header: true, child: Text(title, style: sw.text.label.copyWith(color: sw.colors.muted))),
+    );
+  }
+}
+
+/// The "+" at the end of a picker row: one tap adds.
+class _AddMark extends StatelessWidget {
+  const _AddMark();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sw.colors;
+    return Container(
+      width: 32,
+      height: 32,
+      decoration: BoxDecoration(color: c.raised, shape: BoxShape.circle),
+      alignment: Alignment.center,
+      child: SwIcon(SwIcons.plus, size: SwSize.iconSmall + 2, color: c.accent),
     );
   }
 }
