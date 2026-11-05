@@ -3128,4 +3128,106 @@ class AppLocalizationsEn extends AppLocalizations {
   String progressV2EnergySemantics(int days, String values) {
     return 'Energy over the last $days days, out of 5: $values.';
   }
+
+  @override
+  String periodComparedWith(String period) {
+    return 'Changes compared with $period.';
+  }
+
+  @override
+  String statChangeSemantic(String label, String value, String change) {
+    return '$label: $value, $change from the previous period.';
+  }
+
+  @override
+  String get consistencyHelp =>
+      'Weeks with at least one workout, over the 12 weeks up to the end of this period.';
+
+  @override
+  String get musclesHelp =>
+      'Sets per muscle. A set counts fully for the muscles an exercise mainly works and half for the ones that assist.';
+
+  @override
+  String musclesShare(String share) {
+    return '$share of sets';
+  }
+
+  @override
+  String get mostImprovedHelp =>
+      'Change in best e1RM from the first to the last workout of this period, on the same machine.';
+
+  @override
+  String get mostImprovedNone =>
+      'Needs at least two workouts of the same exercise on the same machine in this period.';
+
+  @override
+  String get recordsEmptyHelp =>
+      'A record is a set or workout that beats everything before it on the same exercise and machine.';
+
+  @override
+  String progressBestOn(String value, String date) {
+    return 'Best $value, $date';
+  }
+
+  @override
+  String get bestSetsHelp =>
+      'The heaviest weight you\'ve lifted for each number of reps.';
+
+  @override
+  String progressRingSemantics(String summary) {
+    return 'Sets by body region: $summary.';
+  }
+
+  @override
+  String get workoutV2Done => 'Done';
+
+  @override
+  String get workoutV2NotDone => 'Not done';
+
+  @override
+  String get workoutV2NextExercise => 'Next exercise';
+
+  @override
+  String get workoutV2PreviousExercise => 'Previous exercise';
+
+  @override
+  String get workoutV2FinishWorkout => 'Finish workout';
+
+  @override
+  String workoutV2Position(int index, int count) {
+    return 'Exercise $index of $count';
+  }
+
+  @override
+  String workoutV2SetNumber(String number) {
+    return 'Set $number';
+  }
+
+  @override
+  String workoutV2UseLast(String value) {
+    return 'Use last time, $value';
+  }
+
+  @override
+  String get workoutV2Weight => 'Weight';
+
+  @override
+  String get workoutV2Distance => 'Distance';
+
+  @override
+  String get workoutV2BodyMap => 'Muscles worked';
+
+  @override
+  String get workoutV2NewRecord => 'New record';
+
+  @override
+  String get workoutV2Exercises => 'Exercises';
+
+  @override
+  String workoutV2SetsDone(int done, int total) {
+    return '$done of $total sets done';
+  }
+
+  @override
+  String get workoutV2Reorder => 'Drag to reorder';
 }

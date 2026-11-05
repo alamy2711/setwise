@@ -8,27 +8,24 @@ import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/l10n/labels.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/units/load.dart';
-import '../../../core/units/number_format.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../exercises/domain/tracking_type.dart';
+import '../../equipment/application/equipment_providers.dart';
 import '../../notes/application/notes_providers.dart';
 import '../../notes/domain/note.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../progress/presentation/progress_format.dart';
-import '../../settings/domain/settings.dart';
-import '../application/workout_actions.dart';
-import '../../equipment/application/equipment_providers.dart';
 import '../application/workout_providers.dart';
 import '../domain/ledger.dart';
 import '../domain/workout.dart';
+import 'entry_thumb.dart';
+import 'set_edits.dart';
 import 'workout_format.dart';
 import 'workout_sheets.dart';
 
-/// One exercise of a workout: header, setup note, "last time" line and the set ledger.
+/// One exercise of a finished workout, as a list card: thumbnail, name and machine, notes, "last
+/// time" and the set ledger with big numbers. The workout in progress uses the focus page.
 ///
-/// Used for the active workout and for editing a finished one. Every change is written to the
-/// database at once; this widget re-renders from the session stream.
+/// Every change is written to the database at once; this widget re-renders from the session stream.
 class SessionExerciseCard extends ConsumerWidget {
   const SessionExerciseCard({
     super.key,
@@ -53,7 +50,6 @@ class SessionExerciseCard extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
     final previous = ref.watch(previousPerformanceProvider(_prevKey)).value;
-    final equipment = entry.equipmentId == null ? null : ref.watch(equipmentItemProvider(entry.equipmentId!)).value;
     final machines = ref.watch(linkedEquipmentProvider(entry.exerciseId)).value ?? const [];
     final setupNote = machines.firstWhereOrNull((m) => m.equipment.id == entry.equipmentId)?.setupNotes;
     final noteKey = (exerciseId: entry.exerciseId, equipmentId: entry.equipmentId);
@@ -65,13 +61,11 @@ class SessionExerciseCard extends ConsumerWidget {
       for (final n in pinnedNotes) (n.body, true),
       if (entry.notes != null) (entry.notes!, false),
     ];
-    final settings = ref.watch(settingsProvider).value ?? const Settings();
-
-    final unit = equipment?.loadUnit ?? settings.defaultUnit;
-    final step = equipment?.increment ?? settings.incrementFor(unit);
+    final (:unit, :step) = entryLoadStep(ref, entry);
     final type = entry.trackingType;
     final cols = ledgerColumns(type);
     final rows = buildLedger(entry.sets, previous);
+    final badges = setBadges(entry.sets, l);
     final now = ref.watch(clockProvider).now();
     final records = entryRecords(ref, session, entry)?.bySet ?? const {};
 
@@ -81,17 +75,20 @@ class SessionExerciseCard extends ConsumerWidget {
             ? l.lastTimeDate(formatShortDate(previous.startedAt, now, l))
             : l.lastTimeOn(previous.equipmentName ?? l.noMachine, formatShortDate(previous.startedAt, now, l));
 
-    var working = 0;
     return SwCard(
       padding: const EdgeInsets.fromLTRB(SwSpace.sm, SwSpace.md, SwSpace.sm, SwSpace.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: SwSpace.sm),
+            padding: const EdgeInsets.only(left: SwSpace.xs),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                GestureDetector(
+                  onTap: () => context.push(Routes.exercisePath(entry.exerciseId)),
+                  child: ExcludeSemantics(child: EntryThumb(exerciseId: entry.exerciseId, size: 52)),
+                ),
+                const SizedBox(width: SwSpace.md),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,7 +97,7 @@ class SessionExerciseCard extends ConsumerWidget {
                         button: true,
                         child: GestureDetector(
                           onTap: () => context.push(Routes.exercisePath(entry.exerciseId)),
-                          child: Text(entry.exerciseName, style: sw.text.subheading),
+                          child: Text(entry.exerciseName, style: sw.text.heading.copyWith(fontSize: 19)),
                         ),
                       ),
                       Semantics(
@@ -140,7 +137,7 @@ class SessionExerciseCard extends ConsumerWidget {
           ),
           if (notes.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.fromLTRB(SwSpace.sm, SwSpace.xxs, SwSpace.sm, 0),
+              padding: const EdgeInsets.fromLTRB(SwSpace.sm, SwSpace.sm, SwSpace.sm, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -167,7 +164,7 @@ class SessionExerciseCard extends ConsumerWidget {
               ),
             ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(SwSpace.sm, SwSpace.xs, SwSpace.sm, SwSpace.sm),
+            padding: const EdgeInsets.all(SwSpace.sm),
             child: Text(lastLine, style: sw.text.caption.copyWith(color: sw.colors.faint)),
           ),
           SwSetLedgerHeader(
@@ -180,13 +177,7 @@ class SessionExerciseCard extends ConsumerWidget {
             Builder(builder: (context) {
               final row = rows[i];
               final s = row.set;
-              final badge = switch (s.setType) {
-                SetType.warmup => l.setBadgeWarmup,
-                SetType.drop => l.setBadgeDrop,
-                SetType.failure => l.setBadgeFailure,
-                SetType.backoff => l.setBadgeBackoff,
-                SetType.working => '${++working}',
-              };
+              final badge = badges[i];
               final record = records[s.id];
               final semantics = ledgerSemantics(row, badge, type, l, unit);
               return SwSetRow(
@@ -201,17 +192,20 @@ class SessionExerciseCard extends ConsumerWidget {
                 },
                 previous: row.previous == null ? null : formatSetNotation(row.previous!, type, l, columnUnit: unit),
                 showLoad: cols.showLoad,
-                load: cols.firstIsDistance ? _distanceValue(row) : _loadValue(row, type),
-                reps: cols.secondIsTime ? _timeValue(row) : _repsValue(row),
+                load: cols.firstIsDistance ? ledgerDistanceValue(row) : ledgerLoadValue(row, type),
+                reps: cols.secondIsTime ? ledgerTimeValue(row) : ledgerRepsValue(row),
                 completed: s.completed,
                 completeLabel: l.completeSet,
                 semanticSummary: record == null
                     ? semantics
                     : '$semantics ${l.recordSemantic(record.map((k) => recordKindLabel(k, l)).join(', '))}',
-                onToggleComplete: () => _toggle(context, ref, row),
-                onTapPrevious: row.previous == null || s.completed ? null : () => _copyPrevious(ref, row),
-                onTapLoad: () => cols.firstIsDistance ? _editDistance(context, ref, row) : _editLoad(context, ref, row, unit, step),
-                onTapReps: () => cols.secondIsTime ? _editTime(context, ref, row) : _editReps(context, ref, row),
+                onToggleComplete: () => toggleSet(context, ref, session, entry, row),
+                onTapPrevious: row.previous == null || s.completed ? null : () => copyPreviousSet(ref, row),
+                onTapLoad: () => cols.firstIsDistance
+                    ? editDistance(context, ref, entry, row)
+                    : editLoad(context, ref, entry, row, unit, step),
+                onTapReps: () =>
+                    cols.secondIsTime ? editTime(context, ref, entry, row) : editReps(context, ref, entry, row),
                 onLongPress: () => showSetMenu(context, ref, session.id, entry, s.id, badge),
               );
             }),
@@ -232,139 +226,5 @@ class SessionExerciseCard extends ConsumerWidget {
         ],
       ),
     );
-  }
-
-  // ---------------------------------------------------------------------------------------------
-  // Values
-
-  static String _signed(double v) => '${v > 0 ? '+' : '−'}${formatLogNumber(v.abs())}';
-
-  SwSetValue? _loadValue(LedgerRow row, TrackingType type) {
-    final value = row.load;
-    if (value == null) return null;
-    if (row.set.load == null) return SwSetValue(text: formatLogNumber(value.value), isSuggestion: true);
-    final d = loadDelta(row.set.load, row.previous?.load, lowerIsBetter: type.lowerLoadIsBetter);
-    return SwSetValue(text: formatLogNumber(value.value), delta: d == null ? null : _signed(d.amount), deltaIsBetter: d?.isBetter);
-  }
-
-  SwSetValue? _repsValue(LedgerRow row) {
-    final value = row.reps;
-    if (value == null) return null;
-    if (row.set.reps == null) return SwSetValue(text: '$value', isSuggestion: true);
-    final d = countDelta(row.set.reps, row.previous?.reps);
-    return SwSetValue(text: '$value', delta: d == null ? null : _signed(d.amount), deltaIsBetter: d?.isBetter);
-  }
-
-  SwSetValue? _timeValue(LedgerRow row) {
-    final value = row.duration;
-    if (value == null) return null;
-    if (row.set.duration == null) return SwSetValue(text: formatClock(value), isSuggestion: true);
-    final d = countDelta(row.set.duration?.inSeconds, row.previous?.duration?.inSeconds);
-    return SwSetValue(
-      text: formatClock(value),
-      delta: d == null ? null : '${d.amount > 0 ? '+' : '−'}${formatClock(Duration(seconds: d.amount.abs().round()))}',
-      deltaIsBetter: d?.isBetter,
-    );
-  }
-
-  SwSetValue? _distanceValue(LedgerRow row) {
-    final value = row.distanceM;
-    if (value == null) return null;
-    if (row.set.distanceM == null) return SwSetValue(text: formatKm(value), isSuggestion: true);
-    final d = countDelta(row.set.distanceM, row.previous?.distanceM);
-    return SwSetValue(text: formatKm(value), delta: d == null ? null : _signed(d.amount / 1000), deltaIsBetter: d?.isBetter);
-  }
-
-  // ---------------------------------------------------------------------------------------------
-  // Edits
-
-  SwNumberPadLabels _pad(AppLocalizations l) => SwNumberPadLabels(
-        done: l.actionDone,
-        backspace: l.actionBackspace,
-        decrease: l.actionDecrease,
-        increase: l.actionIncrease,
-      );
-
-  Future<void> _toggle(BuildContext context, WidgetRef ref, LedgerRow row) async {
-    if (row.set.completed) {
-      await ref.read(workoutRepositoryProvider).uncompleteSet(row.set.id);
-      return;
-    }
-    await ref.read(workoutActionsProvider).completeSet(
-          session: session,
-          entry: entry,
-          row: row,
-          text: restNotificationText(AppLocalizations.of(context)),
-        );
-  }
-
-  Future<void> _copyPrevious(WidgetRef ref, LedgerRow row) {
-    final p = row.previous!;
-    return ref.read(workoutRepositoryProvider).updateSet(
-          row.set.id,
-          SetPatch(load: p.load, reps: p.reps, duration: p.duration, distanceM: p.distanceM),
-        );
-  }
-
-  Future<void> _editLoad(BuildContext context, WidgetRef ref, LedgerRow row, LoadUnit unit, double step) async {
-    final l = AppLocalizations.of(context);
-    final setUnit = row.load?.unit ?? unit;
-    final v = await showSwNumberPad(
-      context: context,
-      title: '${entry.exerciseName}, ${setUnit.label(l)}',
-      initial: row.load?.value,
-      unit: setUnit.label(l),
-      step: setUnit == unit ? step : (setUnit == LoadUnit.level ? 1 : 2.5),
-      allowDecimal: setUnit != LoadUnit.level,
-      max: 2000,
-      labels: _pad(l),
-    );
-    if (v == null) return;
-    await ref.read(workoutRepositoryProvider).updateSet(row.set.id, SetPatch(load: Load(v, setUnit)));
-  }
-
-  Future<void> _editReps(BuildContext context, WidgetRef ref, LedgerRow row) async {
-    final l = AppLocalizations.of(context);
-    final v = await showSwNumberPad(
-      context: context,
-      title: '${entry.exerciseName}, ${l.repsLabel.toLowerCase()}',
-      initial: row.reps?.toDouble(),
-      allowDecimal: false,
-      max: 999,
-      labels: _pad(l),
-    );
-    if (v == null) return;
-    await ref.read(workoutRepositoryProvider).updateSet(row.set.id, SetPatch(reps: v.round()));
-  }
-
-  Future<void> _editTime(BuildContext context, WidgetRef ref, LedgerRow row) async {
-    final l = AppLocalizations.of(context);
-    final v = await showSwNumberPad(
-      context: context,
-      title: l.timeSecondsTitle(entry.exerciseName),
-      initial: row.duration?.inSeconds.toDouble(),
-      unit: l.unitSeconds,
-      step: 5,
-      allowDecimal: false,
-      max: 86400,
-      labels: _pad(l),
-    );
-    if (v == null) return;
-    await ref.read(workoutRepositoryProvider).updateSet(row.set.id, SetPatch(duration: Duration(seconds: v.round())));
-  }
-
-  Future<void> _editDistance(BuildContext context, WidgetRef ref, LedgerRow row) async {
-    final l = AppLocalizations.of(context);
-    final v = await showSwNumberPad(
-      context: context,
-      title: '${entry.exerciseName}, ${l.unitKm}',
-      initial: row.distanceM == null ? null : row.distanceM! / 1000,
-      unit: l.unitKm,
-      step: 0.1,
-      max: 1000,
-      labels: _pad(l),
-    );
-    if (v == null) return;
-    await ref.read(workoutRepositoryProvider).updateSet(row.set.id, SetPatch(distanceM: v * 1000));
   }
 }

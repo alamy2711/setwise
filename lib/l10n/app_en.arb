@@ -1993,5 +1993,109 @@
         "type": "String"
       }
     }
-  }
+  },
+  "periodComparedWith": "Changes compared with {period}.",
+  "@periodComparedWith": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "statChangeSemantic": "{label}: {value}, {change} from the previous period.",
+  "@statChangeSemantic": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "consistencyHelp": "Weeks with at least one workout, over the 12 weeks up to the end of this period.",
+  "musclesHelp": "Sets per muscle. A set counts fully for the muscles an exercise mainly works and half for the ones that assist.",
+  "musclesShare": "{share} of sets",
+  "@musclesShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "mostImprovedHelp": "Change in best e1RM from the first to the last workout of this period, on the same machine.",
+  "mostImprovedNone": "Needs at least two workouts of the same exercise on the same machine in this period.",
+  "recordsEmptyHelp": "A record is a set or workout that beats everything before it on the same exercise and machine.",
+  "progressBestOn": "Best {value}, {date}",
+  "@progressBestOn": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bestSetsHelp": "The heaviest weight you've lifted for each number of reps.",
+  "progressRingSemantics": "Sets by body region: {summary}.",
+  "@progressRingSemantics": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutV2Done": "Done",
+  "workoutV2NotDone": "Not done",
+  "workoutV2NextExercise": "Next exercise",
+  "workoutV2PreviousExercise": "Previous exercise",
+  "workoutV2FinishWorkout": "Finish workout",
+  "workoutV2Position": "Exercise {index} of {count}",
+  "@workoutV2Position": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutV2SetNumber": "Set {number}",
+  "@workoutV2SetNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutV2UseLast": "Use last time, {value}",
+  "@workoutV2UseLast": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutV2Weight": "Weight",
+  "workoutV2Distance": "Distance",
+  "workoutV2BodyMap": "Muscles worked",
+  "workoutV2NewRecord": "New record",
+  "workoutV2Exercises": "Exercises",
+  "workoutV2SetsDone": "{done} of {total} sets done",
+  "@workoutV2SetsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutV2Reorder": "Drag to reorder"
 }

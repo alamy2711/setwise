@@ -76,9 +76,10 @@ void main() {
 
     await tap(tester, find.text('Start workout'));
     expect(find.text('Finish'), findsOneWidget, reason: 'the workout screen is open');
-    // Set 1 holds the target; the ledger suggests it, faint, for the empty sets below.
-    expect(find.text('60'), findsNWidgets(3));
-    expect(find.text('8'), findsNWidgets(3));
+    // Set 1 holds the target, shown as the current set's big values.
+    expect(find.text('Set 1'), findsOneWidget);
+    expect(find.text('60'), findsOneWidget);
+    expect(find.text('8'), findsOneWidget);
     final active = (await h.run(r.workouts.getActive))!;
     expect(active.title, 'Push');
     final sets = active.exercises.single.sets;

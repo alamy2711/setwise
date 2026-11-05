@@ -9,7 +9,6 @@ import 'package:setwise/core/time/clock.dart';
 import 'package:setwise/features/equipment/domain/equipment.dart';
 import 'package:setwise/features/notes/domain/note.dart';
 import 'package:setwise/features/notes/presentation/note_widgets.dart';
-import 'package:setwise/features/workout/presentation/session_exercise_card.dart';
 
 import '../../helpers/db.dart';
 import '../../helpers/pump.dart';
@@ -125,7 +124,7 @@ void main() {
     await h.dispose();
   });
 
-  testWidgets('pinned exercise and machine notes show on the workout card', (tester) async {
+  testWidgets('pinned exercise and machine notes show on the workout page', (tester) async {
     final h = await LibraryHarness.pump(tester, location: Routes.train);
     final notes = h.container.read(notesRepositoryProvider);
     final workouts = h.container.read(workoutRepositoryProvider);
@@ -144,15 +143,18 @@ void main() {
     for (var i = 0; i < 20; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.text('Seat high'), findsOneWidget);
-    expect(find.text('Left handle sticks'), findsOneWidget);
+    // The workout shows one note chip with the pin and a count; a tap lists them all.
+    expect(findSwIcon(SwIcons.pin), findsOneWidget);
+    expect(find.text('2'), findsOneWidget, reason: 'two pinned notes');
+    await tester.tap(findSwIcon(SwIcons.pin));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text('Seat high'), findsWidgets);
+    expect(find.text('Left handle sticks'), findsWidgets);
     expect(find.text('Not pinned'), findsNothing);
     expect(find.text('Other exercise'), findsNothing);
-    expect(
-      find.descendant(of: find.byType(SessionExerciseCard), matching: findSwIcon(SwIcons.pin)),
-      findsNWidgets(2),
-      reason: 'each pinned note carries the pin, like the setup note',
-    );
+    expect(findSwIcon(SwIcons.pin), findsNWidgets(3), reason: 'each pinned note carries the pin, beside the chip');
     await h.dispose();
   });
 }

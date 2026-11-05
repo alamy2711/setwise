@@ -5216,6 +5216,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Energy over the last {days} days, out of 5: {values}.'**
   String progressV2EnergySemantics(int days, String values);
+
+  /// No description provided for @periodComparedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes compared with {period}.'**
+  String periodComparedWith(String period);
+
+  /// No description provided for @statChangeSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}, {change} from the previous period.'**
+  String statChangeSemantic(String label, String value, String change);
+
+  /// No description provided for @consistencyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks with at least one workout, over the 12 weeks up to the end of this period.'**
+  String get consistencyHelp;
+
+  /// No description provided for @musclesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets per muscle. A set counts fully for the muscles an exercise mainly works and half for the ones that assist.'**
+  String get musclesHelp;
+
+  /// No description provided for @musclesShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{share} of sets'**
+  String musclesShare(String share);
+
+  /// No description provided for @mostImprovedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Change in best e1RM from the first to the last workout of this period, on the same machine.'**
+  String get mostImprovedHelp;
+
+  /// No description provided for @mostImprovedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs at least two workouts of the same exercise on the same machine in this period.'**
+  String get mostImprovedNone;
+
+  /// No description provided for @recordsEmptyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A record is a set or workout that beats everything before it on the same exercise and machine.'**
+  String get recordsEmptyHelp;
+
+  /// No description provided for @progressBestOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Best {value}, {date}'**
+  String progressBestOn(String value, String date);
+
+  /// No description provided for @bestSetsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The heaviest weight you\'ve lifted for each number of reps.'**
+  String get bestSetsHelp;
+
+  /// No description provided for @progressRingSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets by body region: {summary}.'**
+  String progressRingSemantics(String summary);
+
+  /// No description provided for @workoutV2Done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get workoutV2Done;
+
+  /// No description provided for @workoutV2NotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done'**
+  String get workoutV2NotDone;
+
+  /// No description provided for @workoutV2NextExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Next exercise'**
+  String get workoutV2NextExercise;
+
+  /// No description provided for @workoutV2PreviousExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous exercise'**
+  String get workoutV2PreviousExercise;
+
+  /// No description provided for @workoutV2FinishWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish workout'**
+  String get workoutV2FinishWorkout;
+
+  /// No description provided for @workoutV2Position.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise {index} of {count}'**
+  String workoutV2Position(int index, int count);
+
+  /// No description provided for @workoutV2SetNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {number}'**
+  String workoutV2SetNumber(String number);
+
+  /// No description provided for @workoutV2UseLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Use last time, {value}'**
+  String workoutV2UseLast(String value);
+
+  /// No description provided for @workoutV2Weight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get workoutV2Weight;
+
+  /// No description provided for @workoutV2Distance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get workoutV2Distance;
+
+  /// No description provided for @workoutV2BodyMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles worked'**
+  String get workoutV2BodyMap;
+
+  /// No description provided for @workoutV2NewRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get workoutV2NewRecord;
+
+  /// No description provided for @workoutV2Exercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get workoutV2Exercises;
+
+  /// No description provided for @workoutV2SetsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} sets done'**
+  String workoutV2SetsDone(int done, int total);
+
+  /// No description provided for @workoutV2Reorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder'**
+  String get workoutV2Reorder;
 }
 
 class _AppLocalizationsDelegate

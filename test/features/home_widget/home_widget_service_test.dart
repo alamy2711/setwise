@@ -172,7 +172,7 @@ void main() {
     gateway.tap('workout');
     await h.flush();
     expect(h.path, Routes.workout);
-    expect(find.text('Add your first exercise'), findsOneWidget);
+    expect(find.text('Add exercise'), findsOneWidget, reason: 'the empty workout');
     expect(await h.run(() => h.repo.getActive()), isNotNull);
     expect(stateOf(gateway.last), 'active');
     await h.dispose();
