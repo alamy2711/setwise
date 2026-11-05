@@ -1,12 +1,44 @@
-import 'package:flutter/widgets.dart';
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../../../core/design_system/design_system.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import '../../settings/presentation/settings_group.dart';
+import '../application/home_widget_service.dart';
 
 /// Settings → Home screen: add the Setwise widget.
 ///
-/// Phase 5 foundation stub: the feature build replaces the body. The class name and constructor
-/// are the contract with the screen that embeds it.
-class HomeWidgetSettingsGroup extends StatelessWidget {
+/// When the launcher can add widgets for an app, the row asks it to (the launcher confirms).
+/// Otherwise the row says where to find the widget instead.
+class HomeWidgetSettingsGroup extends ConsumerWidget {
   const HomeWidgetSettingsGroup({super.key});
 
   @override
-  Widget build(BuildContext context) => const SizedBox.shrink();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final sw = context.sw;
+    final canPin = ref.watch(homeWidgetPinSupportedProvider).value ?? false;
+    return SettingsGroup(
+      title: l.homeWidgetSettingsSection,
+      children: [
+        SwListRow(
+          title: l.homeWidgetAdd,
+          subtitle: canPin ? l.homeWidgetAddHelp : l.homeWidgetAddSteps,
+          trailing: canPin ? Icon(LucideIcons.plus, size: SwSize.icon, color: sw.colors.faint) : null,
+          onTap: canPin ? () => unawaited(_pin(ref)) : null,
+        ),
+      ],
+    );
+  }
+
+  Future<void> _pin(WidgetRef ref) async {
+    try {
+      await ref.read(homeWidgetGatewayProvider).requestPin();
+    } catch (e) {
+      debugPrint('Home widget: pin request failed: $e');
+    }
+  }
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home-screen widget tokens, dark. Same names as values/colors.xml. -->
+    <color name="widget_surface">#141414</color>
+    <color name="widget_ink">#F2F2F0</color>
+    <color name="widget_on_ink">#000000</color>
+    <color name="widget_muted">#B0B0AE</color>
+    <color name="widget_faint">#8E8E8C</color>
+    <color name="widget_accent">#7097FF</color>
+</resources>
