@@ -147,7 +147,8 @@ class SessionSummary {
   final List<String> exerciseNames;
   final int completedSets;
 
-  /// Sum of load_kg × reps over completed non-warm-up sets. `level` loads are excluded.
+  /// Sum of load_kg × reps over completed non-warm-up sets of weight × reps and weighted bodyweight
+  /// exercises (assistance isn't work). `level` loads are excluded.
   final double volumeKg;
 
   /// Categories trained, most sets first. Used to title untitled workouts.

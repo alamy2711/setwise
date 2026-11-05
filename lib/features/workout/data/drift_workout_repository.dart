@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
+import '../../../core/database/change_signals.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/units/load.dart';
 import '../../../core/utils/ids.dart';
@@ -212,6 +213,22 @@ class DriftWorkoutRepository implements WorkoutRepository {
         ..where((t) => t.id.equals(sessionId)))
       .write(WorkoutSessionsCompanion(updatedAt: Value(_now)));
 
+  /// Every change to a workout's exercises or sets bumps the session's `updated_at`: the cheap
+  /// change signal for history and analytics depends on it (`watchFinishedWorkoutsVersion`).
+  Future<void> _touchByEntry(String sessionExerciseId) => _db.customUpdate(
+        'UPDATE workout_sessions SET updated_at = ? '
+        'WHERE id = (SELECT session_id FROM session_exercises WHERE id = ?)',
+        variables: [Variable.withInt(_now), Variable.withString(sessionExerciseId)],
+        updates: {_db.workoutSessions},
+      );
+
+  Future<void> _touchBySet(String setId) => _db.customUpdate(
+        'UPDATE workout_sessions SET updated_at = ? WHERE id = '
+        '(SELECT se.session_id FROM session_exercises se JOIN workout_sets w ON w.session_exercise_id = se.id WHERE w.id = ?)',
+        variables: [Variable.withInt(_now), Variable.withString(setId)],
+        updates: {_db.workoutSessions},
+      );
+
   // ---------------------------------------------------------------------------------------------
   // Exercises in a session
 
@@ -275,16 +292,17 @@ class DriftWorkoutRepository implements WorkoutRepository {
       });
 
   @override
-  Future<void> changeEquipment(String sessionExerciseId, String? equipmentId) async {
-    final name = await _equipmentName(equipmentId);
-    await (_db.update(_db.sessionExercises)..where((t) => t.id.equals(sessionExerciseId))).write(
-      SessionExercisesCompanion(
-        equipmentId: Value(equipmentId),
-        equipmentNameSnapshot: Value(name),
-        updatedAt: Value(_now),
-      ),
-    );
-  }
+  Future<void> changeEquipment(String sessionExerciseId, String? equipmentId) => _db.transaction(() async {
+        final name = await _equipmentName(equipmentId);
+        await (_db.update(_db.sessionExercises)..where((t) => t.id.equals(sessionExerciseId))).write(
+          SessionExercisesCompanion(
+            equipmentId: Value(equipmentId),
+            equipmentNameSnapshot: Value(name),
+            updatedAt: Value(_now),
+          ),
+        );
+        await _touchByEntry(sessionExerciseId);
+      });
 
   @override
   Future<void> moveExercise(String sessionExerciseId, int newIndex) => _db.transaction(() async {
@@ -297,6 +315,7 @@ class DriftWorkoutRepository implements WorkoutRepository {
         );
         await (_db.update(_db.sessionExercises)..where((t) => t.id.equals(sessionExerciseId)))
             .write(SessionExercisesCompanion(sortKey: Value(key), updatedAt: Value(_now)));
+        await _touchSession(row.sessionId);
       });
 
   @override
@@ -309,6 +328,7 @@ class DriftWorkoutRepository implements WorkoutRepository {
         final snapshot = sessionExerciseFromRow(row, sets.map(setFromRow).toList());
         await (_db.delete(_db.sessionExercises)..where((t) => t.id.equals(sessionExerciseId))).go();
         await _cleanSupersetOf(row.sessionId, row.supersetKey);
+        await _touchSession(row.sessionId);
         return snapshot;
       });
 
@@ -333,6 +353,7 @@ class DriftWorkoutRepository implements WorkoutRepository {
         for (final set in s.sets) {
           await _insertSet(set);
         }
+        await _touchSession(s.sessionId);
       });
 
   /// A superset of one is no superset.
@@ -365,6 +386,7 @@ class DriftWorkoutRepository implements WorkoutRepository {
         }
         await (_db.update(_db.sessionExercises)..where((t) => t.id.isIn(ids)))
             .write(SessionExercisesCompanion(supersetKey: Value(key), updatedAt: Value(_now)));
+        await _touchSession(row.sessionId);
       });
 
   @override
@@ -373,21 +395,26 @@ class DriftWorkoutRepository implements WorkoutRepository {
         await (_db.update(_db.sessionExercises)..where((t) => t.id.equals(sessionExerciseId)))
             .write(SessionExercisesCompanion(supersetKey: const Value(null), updatedAt: Value(_now)));
         await _cleanSupersetOf(row.sessionId, row.supersetKey);
+        await _touchSession(row.sessionId);
       });
 
   @override
-  Future<void> setExerciseRest(String sessionExerciseId, int? seconds) =>
-      (_db.update(_db.sessionExercises)..where((t) => t.id.equals(sessionExerciseId)))
-          .write(SessionExercisesCompanion(restSeconds: Value(seconds), updatedAt: Value(_now)));
+  Future<void> setExerciseRest(String sessionExerciseId, int? seconds) => _db.transaction(() async {
+        await (_db.update(_db.sessionExercises)..where((t) => t.id.equals(sessionExerciseId)))
+            .write(SessionExercisesCompanion(restSeconds: Value(seconds), updatedAt: Value(_now)));
+        await _touchByEntry(sessionExerciseId);
+      });
 
   @override
-  Future<void> setExerciseNotes(String sessionExerciseId, String? notes) =>
-      (_db.update(_db.sessionExercises)..where((t) => t.id.equals(sessionExerciseId))).write(
-        SessionExercisesCompanion(
-          notes: Value(notes == null || notes.trim().isEmpty ? null : notes.trim()),
-          updatedAt: Value(_now),
-        ),
-      );
+  Future<void> setExerciseNotes(String sessionExerciseId, String? notes) => _db.transaction(() async {
+        await (_db.update(_db.sessionExercises)..where((t) => t.id.equals(sessionExerciseId))).write(
+          SessionExercisesCompanion(
+            notes: Value(notes == null || notes.trim().isEmpty ? null : notes.trim()),
+            updatedAt: Value(_now),
+          ),
+        );
+        await _touchByEntry(sessionExerciseId);
+      });
 
   @override
   Future<void> copyPrevious(String sessionExerciseId, PreviousPerformance previous) => _db.transaction(() async {
@@ -421,6 +448,7 @@ class DriftWorkoutRepository implements WorkoutRepository {
                 ));
           }
         }
+        await _touchByEntry(sessionExerciseId);
       });
 
   // ---------------------------------------------------------------------------------------------
@@ -464,6 +492,7 @@ class DriftWorkoutRepository implements WorkoutRepository {
               createdAt: now,
               updatedAt: now,
             ));
+        await _touchByEntry(sessionExerciseId);
         return id;
       });
 
@@ -492,6 +521,7 @@ class DriftWorkoutRepository implements WorkoutRepository {
               createdAt: now,
               updatedAt: now,
             ));
+        await _touchByEntry(src.sessionExerciseId);
         return id;
       });
 
@@ -513,27 +543,38 @@ class DriftWorkoutRepository implements WorkoutRepository {
   }
 
   @override
-  Future<void> updateSet(String setId, SetPatch patch) =>
-      (_db.update(_db.workoutSets)..where((t) => t.id.equals(setId))).write(_patch(patch));
+  Future<void> updateSet(String setId, SetPatch patch) => _db.transaction(() async {
+        await (_db.update(_db.workoutSets)..where((t) => t.id.equals(setId))).write(_patch(patch));
+        await _touchBySet(setId);
+      });
 
   @override
-  Future<void> completeSet(String setId, {SetPatch? patch}) =>
-      (_db.update(_db.workoutSets)..where((t) => t.id.equals(setId)))
-          .write(_patch(patch ?? const SetPatch()).copyWith(completedAt: Value(_now)));
+  Future<void> completeSet(String setId, {SetPatch? patch}) => _db.transaction(() async {
+        await (_db.update(_db.workoutSets)..where((t) => t.id.equals(setId)))
+            .write(_patch(patch ?? const SetPatch()).copyWith(completedAt: Value(_now)));
+        await _touchBySet(setId);
+      });
 
   @override
-  Future<void> uncompleteSet(String setId) => (_db.update(_db.workoutSets)..where((t) => t.id.equals(setId)))
-      .write(WorkoutSetsCompanion(completedAt: const Value(null), updatedAt: Value(_now)));
+  Future<void> uncompleteSet(String setId) => _db.transaction(() async {
+        await (_db.update(_db.workoutSets)..where((t) => t.id.equals(setId)))
+            .write(WorkoutSetsCompanion(completedAt: const Value(null), updatedAt: Value(_now)));
+        await _touchBySet(setId);
+      });
 
   @override
   Future<WorkoutSet> removeSet(String setId) => _db.transaction(() async {
         final row = await _setRow(setId);
         await (_db.delete(_db.workoutSets)..where((t) => t.id.equals(setId))).go();
+        await _touchByEntry(row.sessionExerciseId);
         return setFromRow(row);
       });
 
   @override
-  Future<void> restoreSet(WorkoutSet snapshot) => _insertSet(snapshot);
+  Future<void> restoreSet(WorkoutSet snapshot) => _db.transaction(() async {
+        await _insertSet(snapshot);
+        await _touchByEntry(snapshot.sessionExerciseId);
+      });
 
   // ---------------------------------------------------------------------------------------------
   // Previous performance
@@ -613,7 +654,8 @@ class DriftWorkoutRepository implements WorkoutRepository {
          WHERE se.session_id = s.id AND w.completed_at IS NOT NULL) AS done_sets,
       (SELECT COALESCE(SUM(w.load_kg * w.reps), 0) FROM workout_sets w
          JOIN session_exercises se ON se.id = w.session_exercise_id
-         WHERE se.session_id = s.id AND w.completed_at IS NOT NULL AND w.set_type != 'warmup') AS volume,
+         WHERE se.session_id = s.id AND w.completed_at IS NOT NULL AND w.set_type != 'warmup'
+           AND se.tracking_type_snapshot IN ('weight_reps', 'weighted_bodyweight')) AS volume,
       ($_categoriesSql) AS categories
     FROM workout_sessions s
   ''';
@@ -659,23 +701,23 @@ class DriftWorkoutRepository implements WorkoutRepository {
     );
   }
 
+  /// Re-queried only when finished workouts change, not on every set ticked in the workout in
+  /// progress: with years of history the summary query is the most expensive one in the app.
   @override
-  Stream<List<SessionSummary>> watchHistory() => _db
-      .customSelect(
-        "$_summarySql WHERE s.status = 'finished' AND s.deleted_at IS NULL ORDER BY s.started_at DESC",
-        readsFrom: {_db.workoutSessions, _db.sessionExercises, _db.workoutSets},
-      )
-      .watch()
-      .map((rows) => rows.map(_summary).toList());
+  Stream<List<SessionSummary>> watchHistory() => watchFinishedWorkoutsVersion(_db).asyncMap(
+        (_) async => (await _db
+                .customSelect("$_summarySql WHERE s.status = 'finished' AND s.deleted_at IS NULL ORDER BY s.started_at DESC")
+                .get())
+            .map(_summary)
+            .toList(),
+      );
 
   @override
-  Stream<List<SessionSummary>> watchTrash() => _db
-      .customSelect(
-        '$_summarySql WHERE s.deleted_at IS NOT NULL ORDER BY s.deleted_at DESC',
-        readsFrom: {_db.workoutSessions, _db.sessionExercises, _db.workoutSets},
-      )
-      .watch()
-      .map((rows) => rows.map(_summary).toList());
+  Stream<List<SessionSummary>> watchTrash() => watchFinishedWorkoutsVersion(_db).asyncMap(
+        (_) async => (await _db.customSelect('$_summarySql WHERE s.deleted_at IS NOT NULL ORDER BY s.deleted_at DESC').get())
+            .map(_summary)
+            .toList(),
+      );
 
   /// Trashing an active workout ends it first, so restoring it never collides with a newer one.
   Future<void> _trash(String id) async {

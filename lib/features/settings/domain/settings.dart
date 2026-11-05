@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' show ThemeMode;
 
 import '../../../core/units/load.dart';
+import '../../progress/domain/e1rm.dart';
 
 /// User preferences, stored in the database (D9) so they are part of every backup.
 class Settings {
@@ -13,6 +14,7 @@ class Settings {
     this.restNotify = false,
     this.themeMode = ThemeMode.system,
     this.keepScreenOn = false,
+    this.e1rmFormula = E1rmFormula.epley,
   });
 
   final LoadUnit defaultUnit;
@@ -23,6 +25,9 @@ class Settings {
   final bool restNotify;
   final ThemeMode themeMode;
   final bool keepScreenOn;
+
+  /// How estimated one-rep maxes are calculated everywhere in Progress.
+  final E1rmFormula e1rmFormula;
 
   /// The +/− step for [unit] when the equipment doesn't set its own.
   double incrementFor(LoadUnit unit) => switch (unit) {
@@ -55,6 +60,7 @@ class Settings {
         orElse: () => d.themeMode,
       ),
       keepScreenOn: read(SettingsKeys.keepScreenOn, d.keepScreenOn),
+      e1rmFormula: E1rmFormula.fromDb(m[SettingsKeys.e1rmFormula]),
     );
   }
 }
@@ -68,6 +74,7 @@ abstract final class SettingsKeys {
   static const restNotify = 'rest.notify';
   static const themeMode = 'theme.mode';
   static const keepScreenOn = 'workout.keepScreenOn';
+  static const e1rmFormula = 'progress.e1rmFormula';
 }
 
 abstract interface class SettingsRepository {

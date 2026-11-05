@@ -8,6 +8,8 @@ import '../features/exercises/data/drift_exercise_repository.dart';
 import '../features/exercises/domain/exercise_repository.dart';
 import '../features/organization/data/drift_organization_repository.dart';
 import '../features/organization/domain/organization.dart';
+import '../features/progress/data/drift_analytics_repository.dart';
+import '../features/progress/domain/analytics.dart';
 import '../features/settings/data/drift_settings_repository.dart';
 import '../features/settings/domain/settings.dart';
 import '../features/workout/data/drift_workout_repository.dart';
@@ -29,6 +31,10 @@ final equipmentRepositoryProvider = Provider<EquipmentRepository>(
 /// Typed as the Drift class because the workout flow also needs `lastUsedEquipment`.
 final workoutRepositoryProvider = Provider<DriftWorkoutRepository>(
   (ref) => DriftWorkoutRepository(ref.watch(appDatabaseProvider), ref.watch(clockProvider)),
+);
+
+final analyticsRepositoryProvider = Provider<AnalyticsRepository>(
+  (ref) => DriftAnalyticsRepository(ref.watch(appDatabaseProvider)),
 );
 
 final settingsRepositoryProvider = Provider<SettingsRepository>(
