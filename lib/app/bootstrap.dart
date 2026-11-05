@@ -5,12 +5,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/database/app_database.dart';
+import '../core/database/connection.dart';
+import '../core/database/database_providers.dart';
+import '../core/database/seed/dataset_seeder.dart';
+import '../features/workout/data/drift_workout_repository.dart';
+import '../core/time/clock.dart';
 import 'app.dart';
 
-/// Starts the app: framework bindings, error handling, system UI, then the root widget.
+/// Starts the app: framework bindings, error handling, the database, then the root widget.
 ///
-/// Phase 2 adds opening the database, running migrations and seeding the exercise dataset here,
-/// before the first frame, so screens never see a half-initialised store.
+/// The database is opened, migrated (with a safety copy first) and seeded before the first frame,
+/// so screens never see a half-initialised store. The splash screen covers this.
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -25,5 +31,25 @@ Future<void> bootstrap() async {
 
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
-  runApp(const ProviderScope(child: SetwiseApp()));
+  final location = await DatabaseLocation.resolve();
+  final db = await openAppDatabase(location);
+
+  runApp(
+    ProviderScope(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(db),
+        databaseLocationProvider.overrideWithValue(location),
+      ],
+      child: const SetwiseApp(),
+    ),
+  );
+}
+
+/// Opens the database file, migrating and seeding as needed, and empties expired trash.
+Future<AppDatabase> openAppDatabase(DatabaseLocation location) async {
+  await copyAsideBeforeMigration(location);
+  final db = AppDatabase(openDatabaseFile(location.file));
+  await DatasetSeeder(db).seedIfNeeded(await DatasetSeeder.loadBundled(rootBundle));
+  await DriftWorkoutRepository(db, const SystemClock()).purgeTrash();
+  return db;
 }

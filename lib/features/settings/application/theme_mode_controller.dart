@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Light, dark or follow the system. In memory for now; Phase 2 persists it in `app_settings`.
-class ThemeModeController extends Notifier<ThemeMode> {
-  @override
-  ThemeMode build() => ThemeMode.system;
+import '../../../app/providers.dart';
 
-  void set(ThemeMode mode) => state = mode;
-}
-
-final themeModeProvider = NotifierProvider<ThemeModeController, ThemeMode>(ThemeModeController.new);
+/// Light, dark or follow the system, persisted in `app_settings`.
+final themeModeProvider = Provider<ThemeMode>(
+  (ref) => ref.watch(settingsProvider).value?.themeMode ?? ThemeMode.system,
+);

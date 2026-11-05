@@ -5,7 +5,9 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/design_system/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../app/providers.dart';
 import '../../settings/application/theme_mode_controller.dart';
+import '../../settings/domain/settings.dart';
 
 /// Debug-only catalog of every design-system component, in the active theme.
 /// Values shown here are fixtures; nothing is saved.
@@ -87,7 +89,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
               child: SwSegmented<ThemeMode>(
                 segments: const [(ThemeMode.system, 'System'), (ThemeMode.light, 'Light'), (ThemeMode.dark, 'Dark')],
                 value: mode,
-                onChanged: ref.read(themeModeProvider.notifier).set,
+                onChanged: (m) => ref.read(settingsRepositoryProvider).set(SettingsKeys.themeMode, m.name),
               ),
             ),
           ),
