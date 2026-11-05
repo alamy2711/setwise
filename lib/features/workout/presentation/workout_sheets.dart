@@ -226,13 +226,40 @@ Future<String?> editTextSheet(
   String? initial,
   String? helper,
   int maxLines = 4,
-}) {
-  final controller = TextEditingController(text: initial ?? '');
-  final l = AppLocalizations.of(context);
-  return showSwSheet<String>(
-    context: context,
-    title: title,
-    builder: (context) => Padding(
+}) =>
+    showSwSheet<String>(
+      context: context,
+      title: title,
+      builder: (_) => _EditTextSheet(label: label, initial: initial, helper: helper, maxLines: maxLines),
+    );
+
+/// The sheet's State owns the controller, so it is disposed only when the sheet has left the tree,
+/// not when the sheet's future completes while it is still animating out.
+class _EditTextSheet extends StatefulWidget {
+  const _EditTextSheet({required this.label, required this.maxLines, this.initial, this.helper});
+
+  final String label;
+  final String? initial;
+  final String? helper;
+  final int maxLines;
+
+  @override
+  State<_EditTextSheet> createState() => _EditTextSheetState();
+}
+
+class _EditTextSheetState extends State<_EditTextSheet> {
+  late final _controller = TextEditingController(text: widget.initial ?? '');
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Padding(
       padding: EdgeInsets.fromLTRB(
         SwSpace.gutter,
         SwSpace.sm,
@@ -244,19 +271,19 @@ Future<String?> editTextSheet(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SwTextField(
-            label: label,
-            controller: controller,
-            helper: helper,
+            label: widget.label,
+            controller: _controller,
+            helper: widget.helper,
             autofocus: true,
-            maxLines: maxLines,
+            maxLines: widget.maxLines,
             textCapitalization: TextCapitalization.sentences,
           ),
           const SizedBox(height: SwSpace.lg),
-          SwButton(label: l.actionSave, expand: true, onPressed: () => Navigator.of(context).pop(controller.text)),
+          SwButton(label: l.actionSave, expand: true, onPressed: () => Navigator.of(context).pop(_controller.text)),
         ],
       ),
-    ),
-  ).whenComplete(controller.dispose);
+    );
+  }
 }
 
 // -------------------------------------------------------------------------------------------------

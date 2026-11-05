@@ -37,7 +37,8 @@ class DriftRecoveryRepository implements RecoveryRepository {
   }
 
   Stream<List<DailyCheckin>> _watch(String where, List<Variable> args) => _db
-      .customSelect('SELECT 1', readsFrom: {_db.dailyCheckins, _db.sorenessEntries})
+      // Its own SQL text: Drift shares streams by SQL and variables, ignoring readsFrom.
+      .customSelect('SELECT 1 AS recovery_tables', readsFrom: {_db.dailyCheckins, _db.sorenessEntries})
       .watch()
       .asyncMap((_) => _read(where, args));
 

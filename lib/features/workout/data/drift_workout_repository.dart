@@ -85,8 +85,11 @@ class DriftWorkoutRepository implements WorkoutRepository {
 
   /// Re-reads on any change to the three workout tables. A session is small, and this keeps every
   /// derived view consistent with what is on disk (D7).
+  ///
+  /// Drift shares one stream per SQL text and variables, whatever `readsFrom` says, so every
+  /// table-trigger watcher in the app needs its own SQL text.
   Stream<T> _watchWorkoutTables<T>(Future<T> Function() read) => _db
-      .customSelect('SELECT 1', readsFrom: {_db.workoutSessions, _db.sessionExercises, _db.workoutSets})
+      .customSelect('SELECT 1 AS workout_tables', readsFrom: {_db.workoutSessions, _db.sessionExercises, _db.workoutSets})
       .watch()
       .asyncMap((_) => read());
 

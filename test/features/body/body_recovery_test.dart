@@ -10,6 +10,8 @@ import 'package:setwise/features/body/data/photo_store.dart';
 import 'package:setwise/features/body/domain/body.dart';
 import 'package:setwise/features/recovery/data/drift_recovery_repository.dart';
 import 'package:setwise/features/recovery/domain/recovery.dart';
+import 'package:setwise/features/workout/data/drift_workout_repository.dart';
+import 'package:setwise/features/workout/domain/workout.dart';
 
 import '../../helpers/db.dart';
 
@@ -180,6 +182,24 @@ void main() {
       final range = await recovery.watchRange(from: '2026-02-28', to: '2026-03-01').first;
       expect(range.map((c) => c.day), ['2026-03-01', '2026-02-28']);
       expect((await recovery.watchRange().first), hasLength(4));
+    });
+
+    test('check-in and workout watchers each follow their own tables', () async {
+      // Drift shares streams with the same SQL text; both used to be a bare SELECT 1.
+      final workouts = DriftWorkoutRepository(db, clock);
+      final active = <WorkoutSession?>[];
+      final days = <DailyCheckin?>[];
+      final a = workouts.watchActive().listen(active.add);
+      final b = recovery.watchDay(dayKey(clock.now())).listen(days.add);
+      await pumpEventQueue();
+      await recovery.save(DailyCheckin(day: dayKey(clock.now()), energy: 4));
+      await pumpEventQueue();
+      expect(days.last?.energy, 4);
+      await workouts.startSession();
+      await pumpEventQueue();
+      expect(active.last, isNotNull);
+      await a.cancel();
+      await b.cancel();
     });
 
     test('day keys follow the local calendar', () {
