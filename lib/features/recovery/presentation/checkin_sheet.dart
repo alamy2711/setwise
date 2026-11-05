@@ -2,17 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/providers.dart';
+import '../../../core/design_system/components/home_components.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/l10n/labels.dart';
 import '../../../core/time/clock.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../body/presentation/measurement_sheet.dart' show swPadLabels;
 import '../../exercises/application/exercise_providers.dart';
 import '../../exercises/domain/exercise.dart';
-import '../../progress/presentation/overview_view.dart' show regionLabel;
 import '../../workout/presentation/workout_format.dart';
 import '../domain/recovery.dart';
+import 'energy_faces.dart';
 import 'recovery_format.dart';
+import 'soreness_map.dart';
 
 /// Opens the check-in for [day] (a day key), starting from [existing] when there is one. Saving a
 /// check-in with nothing in it removes the day.
@@ -40,7 +41,12 @@ class _CheckinSheet extends ConsumerStatefulWidget {
 class _CheckinSheetState extends ConsumerState<_CheckinSheet> {
   late DailyCheckin _draft = widget.existing ?? DailyCheckin(day: widget.day);
   late final TextEditingController _note = TextEditingController(text: widget.existing?.note ?? '');
+  late bool _noteOpen = (widget.existing?.note ?? '').isNotEmpty;
   bool _saving = false;
+
+  static const _sleepStep = Duration(minutes: 15);
+  static const _sleepMax = Duration(hours: 16);
+  static const _sleepStart = Duration(hours: 7);
 
   @override
   void dispose() {
@@ -48,21 +54,11 @@ class _CheckinSheetState extends ConsumerState<_CheckinSheet> {
     super.dispose();
   }
 
-  Future<void> _editSleep(AppLocalizations l) async {
-    final sleep = _draft.sleep;
-    final hours = await showSwNumberPad(
-      context: context,
-      title: l.checkinSleepPadTitle,
-      initial: sleep == null ? null : sleep.inMinutes / 60,
-      unit: l.checkinHoursUnit,
-      step: 0.25,
-      max: 24,
-      labels: swPadLabels(l),
-    );
-    if (hours == null || !mounted) return;
-    setState(() => _draft = hours <= 0
-        ? _draft.copyWith(clearSleep: true)
-        : _draft.copyWith(sleep: Duration(minutes: (hours * 60).round())));
+  void _stepSleep(int direction) {
+    final current = _draft.sleep;
+    var next = current == null ? _sleepStart : current + _sleepStep * direction;
+    if (next > _sleepMax) next = _sleepMax;
+    setState(() => _draft = next <= Duration.zero ? _draft.copyWith(clearSleep: true) : _draft.copyWith(sleep: next));
   }
 
   void _setEnergy(int e) =>
@@ -101,94 +97,103 @@ class _CheckinSheetState extends ConsumerState<_CheckinSheet> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
+    final c = sw.colors;
     final taxonomy = ref.watch(exerciseTaxonomyProvider).value;
     final d = _draft;
 
-    return ListView(
-      padding: EdgeInsets.fromLTRB(0, 0, 0, SwSpace.lg + MediaQuery.paddingOf(context).bottom),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SwListRow(
-          title: l.checkinSleep,
-          trailing: Text(
-            d.sleep == null ? l.bodyNoValue : formatSleep(d.sleep!),
-            style: sw.text.numberM.copyWith(color: d.sleep == null ? sw.colors.faint : sw.colors.ink),
-          ),
-          onTap: () => _editSleep(l),
-        ),
-        const SwDivider(),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.md, SwSpace.gutter, SwSpace.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.xs, SwSpace.gutter, SwSpace.lg),
             children: [
-              Text(l.checkinEnergy, style: sw.text.subheading),
-              const SizedBox(height: SwSpace.sm),
               Row(
                 children: [
-                  for (var e = 1; e <= 5; e++) ...[
-                    if (e > 1) const SizedBox(width: SwSpace.sm),
-                    Expanded(child: _EnergyOption(value: e, selected: d.energy == e, onTap: () => _setEnergy(e))),
-                  ],
+                  HomeIconBadge(icon: HomeIcons.moon, size: 40, color: d.sleep == null ? c.muted : c.accent),
+                  const SizedBox(width: SwSpace.md),
+                  Expanded(child: Text(l.checkinSleep, style: sw.text.subheading)),
+                  HomeStepper(
+                    value: d.sleep == null ? '–' : formatSleep(d.sleep!),
+                    unit: d.sleep == null ? null : l.checkinHoursUnit,
+                    ghost: d.sleep == null,
+                    large: true,
+                    label: l.checkinSleep,
+                    decreaseLabel: l.homeV2SleepLess,
+                    increaseLabel: l.homeV2SleepMore,
+                    canDecrease: d.sleep != null,
+                    canIncrease: d.sleep == null || d.sleep! < _sleepMax,
+                    onStep: _stepSleep,
+                    valueWidth: 92,
+                  ),
                 ],
               ),
-              const SizedBox(height: SwSpace.xs),
-              ExcludeSemantics(
-                child: Text(
-                  d.energy == null ? l.checkinEnergyHelp : '${d.energy}/5 · ${energyLabel(d.energy!, l)}',
-                  style: sw.text.caption.copyWith(color: sw.colors.muted),
+              const SizedBox(height: SwSpace.lg),
+              EnergyFaces(value: d.energy, onSelect: _setEnergy),
+              const SizedBox(height: SwSpace.lg),
+              if (taxonomy != null) ..._soreness(context, taxonomy, d),
+              const SizedBox(height: SwSpace.md),
+              Container(
+                decoration: BoxDecoration(color: c.raised, borderRadius: SwRadius.mdAll),
+                child: SwSwitchRow(
+                  title: l.checkinRestDay,
+                  value: d.isRestDay,
+                  onChanged: (v) => setState(() => _draft = _draft.copyWith(isRestDay: v)),
                 ),
               ),
-            ],
-          ),
-        ),
-        const SwDivider(),
-        SwSwitchRow(
-          title: l.checkinRestDay,
-          subtitle: l.checkinRestDayHelp,
-          value: d.isRestDay,
-          onChanged: (v) => setState(() => _draft = _draft.copyWith(isRestDay: v)),
-        ),
-        const SwDivider(),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.md, SwSpace.gutter, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(l.checkinSoreness, style: sw.text.subheading),
-              const SizedBox(height: SwSpace.xxs),
-              Text(l.checkinSorenessHelp, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-              if (taxonomy != null) ..._muscles(context, taxonomy, d),
+              const SizedBox(height: SwSpace.md),
+              if (_noteOpen)
+                SwTextField(label: l.checkinNote, controller: _note, maxLines: 3, autofocus: _note.text.isEmpty)
+              else
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: SwButton(
+                    label: l.checkinNote,
+                    icon: SwIcons.plus,
+                    variant: SwButtonVariant.ghost,
+                    size: SwButtonSize.compact,
+                    onPressed: () => setState(() => _noteOpen = true),
+                  ),
+                ),
             ],
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.lg, SwSpace.gutter, 0),
-          child: SwTextField(label: l.checkinNote, hint: l.bodyNoteHint, controller: _note, maxLines: 3),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.lg, SwSpace.gutter, 0),
-          child: SwButton(label: l.actionSave, expand: true, loading: _saving, onPressed: _saving ? null : _save),
+          padding: EdgeInsets.fromLTRB(
+            SwSpace.gutter,
+            SwSpace.sm,
+            SwSpace.gutter,
+            SwSpace.lg + MediaQuery.paddingOf(context).bottom,
+          ),
+          child: HomeActionButton(label: l.actionSave, icon: SwIcons.check, onPressed: _saving ? null : _save),
         ),
       ],
     );
   }
 
-  List<Widget> _muscles(BuildContext context, ExerciseTaxonomy taxonomy, DailyCheckin d) {
+  List<Widget> _soreness(BuildContext context, ExerciseTaxonomy taxonomy, DailyCheckin d) {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
-    final byRegion = <String, List<MuscleGroup>>{};
-    for (final m in taxonomy.muscles) {
-      byRegion.putIfAbsent(m.region, () => []).add(m);
-    }
+    final drawn = {...?BodyArt.loaded?.front.muscles, ...?BodyArt.loaded?.back.muscles};
+    // Sore muscles, and any the figure can't show (all of them until it has loaded), so each stays
+    // one tap away.
+    final chips = [
+      for (final m in taxonomy.muscles)
+        if (d.soreness[m.id] != null || drawn.isEmpty || !drawn.contains(m.id)) m,
+    ];
     return [
-      for (final MapEntry(key: region, value: muscles) in byRegion.entries) ...[
-        const SizedBox(height: SwSpace.md),
-        Semantics(
-            header: true, child: Text(regionLabel(region, l), style: sw.text.label.copyWith(color: sw.colors.muted))),
+      Container(
+        height: 280,
+        padding: const EdgeInsets.symmetric(vertical: SwSpace.md),
+        decoration: BoxDecoration(color: sw.colors.raised, borderRadius: SwRadius.lgAll),
+        child: SorenessMap(soreness: d.soreness, taxonomy: taxonomy, onTapMuscle: _cycle),
+      ),
+      if (chips.isNotEmpty) ...[
+        const SizedBox(height: SwSpace.xs),
         Wrap(
           spacing: SwSpace.sm,
           children: [
-            for (final m in muscles)
+            for (final m in chips)
               SwChip(
                 label: d.soreness[m.id] == null ? m.name : l.checkinMuscleLevel(m.name, d.soreness[m.id]!.label(l)),
                 selected: d.soreness[m.id] != null,
@@ -198,34 +203,5 @@ class _CheckinSheetState extends ConsumerState<_CheckinSheet> {
         ),
       ],
     ];
-  }
-}
-
-/// One of five energy ratings: the number, with its word read out to screen readers.
-class _EnergyOption extends StatelessWidget {
-  const _EnergyOption({required this.value, required this.selected, required this.onTap});
-
-  final int value;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final c = context.sw.colors;
-    return SwPressable(
-      onTap: onTap,
-      haptic: SwHaptic.selection,
-      selected: selected,
-      borderRadius: SwRadius.mdAll,
-      semanticLabel: l.checkinEnergySemantics(value, energyLabel(value, l)),
-      child: AnimatedContainer(
-        duration: SwMotion.duration(context, SwMotion.fast),
-        height: SwSize.touch,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(color: selected ? c.primary : c.raised, borderRadius: SwRadius.mdAll),
-        child: Text('$value', style: context.sw.text.numberM.copyWith(color: selected ? c.onPrimary : c.ink)),
-      ),
-    );
   }
 }

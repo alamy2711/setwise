@@ -46,12 +46,7 @@ class TrashScreen extends ConsumerWidget {
                     ),
                   ]
                 : [
-                    SliverToBoxAdapter(
-                      child: SwGutter(
-                        bottom: SwSpace.md,
-                        child: Text(l.trashEmptyMessage, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-                      ),
-                    ),
+                    const SliverToBoxAdapter(child: SizedBox(height: SwSpace.md)),
                     SliverList.builder(
                       itemCount: sessions.length,
                       itemBuilder: (context, i) => SwGutter(
@@ -61,9 +56,13 @@ class TrashScreen extends ConsumerWidget {
                           child: SessionSummaryRow(
                             summary: sessions[i],
                             onTap: () => _actions(context, ref, sessions[i]),
-                            trailing: Text(
-                              l.trashDaysLeft(_daysLeft(sessions[i], now)),
-                              style: sw.text.caption.copyWith(color: sw.colors.faint),
+                            trailing: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: SwSpace.sm, vertical: SwSpace.xs),
+                              decoration: BoxDecoration(color: sw.colors.raised, borderRadius: SwRadius.fullAll),
+                              child: Text(
+                                l.trashDaysLeft(_daysLeft(sessions[i], now)),
+                                style: sw.text.caption.copyWith(color: sw.colors.muted),
+                              ),
                             ),
                           ),
                         ),

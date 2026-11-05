@@ -34,6 +34,14 @@ class _NotebookScreenState extends ConsumerState<NotebookScreen> {
         _Filter.workouts => l.noteFilterWorkouts,
       };
 
+  SwIconData? _icon(_Filter f) => switch (f) {
+        _Filter.all => null,
+        _Filter.general => SwIcons.stickyNote,
+        _Filter.exercises => SwIcons.dumbbell,
+        _Filter.machines => SwIcons.weightStack,
+        _Filter.workouts => SwIcons.calendarDays,
+      };
+
   NoteKind? get _kind => switch (_filter) {
         _Filter.general => NoteKind.general,
         _Filter.exercises => NoteKind.exercise,
@@ -58,17 +66,18 @@ class _NotebookScreenState extends ConsumerState<NotebookScreen> {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.only(top: SwSpace.sm, bottom: SwSpace.xs),
-              child: SizedBox(
-                height: SwSize.touch,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: SwSpace.gutter),
+              // Five chips: built all at once, so none drops out of the tree while scrolled away.
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: SwSpace.gutter),
+                child: Row(
                   children: [
                     for (final f in _Filter.values)
                       Padding(
                         padding: const EdgeInsets.only(right: SwSpace.sm),
                         child: SwChip(
                           label: _label(l, f),
+                          icon: _icon(f),
                           selected: _filter == f,
                           onChanged: (_) => setState(() => _filter = f),
                         ),
@@ -101,11 +110,11 @@ class _NotebookScreenState extends ConsumerState<NotebookScreen> {
           ];
         }
         return [
-          _CardSliver(
-            child: SliverList.separated(
-              itemCount: list.length,
-              separatorBuilder: (_, _) => const SwDivider(),
-              itemBuilder: (context, i) => NoteRow(
+          SliverList.builder(
+            itemCount: list.length,
+            itemBuilder: (context, i) => _NoteCard(
+              pinned: list[i].pinned,
+              child: NoteRow(
                 body: list[i].body,
                 meta: noteMeta(list[i], now, l),
                 pinned: list[i].pinned,
@@ -128,20 +137,19 @@ class _NotebookScreenState extends ConsumerState<NotebookScreen> {
       data: (list) => list.isEmpty
           ? [_empty(l.noteWorkoutsEmpty, l.noteOpenHistory, () => context.go(Routes.history))]
           : [
-              _CardSliver(
-                child: SliverList.separated(
-                  itemCount: list.length,
-                  separatorBuilder: (_, _) => const SwDivider(),
-                  itemBuilder: (context, i) {
-                    final s = list[i];
-                    return NoteRow(
+              SliverList.builder(
+                itemCount: list.length,
+                itemBuilder: (context, i) {
+                  final s = list[i];
+                  return _NoteCard(
+                    child: NoteRow(
                       title: sessionTitle(s.title, s.categoryIds, taxonomy, l),
                       body: s.notes,
                       meta: formatShortDate(sessionLocalStart(s.startedAt, s.utcOffsetMinutes), now, l),
                       onTap: () => context.push<void>(Routes.sessionPath(s.sessionId)),
-                    );
-                  },
-                ),
+                    ),
+                  );
+                },
               ),
             ],
     );
@@ -168,18 +176,22 @@ class _NotebookScreenState extends ConsumerState<NotebookScreen> {
       );
 }
 
-/// A run of rows on one surface, inset to the gutter, built lazily.
-class _CardSliver extends StatelessWidget {
-  const _CardSliver({required this.child});
+/// One note on its own card. Pinned notes sit on the accent's soft tint.
+class _NoteCard extends StatelessWidget {
+  const _NoteCard({required this.child, this.pinned = false});
 
   final Widget child;
+  final bool pinned;
 
   @override
-  Widget build(BuildContext context) => SliverPadding(
-        padding: const EdgeInsets.symmetric(horizontal: SwSpace.gutter),
-        sliver: DecoratedSliver(
-          decoration: BoxDecoration(color: context.sw.colors.surface, borderRadius: SwRadius.lgAll),
-          sliver: SliverPadding(padding: const EdgeInsets.symmetric(vertical: SwSpace.xs), sliver: child),
-        ),
-      );
+  Widget build(BuildContext context) {
+    final c = context.sw.colors;
+    return SwGutter(
+      bottom: SwSpace.sm,
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: pinned ? c.accentSoft : c.surface, borderRadius: SwRadius.lgAll),
+        child: child,
+      ),
+    );
+  }
 }

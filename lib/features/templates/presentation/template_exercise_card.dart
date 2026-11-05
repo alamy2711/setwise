@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/providers.dart';
+import '../../../core/design_system/components/home_components.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/l10n/labels.dart';
 import '../../../core/units/load.dart';
 import '../../../core/units/number_format.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../equipment/application/equipment_providers.dart';
+import '../../exercises/presentation/exercise_thumb.dart';
 import '../../settings/domain/settings.dart';
+import '../../train/application/glance_providers.dart';
 import '../../workout/domain/workout.dart';
 import '../../workout/presentation/workout_format.dart';
 import '../../workout/presentation/workout_sheets.dart';
@@ -16,13 +19,16 @@ import '../application/template_providers.dart';
 import '../domain/template.dart';
 import 'template_sheets.dart';
 
-/// Widths of the target columns. They match the workout ledger's, so a started workout lines up.
-const double _badgeWidth = 32;
-const double _loadWidth = 92;
-const double _repsWidth = 68;
+/// The set badge, the room after it, and the width of a target's number.
+const double _badgeWidth = 28;
+const double _badgeGap = 12;
+const double _valueWidth = 48;
 
-/// One exercise of a template: name, machine, notes, rest and its planned sets with targets.
-/// Every change is written at once; the card re-renders from the template stream.
+typedef _Target = ({String field, String? text, VoidCallback onTap, ValueChanged<int> onStep});
+
+/// One exercise of a template: its picture and name, machine, rest and notes, and its planned sets
+/// with a stepper per target. Every change is written at once; the card re-renders from the
+/// template stream.
 class TemplateExerciseCard extends ConsumerWidget {
   const TemplateExerciseCard({super.key, required this.template, required this.entry, required this.index});
 
@@ -36,154 +42,160 @@ class TemplateExerciseCard extends ConsumerWidget {
     final sw = context.sw;
     final settings = ref.watch(settingsProvider).value ?? const Settings();
     final equipment = entry.equipmentId == null ? null : ref.watch(equipmentItemProvider(entry.equipmentId!)).value;
+    final exercise = ref.watch(exercisesByIdProvider)[entry.exerciseId];
     final unit = equipment?.loadUnit ?? settings.defaultUnit;
     final step = equipment?.increment ?? settings.incrementFor(unit);
     final cols = ledgerColumns(entry.trackingType);
 
     var working = 0;
+    TemplateSet? before;
+    final rows = <Widget>[];
+    for (final s in entry.sets) {
+      final badge = switch (s.setType) {
+        SetType.warmup => l.setBadgeWarmup,
+        SetType.drop => l.setBadgeDrop,
+        SetType.failure => l.setBadgeFailure,
+        SetType.backoff => l.setBadgeBackoff,
+        SetType.working => '${++working}',
+      };
+      final prev = before;
+      rows.add(_SetRow(
+        key: ValueKey(s.id),
+        set: s,
+        badge: badge,
+        showLoad: cols.showLoad,
+        first: cols.firstIsDistance
+            ? (
+                field: l.unitKm,
+                text: s.targetDistanceM == null ? null : formatKm(s.targetDistanceM!),
+                onTap: () => _editDistance(context, ref, s),
+                onStep: (d) => _stepDistance(ref, s, prev, d),
+              )
+            : (
+                field: unit.label(l),
+                text: _loadText(s.targetLoad, unit, l),
+                onTap: () => _editLoad(context, ref, s, unit, step),
+                onStep: (d) => _stepLoad(context, ref, s, prev, unit, step, d),
+              ),
+        second: cols.secondIsTime
+            ? (
+                field: l.timeLabel,
+                text: s.targetDuration == null ? null : formatClock(s.targetDuration!),
+                onTap: () => _editTime(context, ref, s),
+                onStep: (d) => _stepTime(ref, s, prev, d),
+              )
+            : (
+                field: l.repsLabel,
+                text: s.targetReps?.toString(),
+                onTap: () => _editReps(context, ref, s),
+                onStep: (d) => _stepReps(ref, s, prev, d),
+              ),
+        onTapBadge: () => _setMenu(context, ref, s.id, badge),
+      ));
+      before = s;
+    }
+
     return SwCard(
-      padding: const EdgeInsets.fromLTRB(SwSpace.sm, SwSpace.md, SwSpace.sm, SwSpace.sm),
+      padding: const EdgeInsets.fromLTRB(SwSpace.sm, SwSpace.sm, SwSpace.sm, SwSpace.xs),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(left: SwSpace.sm),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(entry.exerciseName, style: sw.text.subheading),
-                      if (entry.exerciseArchived)
-                        Text(l.exerciseArchived, style: sw.text.caption.copyWith(color: sw.colors.faint)),
-                      Semantics(
-                        button: true,
-                        label: '${l.templateMachine}: ${entry.equipmentName ?? l.noMachine}',
-                        excludeSemantics: true,
-                        child: GestureDetector(
+          Row(
+            children: [
+              if (exercise != null) ...[ExerciseThumb(exercise: exercise, size: 52), const SizedBox(width: SwSpace.md)],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(entry.exerciseName, style: sw.text.subheading.copyWith(fontWeight: FontWeight.w700)),
+                    if (entry.exerciseArchived)
+                      Text(l.exerciseArchived, style: sw.text.caption.copyWith(color: sw.colors.faint)),
+                    Wrap(
+                      spacing: SwSpace.xs,
+                      children: [
+                        _Chip(
+                          icon: SwIcons.forEquipmentKind(exercise?.equipmentKindId),
+                          text: entry.equipmentName ?? l.noMachine,
+                          semanticLabel: '${l.templateMachine}: ${entry.equipmentName ?? l.noMachine}',
+                          trailing: SwIcons.chevronDown,
                           onTap: () => _pickMachine(context, ref),
-                          behavior: HitTestBehavior.opaque,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(minHeight: SwSize.touch - SwSpace.sm),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Flexible(
-                                  child: Text(
-                                    entry.equipmentName ?? l.noMachine,
-                                    style: sw.text.caption.copyWith(color: sw.colors.muted),
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                const SizedBox(width: SwSpace.xxs),
-                                SwIcon(SwIcons.chevronDown, size: 14, color: sw.colors.muted),
-                              ],
-                            ),
-                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                        if (entry.restSeconds != null)
+                          _Chip(
+                            icon: SwIcons.timer,
+                            text: formatClock(Duration(seconds: entry.restSeconds!)),
+                            semanticLabel: l.templateRestLine(formatClock(Duration(seconds: entry.restSeconds!))),
+                          ),
+                      ],
+                    ),
+                  ],
                 ),
-                SwIconButton(
-                  icon: SwIcons.ellipsis,
-                  semanticLabel: l.exerciseOptions,
-                  onPressed: () => _menu(context, ref, settings),
-                ),
-              ],
-            ),
+              ),
+              SwIconButton(
+                icon: SwIcons.ellipsis,
+                semanticLabel: l.exerciseOptions,
+                color: sw.colors.muted,
+                onPressed: () => _menu(context, ref, settings),
+              ),
+            ],
           ),
-          for (final (icon, text) in [
-            if (entry.restSeconds != null)
-              (SwIcons.timer, l.templateRestLine(formatClock(Duration(seconds: entry.restSeconds!)))),
-            if (entry.notes != null) (SwIcons.stickyNote, entry.notes!),
-          ])
+          if (entry.notes != null)
             Padding(
-              padding: const EdgeInsets.fromLTRB(SwSpace.sm, 0, SwSpace.sm, SwSpace.xxs),
+              padding: const EdgeInsets.fromLTRB(SwSpace.xs, SwSpace.xs, SwSpace.xs, 0),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(padding: const EdgeInsets.only(top: 2), child: SwIcon(icon, size: 14, color: sw.colors.muted)),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: SwIcon(SwIcons.stickyNote, size: 14, color: sw.colors.muted),
+                  ),
                   const SizedBox(width: SwSpace.xs + 2),
-                  Expanded(child: Text(text, style: sw.text.caption.copyWith(color: sw.colors.muted))),
+                  Expanded(child: Text(entry.notes!, style: sw.text.caption.copyWith(color: sw.colors.muted))),
                 ],
               ),
             ),
-          const SizedBox(height: SwSpace.xs),
+          const SizedBox(height: SwSpace.sm),
           ExcludeSemantics(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: SwSpace.sm),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: _badgeWidth,
-                    child: Text(l.setLabel, style: _headerStyle(sw), textAlign: TextAlign.center, maxLines: 1),
-                  ),
-                  const Spacer(),
-                  if (cols.showLoad)
-                    SizedBox(
-                      width: _loadWidth,
-                      child: Text(
-                        cols.firstIsDistance ? l.unitKm : unit.label(l),
-                        style: _headerStyle(sw),
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                      ),
-                    ),
-                  SizedBox(
-                    width: _repsWidth,
+            child: Row(
+              children: [
+                SizedBox(
+                  width: _badgeWidth,
+                  child: Text(l.setLabel, style: _headerStyle(sw), textAlign: TextAlign.center, maxLines: 1),
+                ),
+                const SizedBox(width: _badgeGap),
+                if (cols.showLoad)
+                  Expanded(
                     child: Text(
-                      cols.secondIsTime ? l.timeLabel : l.repsLabel,
+                      cols.firstIsDistance ? l.unitKm : unit.label(l),
                       style: _headerStyle(sw),
                       textAlign: TextAlign.center,
                       maxLines: 1,
                     ),
+                  )
+                else
+                  const Spacer(),
+                Expanded(
+                  child: Text(
+                    cols.secondIsTime ? l.timeLabel : l.repsLabel,
+                    style: _headerStyle(sw),
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
                   ),
-                ],
-              ),
-            ),
-          ),
-          for (final s in entry.sets)
-            Builder(builder: (context) {
-              final badge = switch (s.setType) {
-                SetType.warmup => l.setBadgeWarmup,
-                SetType.drop => l.setBadgeDrop,
-                SetType.failure => l.setBadgeFailure,
-                SetType.backoff => l.setBadgeBackoff,
-                SetType.working => '${++working}',
-              };
-              return _SetRow(
-                key: ValueKey(s.id),
-                set: s,
-                badge: badge,
-                showLoad: cols.showLoad,
-                first: cols.firstIsDistance
-                    ? _cell(l.unitKm, s.targetDistanceM == null ? null : formatKm(s.targetDistanceM!))
-                    : _cell(unit.label(l), _loadText(s.targetLoad, unit, l)),
-                second: cols.secondIsTime
-                    ? _cell(l.timeLabel, s.targetDuration == null ? null : formatClock(s.targetDuration!))
-                    : _cell(l.repsLabel, s.targetReps?.toString()),
-                onTapBadge: () => _setMenu(context, ref, s.id, badge),
-                onTapFirst: () =>
-                    cols.firstIsDistance ? _editDistance(context, ref, s) : _editLoad(context, ref, s, unit, step),
-                onTapSecond: () => cols.secondIsTime ? _editTime(context, ref, s) : _editReps(context, ref, s),
-              );
-            }),
-          Padding(
-            padding: const EdgeInsets.only(top: SwSpace.xs),
-            child: Row(
-              children: [
-                SwButton(
-                  label: l.workoutAddSet,
-                  icon: SwIcons.plus,
-                  variant: SwButtonVariant.ghost,
-                  size: SwButtonSize.compact,
-                  onPressed: () => ref.read(templateRepositoryProvider).addSet(entry.id),
                 ),
               ],
             ),
+          ),
+          ...rows,
+          Row(
+            children: [
+              SwButton(
+                label: l.workoutAddSet,
+                icon: SwIcons.plus,
+                variant: SwButtonVariant.ghost,
+                size: SwButtonSize.compact,
+                onPressed: () => ref.read(templateRepositoryProvider).addSet(entry.id),
+              ),
+            ],
           ),
         ],
       ),
@@ -192,13 +204,60 @@ class TemplateExerciseCard extends ConsumerWidget {
 
   static TextStyle _headerStyle(SetwiseTheme sw) => sw.text.caption.copyWith(color: sw.colors.faint);
 
-  static ({String field, String? text}) _cell(String field, String? text) => (field: field, text: text);
-
   /// A target in the column's unit is written bare; another unit is spelled out ("100 lb").
   static String? _loadText(Load? load, LoadUnit columnUnit, AppLocalizations l) {
     if (load == null) return null;
     final v = formatLogNumber(load.value);
     return load.unit == columnUnit ? v : '$v ${load.unit.label(l)}';
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Steppers. An empty target starts from the set above it; with nothing above, reps and time
+  // start at a usual value and a weight asks for the number.
+
+  Future<void> _patch(WidgetRef ref, TemplateSet s, TemplateSetPatch patch) =>
+      ref.read(templateRepositoryProvider).updateSet(s.id, patch);
+
+  Future<void> _stepLoad(
+    BuildContext context,
+    WidgetRef ref,
+    TemplateSet s,
+    TemplateSet? prev,
+    LoadUnit unit,
+    double step,
+    int direction,
+  ) async {
+    final current = s.targetLoad;
+    if (current == null) {
+      final from = prev?.targetLoad;
+      if (from == null) return _editLoad(context, ref, s, unit, step);
+      return _patch(ref, s, TemplateSetPatch(targetLoad: from));
+    }
+    final setStep = current.unit == unit ? step : (current.unit == LoadUnit.level ? 1.0 : 2.5);
+    final next = stepValue(current.value, setStep, direction: direction, max: 2000);
+    await _patch(ref, s, TemplateSetPatch(targetLoad: Load(next, current.unit)));
+  }
+
+  Future<void> _stepReps(WidgetRef ref, TemplateSet s, TemplateSet? prev, int direction) async {
+    final current = s.targetReps;
+    if (current == null) return _patch(ref, s, TemplateSetPatch(targetReps: prev?.targetReps ?? 8));
+    await _patch(ref, s, TemplateSetPatch(targetReps: (current + direction).clamp(0, 999)));
+  }
+
+  Future<void> _stepTime(WidgetRef ref, TemplateSet s, TemplateSet? prev, int direction) async {
+    final current = s.targetDuration;
+    if (current == null) {
+      return _patch(ref, s, TemplateSetPatch(targetDuration: prev?.targetDuration ?? const Duration(seconds: 60)));
+    }
+    final seconds = (current.inSeconds + 5 * direction).clamp(0, 86400);
+    await _patch(ref, s, TemplateSetPatch(targetDuration: Duration(seconds: seconds)));
+  }
+
+  Future<void> _stepDistance(WidgetRef ref, TemplateSet s, TemplateSet? prev, int direction) async {
+    final current = s.targetDistanceM;
+    if (current == null) return _patch(ref, s, TemplateSetPatch(targetDistanceM: prev?.targetDistanceM ?? 1000));
+    final km = stepValue(current / 1000, 0.1, direction: direction, max: 1000);
+    await _patch(ref, s, TemplateSetPatch(targetDistanceM: km * 1000));
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -405,10 +464,6 @@ class TemplateExerciseCard extends ConsumerWidget {
             shrinkWrap: true,
             padding: EdgeInsets.only(bottom: SwSpace.lg + MediaQuery.paddingOf(context).bottom),
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.md, SwSpace.gutter, SwSpace.xs),
-                child: Text(l.setMenuType, style: sw.text.label.copyWith(color: sw.colors.muted)),
-              ),
               SizedBox(
                 height: SwSize.touch,
                 child: ListView(
@@ -456,7 +511,8 @@ class TemplateExerciseCard extends ConsumerWidget {
   }
 }
 
-/// One planned set: its badge (tap for type and removal) and up to two targets.
+/// One planned set: its badge (tap for type and removal) and a stepper per target. Tapping a
+/// target's number opens the keypad.
 class _SetRow extends StatelessWidget {
   const _SetRow({
     super.key,
@@ -466,18 +522,14 @@ class _SetRow extends StatelessWidget {
     required this.first,
     required this.second,
     required this.onTapBadge,
-    required this.onTapFirst,
-    required this.onTapSecond,
   });
 
   final TemplateSet set;
   final String badge;
   final bool showLoad;
-  final ({String field, String? text}) first;
-  final ({String field, String? text}) second;
+  final _Target first;
+  final _Target second;
   final VoidCallback onTapBadge;
-  final VoidCallback onTapFirst;
-  final VoidCallback onTapSecond;
 
   @override
   Widget build(BuildContext context) {
@@ -490,60 +542,101 @@ class _SetRow extends StatelessWidget {
       SetType.drop => c.accent,
       SetType.failure => c.negative,
     };
-    Widget cell(double width, ({String field, String? text}) v, VoidCallback onTap) => SizedBox(
-          width: width,
-          child: SwPressable(
-            onTap: onTap,
-            borderRadius: SwRadius.smAll,
-            semanticLabel: l.templateTargetSemantic(badge, v.field, v.text ?? l.semanticsNone),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: SwSize.touch),
-              child: Center(
-                child: Text(v.text ?? '–', style: sw.text.numberL.copyWith(color: v.text == null ? c.faint : c.ink)),
-              ),
+    // Each stepper takes half the room after the badge, and shrinks on a narrow phone.
+    Widget stepper(_Target t) => Expanded(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: HomeStepper(
+              value: t.text ?? '–',
+              ghost: t.text == null,
+              compact: true,
+              valueWidth: _valueWidth,
+              label: l.templateTargetSemantic(badge, t.field, t.text ?? l.semanticsNone),
+              decreaseLabel: l.actionDecrease,
+              increaseLabel: l.actionIncrease,
+              canDecrease: t.text != null,
+              onStep: t.onStep,
+              onTapValue: t.onTap,
             ),
           ),
         );
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: SwSize.setRow),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: SwSpace.sm),
-        child: Row(
-          children: [
-            Expanded(
-              child: SwPressable(
-                onTap: onTapBadge,
-                borderRadius: SwRadius.smAll,
-                semanticLabel: l.templateSetButton(badge, set.setType.label(l)),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: SwSize.touch),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: _badgeWidth,
-                        child: Text(badge,
-                            textAlign: TextAlign.center, style: sw.text.numberM.copyWith(color: badgeColor)),
-                      ),
-                      if (set.setType != SetType.working) ...[
-                        const SizedBox(width: SwSpace.sm),
-                        Flexible(
-                          child: Text(
-                            set.setType.label(l),
-                            style: sw.text.caption.copyWith(color: c.faint),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ],
+      constraints: const BoxConstraints(minHeight: SwSize.touch + SwSpace.xs),
+      child: Row(
+        children: [
+          SizedBox(
+            width: _badgeWidth + _badgeGap,
+            child: SwPressable(
+              onTap: onTapBadge,
+              borderRadius: SwRadius.smAll,
+              semanticLabel: l.templateSetButton(badge, set.setType.label(l)),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: SwSize.touch),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Container(
+                    width: _badgeWidth,
+                    height: _badgeWidth,
+                    decoration: BoxDecoration(color: c.raised, shape: BoxShape.circle),
+                    alignment: Alignment.center,
+                    child: Text(badge, style: sw.text.numberS.copyWith(color: badgeColor, fontWeight: FontWeight.w800)),
                   ),
                 ),
               ),
             ),
-            if (showLoad) cell(_loadWidth, first, onTapFirst),
-            cell(_repsWidth, second, onTapSecond),
-          ],
+          ),
+          if (showLoad) stepper(first) else const Spacer(),
+          stepper(second),
+        ],
+      ),
+    );
+  }
+}
+
+/// A small pill: an icon, a short text, and a chevron when it opens something.
+class _Chip extends StatelessWidget {
+  const _Chip({required this.icon, required this.text, required this.semanticLabel, this.trailing, this.onTap});
+
+  final SwIconData icon;
+  final String text;
+  final String semanticLabel;
+  final SwIconData? trailing;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final sw = context.sw;
+    final c = sw.colors;
+    final pill = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: SwSize.touch - SwSpace.sm),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        widthFactor: 1,
+        child: Container(
+          height: 30,
+          padding: const EdgeInsets.symmetric(horizontal: SwSpace.sm),
+          decoration: BoxDecoration(color: c.raised, borderRadius: SwRadius.fullAll),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SwIcon(icon, size: 15, color: c.muted),
+              const SizedBox(width: SwSpace.xs),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 140),
+                child: Text(
+                  text,
+                  style: sw.text.caption.copyWith(color: c.ink),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (trailing != null) ...[const SizedBox(width: SwSpace.xxs), SwIcon(trailing, size: 13, color: c.muted)],
+            ],
+          ),
         ),
       ),
     );
+    if (onTap == null) return Semantics(label: semanticLabel, excludeSemantics: true, child: pill);
+    return SwPressable(onTap: onTap, borderRadius: SwRadius.fullAll, semanticLabel: semanticLabel, child: pill);
   }
 }

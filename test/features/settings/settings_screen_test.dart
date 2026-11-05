@@ -117,6 +117,32 @@ void main() {
     await finish(tester);
   });
 
+  testWidgets('steps and rest change with taps, within their limits', (tester) async {
+    await pump(tester);
+    Finder plusOf(String label) => find.descendant(
+          of: find.ancestor(of: find.bySemanticsLabel(RegExp('^$label, ')), matching: find.byType(Row)).first,
+          matching: find.bySemanticsLabel('Increase'),
+        );
+    await tester.tap(plusOf('Step in kg'));
+    await settle(tester);
+    expect((await stored(tester)).incrementKg, 2.75);
+    expect(find.text('2.75 kg'), findsOneWidget);
+    await tester.tap(plusOf('Default rest'));
+    await settle(tester);
+    expect((await stored(tester)).restSeconds, 105);
+    expect(find.text('1:45'), findsOneWidget);
+    await finish(tester);
+  });
+
+  testWidgets('dark is the default theme and is offered first', (tester) async {
+    await pump(tester);
+    expect((await stored(tester)).themeMode, ThemeMode.dark);
+    await tester.tap(find.text('Light'));
+    await settle(tester);
+    expect((await stored(tester)).themeMode, ThemeMode.light);
+    await finish(tester);
+  });
+
   testWidgets('turning off auto-start persists it', (tester) async {
     await pump(tester);
     expect((await stored(tester)).restAutoStart, isTrue);

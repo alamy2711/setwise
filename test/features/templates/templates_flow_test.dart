@@ -211,10 +211,10 @@ void main() {
     await h.dispose();
   });
 
-  testWidgets('the Train tab lists templates and starts one with its play button', (tester) async {
+  testWidgets('the Train tab shows templates as cards and starts one with its play button', (tester) async {
     final h = await LibraryHarness.pump(tester, location: Routes.train);
-    expect(find.text('Save a workout as a template, or build one'), findsOneWidget);
-    await h.tap(find.text('Save a workout as a template, or build one'));
+    expect(find.text('Build a template'), findsOneWidget);
+    await h.tap(find.text('Build a template'));
     expect(find.text('No templates yet'), findsOneWidget);
     h.router.pop();
     await h.settle();

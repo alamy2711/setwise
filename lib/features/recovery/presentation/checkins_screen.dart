@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/design_system/components/home_components.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/time/clock.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -59,6 +60,14 @@ class CheckinsScreen extends ConsumerWidget {
                         for (var i = 0; i < list.length; i++) ...[
                           if (i > 0) const SwDivider(),
                           SwListRow(
+                            leading: HomeIconBadge(
+                              icon: list[i].energy == null
+                                  ? (list[i].isRestDay ? HomeIcons.bed : HomeIcons.moon)
+                                  : HomeIcons.energy(list[i].energy!),
+                              size: 40,
+                              color: sw.colors.accent,
+                              background: sw.colors.accentSoft,
+                            ),
                             title: formatDay(dayFromKey(list[i].day), now, l),
                             subtitle: checkinSummary(list[i], taxonomy, l),
                             trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),

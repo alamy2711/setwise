@@ -4,15 +4,17 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
+import '../../../core/design_system/components/home_components.dart';
 import '../../../core/design_system/design_system.dart';
-import '../../../core/time/clock.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/presentation/exercise_picker_sheet.dart';
+import '../../train/application/glance_providers.dart';
 import '../../workout/presentation/workout_sheets.dart';
 import '../application/template_providers.dart';
 import '../domain/template.dart';
 import 'template_exercise_card.dart';
 import 'template_sheets.dart';
+import 'train_templates_section.dart' show templateHeat;
 
 /// One template: the editor, and the place to start a workout from it. Edits save as they are
 /// made; a started workout is a copy, so nothing done in it comes back here (D15).
@@ -59,113 +61,157 @@ class _TemplateBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
-    final now = ref.watch(clockProvider).now();
-    final summary = ref.watch(templatesProvider(true)).value?.where((s) => s.id == template.id).firstOrNull;
+    final c = sw.colors;
     final folders = ref.watch(templateFoldersProvider).value ?? const [];
     final folderName = folders.where((f) => f.id == template.folderId).firstOrNull?.name ?? l.templateNoFolder;
+    final planned = ref.watch(templateExercisesProvider).value?[template.id] ?? const [];
     final exercises = template.exercises;
-    final meta = summary != null
-        ? templateMeta(summary, now, l)
-        : [
-            l.templateExerciseCount(exercises.length),
-            if (exercises.isNotEmpty) l.templateSetCount(template.setCount),
-          ].join(' · ');
 
-    return SwScrollPage(
-      title: template.name,
-      subtitle: meta,
-      leading: back,
-      actions: [
-        SwIconButton(
-            icon: SwIcons.ellipsis, semanticLabel: l.templateOptions, onPressed: () => _menu(context, ref)),
-        const SizedBox(width: SwSpace.xs),
-      ],
-      slivers: [
-        SliverToBoxAdapter(
-          child: SwGutter(
-            top: SwSpace.md,
-            child: SwButton(
-              label: l.startWorkout,
-              icon: SwIcons.play,
-              expand: true,
-              onPressed: () => startFromTemplate(context, ref, id: template.id, name: template.name),
-            ),
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: SwGutter(
-            top: SwSpace.md,
-            child: SwCard(
-              padding: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  SwListRow(
-                    title: l.templateFolder,
-                    subtitle: folderName,
-                    trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
-                    onTap: () async {
-                      final picked = await pickTemplateFolder(context, ref, current: template.folderId);
-                      if (picked != null) await ref.read(templateRepositoryProvider).setFolder(template.id, picked.id);
-                    },
+    return Stack(
+      children: [
+        SwScrollPage(
+          title: template.name,
+          leading: back,
+          bottomPadding: SwSize.button + SwSpace.x4 + SwSpace.lg,
+          actions: [
+            SwIconButton(
+                icon: SwIcons.ellipsis, semanticLabel: l.templateOptions, onPressed: () => _menu(context, ref)),
+            const SizedBox(width: SwSpace.xs),
+          ],
+          slivers: [
+            SliverToBoxAdapter(
+              child: SwGutter(
+                top: SwSpace.md,
+                child: SwCard(
+                  padding: const EdgeInsets.all(SwSpace.md),
+                  child: Row(
+                    children: [
+                      HomeHeatThumb(heat: templateHeat(planned), size: 128, width: 128),
+                      const SizedBox(width: SwSpace.lg),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            HomeStat(
+                              value: '${exercises.length}',
+                              unit: l.homeV2ExercisesWord(exercises.length),
+                              large: true,
+                            ),
+                            const SizedBox(height: SwSpace.sm),
+                            HomeStat(
+                              value: '${template.setCount}',
+                              unit: l.homeV2SetsWord(template.setCount),
+                              large: true,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                  const SwDivider(),
-                  SwListRow(
-                    title: l.templateNotes,
-                    subtitle: template.notes ?? l.templateNotesEmpty,
-                    trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
-                    onTap: () async {
-                      final text = await templateTextSheet(
-                        context,
-                        title: l.templateNotesTitle,
-                        label: l.templateNotes,
-                        initial: template.notes,
-                      );
-                      if (text == null) return;
-                      await ref.read(templateRepositoryProvider).updateTemplateInfo(template.id, notes: text);
-                    },
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: SwGutter(
+                top: SwSpace.sm,
+                child: Wrap(
+                  spacing: SwSpace.sm,
+                  children: [
+                    _InfoChip(
+                      icon: SwIcons.folderInput,
+                      label: folderName,
+                      semanticLabel: '${l.templateFolder}: $folderName',
+                      onTap: () async {
+                        final picked = await pickTemplateFolder(context, ref, current: template.folderId);
+                        if (picked == null) return;
+                        await ref.read(templateRepositoryProvider).setFolder(template.id, picked.id);
+                      },
+                    ),
+                    _InfoChip(
+                      icon: SwIcons.stickyNote,
+                      label: template.notes ?? l.templateNotes,
+                      semanticLabel: '${l.templateNotes}: ${template.notes ?? l.templateNotesEmpty}',
+                      onTap: () async {
+                        final text = await templateTextSheet(
+                          context,
+                          title: l.templateNotesTitle,
+                          label: l.templateNotes,
+                          initial: template.notes,
+                        );
+                        if (text == null) return;
+                        await ref.read(templateRepositoryProvider).updateTemplateInfo(template.id, notes: text);
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (exercises.isEmpty)
+              SliverToBoxAdapter(
+                child: SwGutter(
+                  top: SwSpace.md,
+                  child: SwCard(
+                    padding: EdgeInsets.zero,
+                    child: SwEmptyState(title: l.templateNoExercisesTitle, message: l.templateNoExercisesMessage),
                   ),
-                ],
+                ),
+              ),
+            SliverList.builder(
+              itemCount: exercises.length,
+              itemBuilder: (context, i) {
+                final e = exercises[i];
+                final groupStart = e.supersetKey != null && (i == 0 || exercises[i - 1].supersetKey != e.supersetKey);
+                final inGroupAfterFirst = e.supersetKey != null && !groupStart;
+                return SwGutter(
+                  top: inGroupAfterFirst ? SwSpace.xs : SwSpace.md,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (groupStart) _SupersetLabel(label: l.supersetLabel),
+                      TemplateExerciseCard(key: ValueKey(e.id), template: template, entry: e, index: i),
+                    ],
+                  ),
+                );
+              },
+            ),
+            SliverToBoxAdapter(
+              child: SwGutter(
+                top: SwSpace.md,
+                child: HomeActionButton(
+                  label: l.workoutAddExercise,
+                  icon: SwIcons.plus,
+                  tone: HomeActionTone.raised,
+                  onPressed: () => _addExercise(context, ref),
+                ),
               ),
             ),
-          ),
+          ],
         ),
-        if (exercises.isEmpty)
-          SliverToBoxAdapter(
-            child: SwGutter(
-              top: SwSpace.md,
-              child: SwCard(
-                padding: EdgeInsets.zero,
-                child: SwEmptyState(title: l.templateNoExercisesTitle, message: l.templateNoExercisesMessage),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [c.ground.withValues(alpha: 0), c.ground, c.ground],
+                stops: const [0, 0.35, 1],
               ),
             ),
-          ),
-        SliverList.builder(
-          itemCount: exercises.length,
-          itemBuilder: (context, i) {
-            final e = exercises[i];
-            final groupStart = e.supersetKey != null && (i == 0 || exercises[i - 1].supersetKey != e.supersetKey);
-            final inGroupAfterFirst = e.supersetKey != null && !groupStart;
-            return SwGutter(
-              top: inGroupAfterFirst ? SwSpace.xs : SwSpace.md,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (groupStart) _SupersetLabel(label: l.supersetLabel),
-                  TemplateExerciseCard(key: ValueKey(e.id), template: template, entry: e, index: i),
-                ],
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                SwSpace.gutter,
+                SwSpace.xxl,
+                SwSpace.gutter,
+                SwSpace.md + MediaQuery.paddingOf(context).bottom,
               ),
-            );
-          },
-        ),
-        SliverToBoxAdapter(
-          child: SwGutter(
-            top: SwSpace.lg,
-            child: SwButton(
-              label: l.workoutAddExercise,
-              icon: SwIcons.plus,
-              variant: SwButtonVariant.secondary,
-              expand: true,
-              onPressed: () => _addExercise(context, ref),
+              child: HomeActionButton(
+                label: l.startWorkout,
+                icon: SwIcons.play,
+                onPressed: () => startFromTemplate(context, ref, id: template.id, name: template.name),
+              ),
             ),
           ),
         ),
@@ -257,6 +303,49 @@ class _SupersetLabel extends StatelessWidget {
           const SizedBox(width: SwSpace.xs),
           Text(label, style: sw.text.caption.copyWith(color: sw.colors.muted)),
         ],
+      ),
+    );
+  }
+}
+
+/// Folder or notes of a template, as a tappable pill.
+class _InfoChip extends StatelessWidget {
+  const _InfoChip({required this.icon, required this.label, required this.semanticLabel, required this.onTap});
+
+  final SwIconData icon;
+  final String label;
+  final String semanticLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final sw = context.sw;
+    final c = sw.colors;
+    return SwPressable(
+      onTap: onTap,
+      borderRadius: SwRadius.fullAll,
+      semanticLabel: semanticLabel,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: SwSize.touch),
+        child: Align(
+          widthFactor: 1,
+          child: Container(
+            height: SwSize.chip,
+            padding: const EdgeInsets.symmetric(horizontal: SwSpace.md),
+            decoration: BoxDecoration(color: c.surface, borderRadius: SwRadius.fullAll),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SwIcon(icon, size: SwSize.iconSmall, color: c.muted),
+                const SizedBox(width: SwSpace.xs + 2),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 200),
+                  child: Text(label, style: sw.text.label, maxLines: 1, overflow: TextOverflow.ellipsis),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
