@@ -86,6 +86,8 @@ abstract final class SwIcons {
   static const SwIconData notification = HugeIcons.strokeRoundedNotification03;
   static const SwIconData phone = HugeIcons.strokeRoundedSmartPhone01;
   static const SwIconData heart = HugeIcons.strokeRoundedFavouriteCircle;
+  /// Energy in check-ins.
+  static const SwIconData energy = HugeIcons.strokeRoundedFlash;
 
   // Setwise's own.
   /// The number pad's backspace key.

@@ -468,7 +468,7 @@ class _RecoverySection extends ConsumerWidget {
                         const SizedBox(width: SwSpace.lg),
                         Expanded(
                           child: BodyFigure(
-                            icon: SwIcons.heart,
+                            icon: SwIcons.energy,
                             label: l.checkinEnergyAverage,
                             value: week.energy == null
                                 ? l.bodyNoValue
