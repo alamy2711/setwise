@@ -185,6 +185,18 @@ sessions that started before it count. Today's sets are matched to last time's b
 position: today's second working set is compared with last time's second working set, so adding a
 warm-up doesn't shift every comparison.
 
+**Change signal** *(Phase 3, D14)*. Every write to a workout's exercises or sets also updates
+`workout_sessions.updated_at`. History, trash and analytics re-query only when
+`COUNT/SUM(updated_at, started_at, ended_at, deleted_at)` over finished sessions changes. Integer
+sums are used so the value stays exact.
+
+**Analytics rules** *(Phase 3)*. Stats count completed sets that are not warm-ups. Volume is
+`load_kg × reps` on `weight_reps` and `weighted_bodyweight` exercises only: assistance isn't work,
+and `level` loads have no kg. The history list's volume follows the same rule. e1RM is estimated
+only for `weight_reps` sets of 1–12 reps. A workout belongs to the local day it started on
+(`started_at + utc_offset_minutes`). Range queries bound `started_at` by ±14 h first, so the
+`started_at` index is used.
+
 **Finishing a workout** removes rows that hold no data: sets that are not ticked and have no values,
 then exercises left without sets. A set with values that isn't ticked is kept as "not done" and is
 ignored by stats. **Discarding** an active workout deletes it only when no set was ticked; otherwise

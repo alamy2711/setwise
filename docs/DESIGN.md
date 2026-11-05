@@ -47,6 +47,18 @@ with ink, not with the accent.
 
 All text roles were checked at ≥ 4.5:1 on ground, surface and raised in both themes.
 
+**Charts** *(Phase 3)*. `chartSeries` is six categorical colours in a fixed order. The first is the
+accent, followed by orange, teal, violet, magenta and ochre. There is no red or green, so a line
+never reads as better or worse. Each colour is at least 3:1 against surface, and the set was
+checked with the dataviz validator for colour-blind separation in both themes. `chartMuted` greys
+the bars that aren't highlighted, for example past weeks next to the current one. One gap: the
+dark accent is lighter than the validator's ceiling (0.695 against 0.67). It is kept because the
+accent is the brand's data colour. Charts have no area fills or gradients; lines are 2 px, and dots
+have a surface ring.
+
+**Records** are data, so they get the accent: a small "PR" under the set badge in the ledger and in
+record lists.
+
 ## Type
 
 One family, **Archivo** (OFL, bundled), using its width axis:

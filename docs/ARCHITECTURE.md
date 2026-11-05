@@ -102,6 +102,8 @@ These have long-term consequences, so they are written down before any code exis
 | D9 | **Settings live in the database** (`app_settings` key/value), not SharedPreferences. | shared_preferences. | Settings are included in backups and written transactionally. One fewer dependency. |
 | D10 | **Fonts and the exercise dataset are bundled as assets.** No runtime font fetching (`google_fonts` is not used). | google_fonts package. | The app looks right on first launch with no network. |
 | D11 | **Backups are a versioned archive:** `setwise-backup-<date>.zip` containing `data.json` (all user tables + `formatVersion` + `schemaVersion`) and the progress photos. Import validates first, then replaces all data in one transaction, after copying the current DB file aside. | Copy the raw SQLite file. | Readable, forward-migratable and safe to restore. Encrypted backups can wrap the same archive later. |
+| D13 | *(Phase 3)* **Records are computed in two ways, and neither is stored.** (1) Replay: walk an (exercise, machine)'s sets in order (exercise progress). (2) Seeded: take that scope's earlier bests as SQL aggregates (max load per rep count, max reps, duration, distance, best workout volume) and check only new sets against them (the ledger's PR marks, the overview's records for a period). A test checks that both give identical results. | A PR cache table (allowed by D6). A full replay for every view: about 130 ms at 5 years on the dev machine (386 ms reading whole rows), over the 100 ms budget. | No stale records, and no schema change. Cost follows the window shown, not the length of the history. If phones turn out too slow, the rebuildable cache stays the fallback. |
+| D14 | *(Phase 3)* **One cheap change signal for finished workouts.** Every write to a workout's exercises or sets also bumps the session's `updated_at`. History, trash and all analytics re-query when an aggregate over `workout_sessions` alone changes, not on every table write. | Re-running watchers on any write to the three workout tables. | Ticking a set in the workout in progress no longer re-runs the history and analytics queries. New write paths must touch the session; a test covers every current one. |
 | D12 | **One workout in progress at a time.** Starting another while one is active asks you to finish or keep the first. It never discards anything. Any number of finished sessions per day. | Allow parallel active sessions. | Simpler resume logic and no forgotten half-sessions. Two-a-days are still fully supported. |
 
 ## 5. Dependencies
@@ -124,7 +126,7 @@ not all up front.
 | collection | 1.19.x | 2 | Grouping/sorting helpers |
 | flutter_local_notifications + timezone | 22.3.x / 0.11.x | 2 | Rest timer: a live system countdown (chronometer) and a "rest over" alert, scheduled at a UTC instant, so no timezone lookup is needed. The alert is exact when the user allows exact alarms (Android 14+ asks), otherwise inexact |
 | wakelock_plus | 1.8.x | 2 | Optional "keep screen on during workout" |
-| fl_chart | 1.3.x | 3 | Charts (wrapped in design-system chart components) |
+| fl_chart | 1.3.x | 3 | Charts, wrapped in `SwLineChart` / `SwBarChart` / `SwRingChart`; screens never import it |
 | share_plus, file_picker, archive | 13.x / 13.x / latest | 2 (end) | Backup export/import |
 | image_picker | 1.2.x | 4 | Progress photos |
 | health | 13.3.x | 5 | Health Connect (weight, steps), opt-in |

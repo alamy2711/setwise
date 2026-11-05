@@ -1,7 +1,7 @@
 # Setwise — Implementation roadmap
 
-Status: Phases 0–1 done; Phase 2 built and in review (see its status block). Last updated
-2026-11-05.
+Status: Phases 0–1 done; Phases 2 and 3 built and in review (see their status blocks). Last
+updated 2026-11-05.
 
 Each phase ends with a report: what was built, files and modules, dependencies added, tests run,
 remaining issues, and the next phase. A feature counts as done only when it works end to end against
@@ -149,6 +149,59 @@ values. 173+ tests.
 - Time filters: today, day, week, month, year, all time, custom range, and period comparison.
 - Charts: one design-system chart wrapper over fl_chart (line, bars, ring), with tap to inspect.
 - A 5-year synthetic dataset generator for performance tests (budget: <100 ms per query).
+
+**Status (2026-11-05):** built against the real database and checked on the Pixel 6 emulator with
+5 years of generated workouts. 241 tests, plus a tagged performance suite
+(`flutter test test/performance`).
+
+- ✅ Exercise progress (`/exercise/:id/progress`, also reached from the exercise's detail and the
+  Progress tab's exercise list). Charts for e1RM, top weight, top reps and volume (time and
+  distance for those tracking types), over 3 months, 6 months, 1 year or all time. Shows the latest
+  and best values, the formula in use, records, best by reps, and the workouts. Per machine by
+  default; "All machines" draws one line per machine and leaves out machines loaded by pin position.
+- ✅ e1RM: Epley by default, Brzycki selectable in Settings → Progress. Only sets of 12 reps or
+  fewer are estimated, and a single is its own e1RM. The formula is written under the chart.
+- ✅ Records, scoped per (exercise, machine) (D4):
+  - Heaviest, best e1RM, most reps at a weight or heavier, best workout volume, and most reps /
+    longest / farthest for exercises without a load.
+  - The first workout on a machine is the baseline and flags nothing. Warm-ups never count.
+  - Records show as a "PR" mark on the set the moment it is ticked, in the active workout and
+    when editing a past one. Finished workouts list their record count in the header.
+  - The overview lists the period's records (the last 90 days for all time).
+- ✅ Overview for a period:
+  - Totals: workouts, volume, sets, reps, average time and workouts per week, compared with the
+    previous period. A period still in progress is compared with the same days of the one before.
+  - Activity bars, 12-week consistency with a streak, and muscle distribution: a body-region ring
+    plus sets per muscle (primary muscles count a set fully, secondary ones half).
+  - Most trained and most improved (e1RM change, same machine, at least two workouts).
+- ✅ Time filters: today, any day, week, month, year, all time, a custom range, with ‹ › stepping.
+- ✅ Chart wrapper over fl_chart (`SwLineChart`, `SwBarChart`, `SwRingChart`) with tap to inspect,
+  keyboard and TalkBack stepping, reduced motion and a validated series palette.
+- ✅ Synthetic history generator (`features/dev_catalog/data/synthetic_history.dart`): 1,491
+  workouts and 36,912 sets over 5 years. Also available in debug builds from Train → "Fill with 5
+  years of sample workouts", which only runs on an empty log.
+- ✅ Performance on that history (debug VM on the dev machine, in-memory database), worst cases:
+
+  | Query | ms |
+  | --- | --- |
+  | Prior bests, exercises in a 90-day window | 96 |
+  | Prior bests before a year | 83 |
+  | History list (Phase 2) | 81 |
+  | e1RM samples, all time | 71 |
+  | One exercise, all machines + its records | 49 + 60 |
+  | Change signal, run on every write | 11 |
+
+  Everything else is under 50 ms.
+- ⏳ Open items:
+  - Timings were not taken on a real mid-range phone. The two prior-bests queries are close to the
+    budget on the dev machine and may exceed it on a phone. If so, the next step is the rebuildable
+    per-workout aggregate that D6 allows.
+  - The history list doesn't show record counts per row. Only the session screen does, because
+    counting records for every workout means replaying all history (about 130 ms at 5 years on the dev machine, over budget).
+  - The week starts on Monday; it does not follow the locale yet.
+  - The ring's legend wraps unevenly on narrow screens.
+  - Golden tests, a manual TalkBack pass and a 200% font-scale pass are still pending, as in
+    earlier phases.
 
 ## Phase 4 — Personalization and body
 
