@@ -547,7 +547,7 @@
   "equipmentIncrementInvalid": "The step must be more than zero.",
   "equipmentBrand": "Brand",
   "equipmentModel": "Model",
-  "equipmentNotes": "Notes",
+  "equipmentNotes": "Description",
   "equipmentSetupNoteFor": "Setup note for {exercise}",
   "@equipmentSetupNoteFor": {
     "placeholders": {
@@ -1056,5 +1056,108 @@
   "templateIncludeValuesHelp": "Otherwise the sets start empty and fill from last time.",
   "templateSaved": "Saved as template",
   "templateOpen": "Open",
-  "templateMachine": "Machine"
+  "templateMachine": "Machine",
+  "collectionsTitle": "Collections",
+  "collectionNew": "New collection",
+  "collectionName": "Name",
+  "collectionNameHint": "Machines I usually use",
+  "collectionCount": "{count, plural, =0{No exercises} =1{1 exercise} other{{count} exercises}}",
+  "@collectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionsEmptyTitle": "No collections yet",
+  "collectionsEmptyMessage": "Keep exercises you use together in one list, like the machines at your gym.",
+  "collectionEmptyTitle": "Nothing in this collection yet",
+  "collectionEmptyMessage": "Add the exercises you want to keep together.",
+  "collectionAddExercise": "Add exercise",
+  "collectionRename": "Rename collection",
+  "collectionDelete": "Delete collection",
+  "collectionDeleteTitle": "Delete this collection?",
+  "collectionDeleteMessage": "Only the list goes. The exercises stay in your library.",
+  "collectionDeletedToast": "Collection deleted",
+  "collectionRemovedToast": "Removed from the collection",
+  "collectionMoveUp": "Move up",
+  "collectionMoveDown": "Move down",
+  "collectionRemove": "Remove from collection",
+  "collectionRowOptions": "Options for {name}",
+  "@collectionRowOptions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionNotFound": "This collection no longer exists.",
+  "collectionAddTo": "Add to collection",
+  "collectionNoneForExercise": "Not in any collection yet.",
+  "collectionPickerEmpty": "No collections yet. Make the first one here.",
+  "tagsTitle": "Tags",
+  "tagAdd": "Add tag",
+  "tagNew": "New tag",
+  "tagNewHint": "Home gym, rehab, warm-up",
+  "tagCreate": "Add",
+  "tagManage": "Manage tags",
+  "tagName": "Name",
+  "tagCount": "{count, plural, =0{No exercises} =1{1 exercise} other{{count} exercises}}",
+  "@tagCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tagsEmptyTitle": "No tags yet",
+  "tagsEmptyMessage": "Tag exercises from their page, then filter the library by tag.",
+  "tagSheetEmpty": "No tags yet. Type the first one below.",
+  "tagRename": "Rename tag",
+  "tagDelete": "Delete tag",
+  "tagDeleteTitle": "Delete “{name}”?",
+  "@tagDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagDeleteMessage": "It comes off every exercise. The exercises stay.",
+  "tagDeletedToast": "Tag deleted",
+  "tagDuplicate": "Another tag already has this name.",
+  "librarySortLabel": "Sort",
+  "librarySortTitle": "Sort exercises",
+  "librarySortName": "Name",
+  "librarySortRecent": "Recently used",
+  "librarySortFrequent": "Most used",
+  "librarySortShortRecent": "Recent",
+  "librarySortSearchHelper": "While you search, the best matches come first.",
+  "noteNotebook": "Notebook",
+  "noteFilterAll": "All",
+  "noteFilterGeneral": "General",
+  "noteFilterExercises": "Exercises",
+  "noteFilterMachines": "Machines",
+  "noteFilterWorkouts": "Workouts",
+  "noteNew": "New note",
+  "noteAdd": "Add note",
+  "noteEditTitle": "Note",
+  "noteBody": "Note",
+  "noteBodyHint": "Seat on 4, grip just outside the rings",
+  "notePin": "Pin",
+  "notePinHelpLogging": "Pinned notes show while you log it.",
+  "notePinHelpGeneral": "Pinned notes stay at the top.",
+  "notePinned": "Pinned",
+  "noteDelete": "Delete note",
+  "noteDeletedToast": "Note deleted",
+  "noteSectionTitle": "Notes",
+  "noteEmptyTitle": "No notes yet",
+  "noteEmptyMessage": "Write down settings, cues and anything else you want to remember.",
+  "noteExercisesEmpty": "Add notes to an exercise from its page.",
+  "noteMachinesEmpty": "Add notes to a machine from its page in the library.",
+  "noteOpenLibrary": "Open the library",
+  "noteOpenHistory": "Open history",
+  "noteWorkoutsEmpty": "Notes you write on a finished workout show here.",
+  "noteExerciseEmpty": "Pinned notes show while you log this exercise.",
+  "noteMachineEmpty": "Pinned notes show while you log on this machine."
 }

@@ -13,6 +13,8 @@ import '../../../core/units/load.dart';
 import '../../../core/units/number_format.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/domain/tracking_type.dart';
+import '../../notes/application/notes_providers.dart';
+import '../../notes/domain/note.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../progress/presentation/progress_format.dart';
 import '../../settings/domain/settings.dart';
@@ -55,6 +57,15 @@ class SessionExerciseCard extends ConsumerWidget {
     final equipment = entry.equipmentId == null ? null : ref.watch(equipmentItemProvider(entry.equipmentId!)).value;
     final machines = ref.watch(linkedEquipmentProvider(entry.exerciseId)).value ?? const [];
     final setupNote = machines.firstWhereOrNull((m) => m.equipment.id == entry.equipmentId)?.setupNotes;
+    final noteKey = (exerciseId: entry.exerciseId, equipmentId: entry.equipmentId);
+    final pinnedNotes = ref.watch(pinnedNotesForLoggingProvider(noteKey)).value ?? const <Note>[];
+    // The setup note and pinned exercise and machine notes carry the pin; this entry's own note
+    // carries a sticky note.
+    final notes = [
+      if (setupNote != null) (setupNote, true),
+      for (final n in pinnedNotes) (n.body, true),
+      if (entry.notes != null) (entry.notes!, false),
+    ];
     final settings = ref.watch(settingsProvider).value ?? const Settings();
 
     final unit = equipment?.loadUnit ?? settings.defaultUnit;
@@ -128,13 +139,13 @@ class SessionExerciseCard extends ConsumerWidget {
               ],
             ),
           ),
-          if (setupNote != null || entry.notes != null)
+          if (notes.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(SwSpace.sm, SwSpace.xxs, SwSpace.sm, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final note in [?setupNote, ?entry.notes])
+                  for (final (note, pinned) in notes)
                     Padding(
                       padding: const EdgeInsets.only(bottom: SwSpace.xxs),
                       child: Row(
@@ -143,7 +154,7 @@ class SessionExerciseCard extends ConsumerWidget {
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
                             child: Icon(
-                              note == setupNote ? LucideIcons.pin : LucideIcons.stickyNote,
+                              pinned ? LucideIcons.pin : LucideIcons.stickyNote,
                               size: 14,
                               color: sw.colors.muted,
                             ),

@@ -13,6 +13,9 @@ import '../features/history/presentation/history_screen.dart';
 import '../features/history/presentation/session_screen.dart';
 import '../features/history/presentation/trash_screen.dart';
 import '../features/library/presentation/library_screen.dart';
+import '../features/notes/presentation/notebook_screen.dart';
+import '../features/organization/presentation/collection_screen.dart';
+import '../features/organization/presentation/tags_screen.dart';
 import '../features/progress/presentation/exercise_progress_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
@@ -52,6 +55,12 @@ abstract final class Routes {
   static const templates = '/templates';
   static const template = '/template/:id';
   static String templatePath(String id) => '/template/$id';
+
+  // Collections, tags and notes (Phase 4)
+  static const collection = '/collection/:id';
+  static String collectionPath(String id) => '/collection/$id';
+  static const tags = '/tags';
+  static const notes = '/notes';
 
   static const settings = '/settings';
   static const credits = '/settings/credits';
@@ -102,6 +111,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Templates
       GoRoute(path: Routes.templates, builder: (_, _) => const TemplatesScreen()),
       GoRoute(path: Routes.template, builder: (_, s) => TemplateScreen(templateId: _id(s))),
+      // Collections, tags and notes
+      GoRoute(path: Routes.collection, builder: (_, s) => CollectionScreen(collectionId: _id(s))),
+      GoRoute(path: Routes.tags, builder: (_, _) => const TagsScreen()),
+      GoRoute(path: Routes.notes, builder: (_, _) => const NotebookScreen()),
 
       // Settings
       GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),

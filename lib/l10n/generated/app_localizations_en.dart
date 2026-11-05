@@ -1140,7 +1140,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipmentModel => 'Model';
 
   @override
-  String get equipmentNotes => 'Notes';
+  String get equipmentNotes => 'Description';
 
   @override
   String equipmentSetupNoteFor(String exercise) {
@@ -1835,4 +1835,263 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get templateMachine => 'Machine';
+
+  @override
+  String get collectionsTitle => 'Collections';
+
+  @override
+  String get collectionNew => 'New collection';
+
+  @override
+  String get collectionName => 'Name';
+
+  @override
+  String get collectionNameHint => 'Machines I usually use';
+
+  @override
+  String collectionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exercises',
+      one: '1 exercise',
+      zero: 'No exercises',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collectionsEmptyTitle => 'No collections yet';
+
+  @override
+  String get collectionsEmptyMessage =>
+      'Keep exercises you use together in one list, like the machines at your gym.';
+
+  @override
+  String get collectionEmptyTitle => 'Nothing in this collection yet';
+
+  @override
+  String get collectionEmptyMessage =>
+      'Add the exercises you want to keep together.';
+
+  @override
+  String get collectionAddExercise => 'Add exercise';
+
+  @override
+  String get collectionRename => 'Rename collection';
+
+  @override
+  String get collectionDelete => 'Delete collection';
+
+  @override
+  String get collectionDeleteTitle => 'Delete this collection?';
+
+  @override
+  String get collectionDeleteMessage =>
+      'Only the list goes. The exercises stay in your library.';
+
+  @override
+  String get collectionDeletedToast => 'Collection deleted';
+
+  @override
+  String get collectionRemovedToast => 'Removed from the collection';
+
+  @override
+  String get collectionMoveUp => 'Move up';
+
+  @override
+  String get collectionMoveDown => 'Move down';
+
+  @override
+  String get collectionRemove => 'Remove from collection';
+
+  @override
+  String collectionRowOptions(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String get collectionNotFound => 'This collection no longer exists.';
+
+  @override
+  String get collectionAddTo => 'Add to collection';
+
+  @override
+  String get collectionNoneForExercise => 'Not in any collection yet.';
+
+  @override
+  String get collectionPickerEmpty =>
+      'No collections yet. Make the first one here.';
+
+  @override
+  String get tagsTitle => 'Tags';
+
+  @override
+  String get tagAdd => 'Add tag';
+
+  @override
+  String get tagNew => 'New tag';
+
+  @override
+  String get tagNewHint => 'Home gym, rehab, warm-up';
+
+  @override
+  String get tagCreate => 'Add';
+
+  @override
+  String get tagManage => 'Manage tags';
+
+  @override
+  String get tagName => 'Name';
+
+  @override
+  String tagCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exercises',
+      one: '1 exercise',
+      zero: 'No exercises',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tagsEmptyTitle => 'No tags yet';
+
+  @override
+  String get tagsEmptyMessage =>
+      'Tag exercises from their page, then filter the library by tag.';
+
+  @override
+  String get tagSheetEmpty => 'No tags yet. Type the first one below.';
+
+  @override
+  String get tagRename => 'Rename tag';
+
+  @override
+  String get tagDelete => 'Delete tag';
+
+  @override
+  String tagDeleteTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get tagDeleteMessage =>
+      'It comes off every exercise. The exercises stay.';
+
+  @override
+  String get tagDeletedToast => 'Tag deleted';
+
+  @override
+  String get tagDuplicate => 'Another tag already has this name.';
+
+  @override
+  String get librarySortLabel => 'Sort';
+
+  @override
+  String get librarySortTitle => 'Sort exercises';
+
+  @override
+  String get librarySortName => 'Name';
+
+  @override
+  String get librarySortRecent => 'Recently used';
+
+  @override
+  String get librarySortFrequent => 'Most used';
+
+  @override
+  String get librarySortShortRecent => 'Recent';
+
+  @override
+  String get librarySortSearchHelper =>
+      'While you search, the best matches come first.';
+
+  @override
+  String get noteNotebook => 'Notebook';
+
+  @override
+  String get noteFilterAll => 'All';
+
+  @override
+  String get noteFilterGeneral => 'General';
+
+  @override
+  String get noteFilterExercises => 'Exercises';
+
+  @override
+  String get noteFilterMachines => 'Machines';
+
+  @override
+  String get noteFilterWorkouts => 'Workouts';
+
+  @override
+  String get noteNew => 'New note';
+
+  @override
+  String get noteAdd => 'Add note';
+
+  @override
+  String get noteEditTitle => 'Note';
+
+  @override
+  String get noteBody => 'Note';
+
+  @override
+  String get noteBodyHint => 'Seat on 4, grip just outside the rings';
+
+  @override
+  String get notePin => 'Pin';
+
+  @override
+  String get notePinHelpLogging => 'Pinned notes show while you log it.';
+
+  @override
+  String get notePinHelpGeneral => 'Pinned notes stay at the top.';
+
+  @override
+  String get notePinned => 'Pinned';
+
+  @override
+  String get noteDelete => 'Delete note';
+
+  @override
+  String get noteDeletedToast => 'Note deleted';
+
+  @override
+  String get noteSectionTitle => 'Notes';
+
+  @override
+  String get noteEmptyTitle => 'No notes yet';
+
+  @override
+  String get noteEmptyMessage =>
+      'Write down settings, cues and anything else you want to remember.';
+
+  @override
+  String get noteExercisesEmpty => 'Add notes to an exercise from its page.';
+
+  @override
+  String get noteMachinesEmpty =>
+      'Add notes to a machine from its page in the library.';
+
+  @override
+  String get noteOpenLibrary => 'Open the library';
+
+  @override
+  String get noteOpenHistory => 'Open history';
+
+  @override
+  String get noteWorkoutsEmpty =>
+      'Notes you write on a finished workout show here.';
+
+  @override
+  String get noteExerciseEmpty =>
+      'Pinned notes show while you log this exercise.';
+
+  @override
+  String get noteMachineEmpty =>
+      'Pinned notes show while you log on this machine.';
 }

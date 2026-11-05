@@ -2065,7 +2065,7 @@ abstract class AppLocalizations {
   /// No description provided for @equipmentNotes.
   ///
   /// In en, this message translates to:
-  /// **'Notes'**
+  /// **'Description'**
   String get equipmentNotes;
 
   /// No description provided for @equipmentSetupNoteFor.
@@ -3160,6 +3160,456 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Machine'**
   String get templateMachine;
+
+  /// No description provided for @collectionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get collectionsTitle;
+
+  /// No description provided for @collectionNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New collection'**
+  String get collectionNew;
+
+  /// No description provided for @collectionName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get collectionName;
+
+  /// No description provided for @collectionNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Machines I usually use'**
+  String get collectionNameHint;
+
+  /// No description provided for @collectionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No exercises} =1{1 exercise} other{{count} exercises}}'**
+  String collectionCount(int count);
+
+  /// No description provided for @collectionsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No collections yet'**
+  String get collectionsEmptyTitle;
+
+  /// No description provided for @collectionsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep exercises you use together in one list, like the machines at your gym.'**
+  String get collectionsEmptyMessage;
+
+  /// No description provided for @collectionEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this collection yet'**
+  String get collectionEmptyTitle;
+
+  /// No description provided for @collectionEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the exercises you want to keep together.'**
+  String get collectionEmptyMessage;
+
+  /// No description provided for @collectionAddExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Add exercise'**
+  String get collectionAddExercise;
+
+  /// No description provided for @collectionRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename collection'**
+  String get collectionRename;
+
+  /// No description provided for @collectionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete collection'**
+  String get collectionDelete;
+
+  /// No description provided for @collectionDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this collection?'**
+  String get collectionDeleteTitle;
+
+  /// No description provided for @collectionDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the list goes. The exercises stay in your library.'**
+  String get collectionDeleteMessage;
+
+  /// No description provided for @collectionDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection deleted'**
+  String get collectionDeletedToast;
+
+  /// No description provided for @collectionRemovedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from the collection'**
+  String get collectionRemovedToast;
+
+  /// No description provided for @collectionMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get collectionMoveUp;
+
+  /// No description provided for @collectionMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get collectionMoveDown;
+
+  /// No description provided for @collectionRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from collection'**
+  String get collectionRemove;
+
+  /// No description provided for @collectionRowOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String collectionRowOptions(String name);
+
+  /// No description provided for @collectionNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This collection no longer exists.'**
+  String get collectionNotFound;
+
+  /// No description provided for @collectionAddTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to collection'**
+  String get collectionAddTo;
+
+  /// No description provided for @collectionNoneForExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in any collection yet.'**
+  String get collectionNoneForExercise;
+
+  /// No description provided for @collectionPickerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No collections yet. Make the first one here.'**
+  String get collectionPickerEmpty;
+
+  /// No description provided for @tagsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tagsTitle;
+
+  /// No description provided for @tagAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get tagAdd;
+
+  /// No description provided for @tagNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New tag'**
+  String get tagNew;
+
+  /// No description provided for @tagNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Home gym, rehab, warm-up'**
+  String get tagNewHint;
+
+  /// No description provided for @tagCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get tagCreate;
+
+  /// No description provided for @tagManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage tags'**
+  String get tagManage;
+
+  /// No description provided for @tagName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get tagName;
+
+  /// No description provided for @tagCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No exercises} =1{1 exercise} other{{count} exercises}}'**
+  String tagCount(int count);
+
+  /// No description provided for @tagsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet'**
+  String get tagsEmptyTitle;
+
+  /// No description provided for @tagsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag exercises from their page, then filter the library by tag.'**
+  String get tagsEmptyMessage;
+
+  /// No description provided for @tagSheetEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet. Type the first one below.'**
+  String get tagSheetEmpty;
+
+  /// No description provided for @tagRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename tag'**
+  String get tagRename;
+
+  /// No description provided for @tagDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag'**
+  String get tagDelete;
+
+  /// No description provided for @tagDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String tagDeleteTitle(String name);
+
+  /// No description provided for @tagDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It comes off every exercise. The exercises stay.'**
+  String get tagDeleteMessage;
+
+  /// No description provided for @tagDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag deleted'**
+  String get tagDeletedToast;
+
+  /// No description provided for @tagDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Another tag already has this name.'**
+  String get tagDuplicate;
+
+  /// No description provided for @librarySortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get librarySortLabel;
+
+  /// No description provided for @librarySortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort exercises'**
+  String get librarySortTitle;
+
+  /// No description provided for @librarySortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get librarySortName;
+
+  /// No description provided for @librarySortRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently used'**
+  String get librarySortRecent;
+
+  /// No description provided for @librarySortFrequent.
+  ///
+  /// In en, this message translates to:
+  /// **'Most used'**
+  String get librarySortFrequent;
+
+  /// No description provided for @librarySortShortRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get librarySortShortRecent;
+
+  /// No description provided for @librarySortSearchHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'While you search, the best matches come first.'**
+  String get librarySortSearchHelper;
+
+  /// No description provided for @noteNotebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Notebook'**
+  String get noteNotebook;
+
+  /// No description provided for @noteFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get noteFilterAll;
+
+  /// No description provided for @noteFilterGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get noteFilterGeneral;
+
+  /// No description provided for @noteFilterExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get noteFilterExercises;
+
+  /// No description provided for @noteFilterMachines.
+  ///
+  /// In en, this message translates to:
+  /// **'Machines'**
+  String get noteFilterMachines;
+
+  /// No description provided for @noteFilterWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get noteFilterWorkouts;
+
+  /// No description provided for @noteNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New note'**
+  String get noteNew;
+
+  /// No description provided for @noteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get noteAdd;
+
+  /// No description provided for @noteEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get noteEditTitle;
+
+  /// No description provided for @noteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get noteBody;
+
+  /// No description provided for @noteBodyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Seat on 4, grip just outside the rings'**
+  String get noteBodyHint;
+
+  /// No description provided for @notePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get notePin;
+
+  /// No description provided for @notePinHelpLogging.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned notes show while you log it.'**
+  String get notePinHelpLogging;
+
+  /// No description provided for @notePinHelpGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned notes stay at the top.'**
+  String get notePinHelpGeneral;
+
+  /// No description provided for @notePinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get notePinned;
+
+  /// No description provided for @noteDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note'**
+  String get noteDelete;
+
+  /// No description provided for @noteDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Note deleted'**
+  String get noteDeletedToast;
+
+  /// No description provided for @noteSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get noteSectionTitle;
+
+  /// No description provided for @noteEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes yet'**
+  String get noteEmptyTitle;
+
+  /// No description provided for @noteEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down settings, cues and anything else you want to remember.'**
+  String get noteEmptyMessage;
+
+  /// No description provided for @noteExercisesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add notes to an exercise from its page.'**
+  String get noteExercisesEmpty;
+
+  /// No description provided for @noteMachinesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add notes to a machine from its page in the library.'**
+  String get noteMachinesEmpty;
+
+  /// No description provided for @noteOpenLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the library'**
+  String get noteOpenLibrary;
+
+  /// No description provided for @noteOpenHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Open history'**
+  String get noteOpenHistory;
+
+  /// No description provided for @noteWorkoutsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes you write on a finished workout show here.'**
+  String get noteWorkoutsEmpty;
+
+  /// No description provided for @noteExerciseEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned notes show while you log this exercise.'**
+  String get noteExerciseEmpty;
+
+  /// No description provided for @noteMachineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned notes show while you log on this machine.'**
+  String get noteMachineEmpty;
 }
 
 class _AppLocalizationsDelegate

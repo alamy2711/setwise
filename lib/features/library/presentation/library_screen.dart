@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../app/providers.dart';
 import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/l10n/labels.dart';
@@ -13,10 +14,14 @@ import '../../equipment/domain/equipment.dart';
 import '../../exercises/application/exercise_providers.dart';
 import '../../exercises/domain/exercise.dart';
 import '../../exercises/presentation/exercise_row.dart';
+import '../../organization/application/organization_providers.dart';
+import '../../organization/domain/organization.dart';
+import '../../organization/presentation/organization_sheets.dart';
 
-enum LibrarySegment { exercises, equipment }
+enum LibrarySegment { exercises, equipment, collections }
 
-/// Library tab: the exercise library (search, categories, filters) and the user's equipment.
+/// Library tab: the exercise library (search, categories, filters, sort), the user's equipment
+/// and their collections.
 class LibraryScreen extends ConsumerStatefulWidget {
   const LibraryScreen({super.key});
 
@@ -36,10 +41,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     super.dispose();
   }
 
-  ExerciseQuery get _effectiveQuery => _query.copyWith(categoryIds: {?_categoryId});
+  /// Tags deleted since they were chosen drop out of the filter.
+  Set<String> _liveTagIds(List<ExerciseTag>? tags) =>
+      tags == null ? _query.tagIds : _query.tagIds.intersection({for (final t in tags) t.id});
 
-  int get _activeFilters =>
-      _query.muscleIds.length + _query.equipmentKindIds.length + (_query.includeArchived ? 1 : 0);
+  ExerciseQuery _effectiveQuery(Set<String> tagIds) => _query.copyWith(categoryIds: {?_categoryId}, tagIds: tagIds);
+
+  int _activeFilters(Set<String> tagIds) =>
+      _query.muscleIds.length + _query.equipmentKindIds.length + tagIds.length + (_query.includeArchived ? 1 : 0);
 
   Future<void> _newExercise([String? name]) async {
     final id = await context.push<String>(Routes.exerciseNew, extra: name);
@@ -56,17 +65,29 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         ),
       );
 
+  Future<void> _newCollection() async {
+    final id = await createCollectionFlow(context, ref.read(organizationRepositoryProvider));
+    if (id != null && mounted) await context.push<void>(Routes.collectionPath(id));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final exercises = _segment == LibrarySegment.exercises;
     return SwScrollPage(
       title: l.libraryTitle,
       actions: [
         SwIconButton(
           icon: LucideIcons.plus,
-          semanticLabel: exercises ? l.libraryNewExercise : l.libraryNewEquipment,
-          onPressed: exercises ? _newExercise : () => context.push<String>(Routes.equipmentNew),
+          semanticLabel: switch (_segment) {
+            LibrarySegment.exercises => l.libraryNewExercise,
+            LibrarySegment.equipment => l.libraryNewEquipment,
+            LibrarySegment.collections => l.collectionNew,
+          },
+          onPressed: switch (_segment) {
+            LibrarySegment.exercises => _newExercise,
+            LibrarySegment.equipment => () => context.push<String>(Routes.equipmentNew),
+            LibrarySegment.collections => _newCollection,
+          },
         ),
         const SizedBox(width: SwSpace.xs),
       ],
@@ -78,20 +99,28 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               segments: [
                 (LibrarySegment.exercises, l.libraryExercises),
                 (LibrarySegment.equipment, l.libraryEquipment),
+                (LibrarySegment.collections, l.collectionsTitle),
               ],
               value: _segment,
               onChanged: (s) => setState(() => _segment = s),
             ),
           ),
         ),
-        if (exercises) ..._exerciseSlivers(l) else ..._equipmentSlivers(l),
+        ...switch (_segment) {
+          LibrarySegment.exercises => _exerciseSlivers(l),
+          LibrarySegment.equipment => _equipmentSlivers(l),
+          LibrarySegment.collections => _collectionSlivers(l),
+        },
       ],
     );
   }
 
   List<Widget> _exerciseSlivers(AppLocalizations l) {
     final taxonomy = ref.watch(exerciseTaxonomyProvider).value;
-    final list = ref.watch(exercisesProvider(_effectiveQuery));
+    final tagIds = _liveTagIds(ref.watch(tagsProvider).value);
+    final list = ref.watch(libraryExercisesProvider(_effectiveQuery(tagIds)));
+    final sort = ref.watch(librarySortProvider);
+    final activeFilters = _activeFilters(tagIds);
     final pinned = ref.watch(pinnedIdsProvider).value ?? const [];
     final favorites = ref.watch(favoriteIdsProvider).value ?? const {};
     final sw = context.sw;
@@ -134,17 +163,28 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(SwSpace.gutter, 0, SwSpace.sm, SwSpace.xs),
-          child: Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: SwSpace.sm,
+          child: Row(
             children: [
-              Text(
-                list.value == null ? '' : l.libraryResultCount(list.value!.length),
-                style: sw.text.caption.copyWith(color: sw.colors.muted),
+              Expanded(
+                child: Text(
+                  list.value == null ? '' : l.libraryResultCount(list.value!.length),
+                  style: sw.text.caption.copyWith(color: sw.colors.muted),
+                ),
+              ),
+              MergeSemantics(
+                child: Semantics(
+                  label: l.librarySortLabel,
+                  child: SwButton(
+                    label: librarySortShortName(l, sort),
+                    icon: LucideIcons.arrowUpDown,
+                    variant: SwButtonVariant.ghost,
+                    size: SwButtonSize.compact,
+                    onPressed: () => showLibrarySortSheet(context, ref, sort),
+                  ),
+                ),
               ),
               SwButton(
-                label: _activeFilters == 0 ? l.libraryFilters : l.libraryFiltersActive(_activeFilters),
+                label: activeFilters == 0 ? l.libraryFilters : l.libraryFiltersActive(activeFilters),
                 icon: LucideIcons.slidersHorizontal,
                 variant: SwButtonVariant.ghost,
                 size: SwButtonSize.compact,
@@ -242,6 +282,49 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       ),
     ];
   }
+
+  List<Widget> _collectionSlivers(AppLocalizations l) {
+    final items = ref.watch(collectionsProvider);
+    final faint = context.sw.colors.faint;
+    return [
+      const SliverToBoxAdapter(child: SizedBox(height: SwSpace.md)),
+      ...items.when(
+        loading: () => [const SliverToBoxAdapter(child: SwGutter(child: SwSkeleton(width: double.infinity, height: 56)))],
+        error: (_, _) => [SliverToBoxAdapter(child: SwGutter(child: SwErrorBlock(message: l.genericError)))],
+        data: (list) => list.isEmpty
+            ? [
+                SliverToBoxAdapter(
+                  child: SwGutter(
+                    child: SwCard(
+                      padding: EdgeInsets.zero,
+                      child: SwEmptyState(
+                        title: l.collectionsEmptyTitle,
+                        message: l.collectionsEmptyMessage,
+                        actionLabel: l.collectionNew,
+                        actionIcon: LucideIcons.plus,
+                        onAction: _newCollection,
+                      ),
+                    ),
+                  ),
+                ),
+              ]
+            : [
+                _CardSliver(
+                  child: SliverList.separated(
+                    itemCount: list.length,
+                    separatorBuilder: (_, _) => const SwDivider(),
+                    itemBuilder: (context, i) => SwListRow(
+                      title: list[i].name,
+                      subtitle: l.collectionCount(list[i].count),
+                      trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: faint),
+                      onTap: () => context.push<void>(Routes.collectionPath(list[i].id)),
+                    ),
+                  ),
+                ),
+              ],
+      ),
+    ];
+  }
 }
 
 /// "Machine · kg · step 2.5 · City gym".
@@ -327,6 +410,44 @@ class _FilterSheetState extends State<_FilterSheet> {
             ],
           ),
           const SizedBox(height: SwSpace.lg),
+          Consumer(
+            builder: (context, ref, _) {
+              final tags = ref.watch(tagsProvider).value ?? const <ExerciseTag>[];
+              if (tags.isEmpty) return const SizedBox.shrink();
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(child: Text(l.tagsTitle, style: sw.text.label.copyWith(color: sw.colors.muted))),
+                      SwButton(
+                        label: l.tagManage,
+                        variant: SwButtonVariant.ghost,
+                        size: SwButtonSize.compact,
+                        onPressed: () {
+                          final router = GoRouter.of(context);
+                          Navigator.of(context).pop();
+                          router.push<void>(Routes.tags);
+                        },
+                      ),
+                    ],
+                  ),
+                  Wrap(
+                    spacing: SwSpace.sm,
+                    children: [
+                      for (final tag in tags)
+                        SwChip(
+                          label: tag.name,
+                          selected: _q.tagIds.contains(tag.id),
+                          onChanged: (on) => _set(_q.copyWith(tagIds: _toggle(_q.tagIds, tag.id, on))),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: SwSpace.lg),
+                ],
+              );
+            },
+          ),
           Wrap(
             children: [
               SwChip(
