@@ -15,6 +15,8 @@ import '../core/notifications/notification_permission.dart';
 import '../core/notifications/rest_notifications.dart';
 import '../core/time/clock.dart';
 import '../features/body/data/photo_store.dart';
+import '../features/health/application/health_providers.dart';
+import '../features/health/data/plugin_health_gateway.dart';
 import '../features/workout/data/drift_workout_repository.dart';
 import 'app.dart';
 import 'providers.dart';
@@ -50,6 +52,7 @@ Future<void> bootstrap() async {
         restNotificationsProvider.overrideWithValue(notifications),
         notificationPermissionProvider.overrideWithValue(notifications),
         photoStoreProvider.overrideWithValue(photos),
+        healthGatewayProvider.overrideWithValue(PluginHealthGateway()),
       ],
       child: const SetwiseApp(),
     ),

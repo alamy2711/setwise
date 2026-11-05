@@ -4443,6 +4443,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No sleep logged'**
   String get checkinNoSleep;
+
+  /// No description provided for @healthSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect'**
+  String get healthSettingsTitle;
+
+  /// No description provided for @healthSyncSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync with Health Connect'**
+  String get healthSyncSwitch;
+
+  /// No description provided for @healthSyncHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Body weight both ways, steps read only.'**
+  String get healthSyncHelp;
+
+  /// No description provided for @healthSyncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get healthSyncNow;
+
+  /// No description provided for @healthStatusSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get healthStatusSyncing;
+
+  /// No description provided for @healthStatusNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get healthStatusNever;
+
+  /// No description provided for @healthStatusJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced just now'**
+  String get healthStatusJustNow;
+
+  /// No description provided for @healthStatusMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {minutes} min ago'**
+  String healthStatusMinutes(int minutes);
+
+  /// No description provided for @healthStatusHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{Synced 1 hour ago} other{Synced {hours} hours ago}}'**
+  String healthStatusHours(int hours);
+
+  /// No description provided for @healthStatusDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {date}'**
+  String healthStatusDate(String date);
+
+  /// No description provided for @healthProblemPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission needed'**
+  String get healthProblemPermission;
+
+  /// No description provided for @healthProblemNotInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect isn\'t installed'**
+  String get healthProblemNotInstalled;
+
+  /// No description provided for @healthProblemNeedsUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect needs an update'**
+  String get healthProblemNeedsUpdate;
+
+  /// No description provided for @healthProblemUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect isn\'t available on this phone'**
+  String get healthProblemUnsupported;
+
+  /// No description provided for @healthProblemFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sync failed'**
+  String get healthProblemFailed;
+
+  /// No description provided for @healthFixPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to allow access'**
+  String get healthFixPermission;
+
+  /// No description provided for @healthFixInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to get it from Google Play'**
+  String get healthFixInstall;
+
+  /// No description provided for @healthFixRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to try again'**
+  String get healthFixRetry;
+
+  /// No description provided for @healthPrivacyRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get healthPrivacyRow;
+
+  /// No description provided for @healthEnabledToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is on'**
+  String get healthEnabledToast;
+
+  /// No description provided for @healthDeniedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission needed to sync'**
+  String get healthDeniedToast;
+
+  /// No description provided for @healthStillDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Setwise in Health Connect, App permissions'**
+  String get healthStillDenied;
+
+  /// No description provided for @healthDisabledToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is off. Imported weights stay.'**
+  String get healthDisabledToast;
+
+  /// No description provided for @healthSyncedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get healthSyncedToast;
+
+  /// No description provided for @healthStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get healthStepsTitle;
+
+  /// No description provided for @healthStepsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'steps today'**
+  String get healthStepsToday;
+
+  /// No description provided for @healthStepsAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day average {steps}'**
+  String healthStepsAverage(String steps);
+
+  /// No description provided for @healthStepsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{steps} steps'**
+  String healthStepsCount(String steps);
+
+  /// No description provided for @healthStepsChartSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps, last {days} days. Today {today}, 7-day average {average}.'**
+  String healthStepsChartSemantics(int days, String today, String average);
+
+  /// No description provided for @healthStepsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No steps in the last 30 days.'**
+  String get healthStepsEmpty;
+
+  /// No description provided for @healthStepsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read steps.'**
+  String get healthStepsFailed;
+
+  /// No description provided for @healthOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get healthOpenSettings;
+
+  /// No description provided for @healthPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect'**
+  String get healthPrivacyTitle;
+
+  /// No description provided for @healthPrivacyReadsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads'**
+  String get healthPrivacyReadsTitle;
+
+  /// No description provided for @healthPrivacyReads.
+  ///
+  /// In en, this message translates to:
+  /// **'Body weight and steps from the last 30 days. Weights from other apps are read-only here. Steps are never stored.'**
+  String get healthPrivacyReads;
+
+  /// No description provided for @healthPrivacyWritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Writes'**
+  String get healthPrivacyWritesTitle;
+
+  /// No description provided for @healthPrivacyWrites.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the body weight you log in Setwise, with your edits and deletions.'**
+  String get healthPrivacyWrites;
+
+  /// No description provided for @healthPrivacyWhereTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays on your phone'**
+  String get healthPrivacyWhereTitle;
+
+  /// No description provided for @healthPrivacyWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing leaves your phone. Setwise has no account and no server.'**
+  String get healthPrivacyWhere;
+
+  /// No description provided for @healthPrivacyRevokeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it off'**
+  String get healthPrivacyRevokeTitle;
+
+  /// No description provided for @healthPrivacyRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off sync in Settings. To revoke access, open Health Connect, then App permissions, then Setwise.'**
+  String get healthPrivacyRevoke;
+
+  /// No description provided for @healthImportedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From Health Connect'**
+  String get healthImportedLabel;
+
+  /// No description provided for @healthImportedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only. Change it in the app that recorded it.'**
+  String get healthImportedMessage;
+
+  /// No description provided for @healthImportedOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by {app}'**
+  String healthImportedOrigin(String app);
+
+  /// No description provided for @healthImportedSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'from Health Connect, read-only'**
+  String get healthImportedSemantics;
 }
 
 class _AppLocalizationsDelegate
