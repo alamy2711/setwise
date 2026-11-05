@@ -2133,6 +2133,685 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Home, City gym'**
   String get gymNameHint;
+
+  /// No description provided for @progressOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get progressOverview;
+
+  /// No description provided for @progressExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get progressExercises;
+
+  /// No description provided for @periodToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get periodToday;
+
+  /// No description provided for @periodThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get periodThisWeek;
+
+  /// No description provided for @periodAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get periodAllTime;
+
+  /// No description provided for @periodPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get periodPickTitle;
+
+  /// No description provided for @periodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get periodWeek;
+
+  /// No description provided for @periodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get periodMonth;
+
+  /// No description provided for @periodYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get periodYear;
+
+  /// No description provided for @periodPickDay.
+  ///
+  /// In en, this message translates to:
+  /// **'A day…'**
+  String get periodPickDay;
+
+  /// No description provided for @periodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'A date range…'**
+  String get periodCustom;
+
+  /// No description provided for @periodPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous period'**
+  String get periodPrevious;
+
+  /// No description provided for @periodNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next period'**
+  String get periodNext;
+
+  /// No description provided for @periodChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change period, {current}'**
+  String periodChange(String current);
+
+  /// No description provided for @periodComparedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes compared with {period}.'**
+  String periodComparedWith(String period);
+
+  /// No description provided for @statWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get statWorkouts;
+
+  /// No description provided for @statVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get statVolume;
+
+  /// No description provided for @statSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets'**
+  String get statSets;
+
+  /// No description provided for @statReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get statReps;
+
+  /// No description provided for @statAverageTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Average time'**
+  String get statAverageTime;
+
+  /// No description provided for @statPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Per week'**
+  String get statPerWeek;
+
+  /// No description provided for @statFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up sets aren\'t counted. Volume is weight × reps on weighted exercises.'**
+  String get statFootnote;
+
+  /// No description provided for @statChangeSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}, {change} from the previous period.'**
+  String statChangeSemantic(String label, String value, String change);
+
+  /// No description provided for @chartVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get chartVolume;
+
+  /// No description provided for @chartSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets'**
+  String get chartSets;
+
+  /// No description provided for @chartWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get chartWorkouts;
+
+  /// No description provided for @progressNoWorkoutsInPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'No workouts in this period.'**
+  String get progressNoWorkoutsInPeriod;
+
+  /// No description provided for @progressNoWorkoutsInPeriodHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another period, or log a workout from Train.'**
+  String get progressNoWorkoutsInPeriodHelp;
+
+  /// No description provided for @consistencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Consistency'**
+  String get consistencyTitle;
+
+  /// No description provided for @consistencyWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{trained} of {total} weeks'**
+  String consistencyWeeks(int trained, int total);
+
+  /// No description provided for @consistencyStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No streak right now} =1{1-week streak} other{{count}-week streak}}'**
+  String consistencyStreak(int count);
+
+  /// No description provided for @consistencyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks with at least one workout, over the 12 weeks up to the end of this period.'**
+  String get consistencyHelp;
+
+  /// No description provided for @musclesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles'**
+  String get musclesTitle;
+
+  /// No description provided for @musclesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets per muscle. A set counts fully for the muscles an exercise mainly works and half for the ones that assist.'**
+  String get musclesHelp;
+
+  /// No description provided for @regionUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'Upper body'**
+  String get regionUpper;
+
+  /// No description provided for @regionLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower body'**
+  String get regionLower;
+
+  /// No description provided for @regionCore.
+  ///
+  /// In en, this message translates to:
+  /// **'Core'**
+  String get regionCore;
+
+  /// No description provided for @musclesSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} sets'**
+  String musclesSets(String value);
+
+  /// No description provided for @musclesShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{share} of sets'**
+  String musclesShare(String share);
+
+  /// No description provided for @showAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get showAll;
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @mostTrainedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Most trained'**
+  String get mostTrainedTitle;
+
+  /// No description provided for @progressWorkoutsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 workout} other{{count} workouts}}'**
+  String progressWorkoutsCount(int count);
+
+  /// No description provided for @mostImprovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Most improved'**
+  String get mostImprovedTitle;
+
+  /// No description provided for @mostImprovedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Change in best e1RM from the first to the last workout of this period, on the same machine.'**
+  String get mostImprovedHelp;
+
+  /// No description provided for @mostImprovedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs at least two workouts of the same exercise on the same machine in this period.'**
+  String get mostImprovedNone;
+
+  /// No description provided for @mostImprovedChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to}'**
+  String mostImprovedChange(String from, String to);
+
+  /// No description provided for @recordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get recordsTitle;
+
+  /// No description provided for @recordsRecentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Records, last 90 days'**
+  String get recordsRecentTitle;
+
+  /// No description provided for @recordsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No records in this period.'**
+  String get recordsEmpty;
+
+  /// No description provided for @recordsEmptyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A record is a set or workout that beats everything before it on the same exercise and machine.'**
+  String get recordsEmptyHelp;
+
+  /// No description provided for @recordHeaviest.
+  ///
+  /// In en, this message translates to:
+  /// **'Heaviest'**
+  String get recordHeaviest;
+
+  /// No description provided for @recordE1rm.
+  ///
+  /// In en, this message translates to:
+  /// **'Best e1RM'**
+  String get recordE1rm;
+
+  /// No description provided for @recordRepsAtLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Most reps at this weight'**
+  String get recordRepsAtLoad;
+
+  /// No description provided for @recordMostReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Most reps'**
+  String get recordMostReps;
+
+  /// No description provided for @recordSessionVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Best workout volume'**
+  String get recordSessionVolume;
+
+  /// No description provided for @recordLongestDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest'**
+  String get recordLongestDuration;
+
+  /// No description provided for @recordLongestDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Farthest'**
+  String get recordLongestDistance;
+
+  /// No description provided for @recordBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'PR'**
+  String get recordBadge;
+
+  /// No description provided for @recordSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal record: {kinds}.'**
+  String recordSemantic(String kinds);
+
+  /// No description provided for @sessionRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 record} other{{count} records}}'**
+  String sessionRecords(int count);
+
+  /// No description provided for @progressSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your exercises'**
+  String get progressSearchHint;
+
+  /// No description provided for @progressLastTrained.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {date}'**
+  String progressLastTrained(String date);
+
+  /// No description provided for @progressExercisesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises appear here once a workout with them is finished.'**
+  String get progressExercisesEmpty;
+
+  /// No description provided for @progressExercisesNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No logged exercise matches “{query}”.'**
+  String progressExercisesNoMatch(String query);
+
+  /// No description provided for @exerciseProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get exerciseProgressTitle;
+
+  /// No description provided for @progressAllMachines.
+  ///
+  /// In en, this message translates to:
+  /// **'All machines'**
+  String get progressAllMachines;
+
+  /// No description provided for @metricE1rm.
+  ///
+  /// In en, this message translates to:
+  /// **'e1RM'**
+  String get metricE1rm;
+
+  /// No description provided for @metricWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get metricWeight;
+
+  /// No description provided for @metricReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get metricReps;
+
+  /// No description provided for @metricVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get metricVolume;
+
+  /// No description provided for @metricDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest'**
+  String get metricDuration;
+
+  /// No description provided for @metricDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get metricDistance;
+
+  /// No description provided for @range3m.
+  ///
+  /// In en, this message translates to:
+  /// **'3M'**
+  String get range3m;
+
+  /// No description provided for @range6m.
+  ///
+  /// In en, this message translates to:
+  /// **'6M'**
+  String get range6m;
+
+  /// No description provided for @range1y.
+  ///
+  /// In en, this message translates to:
+  /// **'1Y'**
+  String get range1y;
+
+  /// No description provided for @rangeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get rangeAll;
+
+  /// No description provided for @range3mLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3 months'**
+  String get range3mLong;
+
+  /// No description provided for @range6mLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 6 months'**
+  String get range6mLong;
+
+  /// No description provided for @range1yLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months'**
+  String get range1yLong;
+
+  /// No description provided for @rangeAllLong.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get rangeAllLong;
+
+  /// No description provided for @progressLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest, {date}'**
+  String progressLatest(String date);
+
+  /// No description provided for @progressBestOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Best {value}, {date}'**
+  String progressBestOn(String value, String date);
+
+  /// No description provided for @formulaEpley.
+  ///
+  /// In en, this message translates to:
+  /// **'e1RM by Epley: weight × (1 + reps ÷ 30), from sets of 12 reps or fewer.'**
+  String get formulaEpley;
+
+  /// No description provided for @formulaBrzycki.
+  ///
+  /// In en, this message translates to:
+  /// **'e1RM by Brzycki: weight × 36 ÷ (37 − reps), from sets of 12 reps or fewer.'**
+  String get formulaBrzycki;
+
+  /// No description provided for @formulaChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change formula'**
+  String get formulaChange;
+
+  /// No description provided for @progressLevelExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Machines loaded by pin position aren\'t shown with weights in kg or lb.'**
+  String get progressLevelExcluded;
+
+  /// No description provided for @progressPickMachineForRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Records are kept per machine. Pick one above to see its records.'**
+  String get progressPickMachineForRecords;
+
+  /// No description provided for @progressMachineLevelNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This machine is loaded by pin position, so weights show as levels.'**
+  String get progressMachineLevelNote;
+
+  /// No description provided for @bestSetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best by reps'**
+  String get bestSetsTitle;
+
+  /// No description provided for @bestSetsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The heaviest weight you\'ve lifted for each number of reps.'**
+  String get bestSetsHelp;
+
+  /// No description provided for @bestSetsReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 rep} other{{count} reps}}'**
+  String bestSetsReps(int count);
+
+  /// No description provided for @progressSessionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get progressSessionsTitle;
+
+  /// No description provided for @progressShowAllCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count}'**
+  String progressShowAllCount(int count);
+
+  /// No description provided for @progressChartSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{metric} over time: {count} workouts from {first} to {last}. Latest {latest}, best {best}.'**
+  String progressChartSemantics(
+    String metric,
+    int count,
+    String first,
+    String last,
+    String latest,
+    String best,
+  );
+
+  /// No description provided for @progressBarSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{metric} per period: {count} bars, total {total}.'**
+  String progressBarSemantics(String metric, int count, String total);
+
+  /// No description provided for @progressRingSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets by body region: {summary}.'**
+  String progressRingSemantics(String summary);
+
+  /// No description provided for @progressConsistencySemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts per week for the last {count} weeks.'**
+  String progressConsistencySemantics(int count);
+
+  /// No description provided for @progressOnePoint.
+  ///
+  /// In en, this message translates to:
+  /// **'One workout so far. Log another to see a trend.'**
+  String get progressOnePoint;
+
+  /// No description provided for @progressNoDataForMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'No sets with this measure in the selected range.'**
+  String get progressNoDataForMetric;
+
+  /// No description provided for @exerciseProgressNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No finished workouts with this exercise yet.'**
+  String get exerciseProgressNone;
+
+  /// No description provided for @exerciseProgressOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get exerciseProgressOpen;
+
+  /// No description provided for @exerciseProgressSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{workouts} · last {date}'**
+  String exerciseProgressSummary(String workouts, String date);
+
+  /// No description provided for @settingsProgressSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get settingsProgressSection;
+
+  /// No description provided for @settingsE1rmFormula.
+  ///
+  /// In en, this message translates to:
+  /// **'e1RM formula'**
+  String get settingsE1rmFormula;
+
+  /// No description provided for @settingsE1rmHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How estimated one-rep maxes are worked out, for every chart and record.'**
+  String get settingsE1rmHelp;
+
+  /// No description provided for @e1rmEpley.
+  ///
+  /// In en, this message translates to:
+  /// **'Epley'**
+  String get e1rmEpley;
+
+  /// No description provided for @e1rmBrzycki.
+  ///
+  /// In en, this message translates to:
+  /// **'Brzycki'**
+  String get e1rmBrzycki;
+
+  /// No description provided for @devSampleHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill with 5 years of sample workouts'**
+  String get devSampleHistory;
+
+  /// No description provided for @devSampleHistorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debug builds only, and only while no workouts exist'**
+  String get devSampleHistorySubtitle;
+
+  /// No description provided for @devSampleHistoryDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {summary}'**
+  String devSampleHistoryDone(String summary);
+
+  /// No description provided for @devSampleHistoryRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'There are workouts already. Sample data is only added to an empty log.'**
+  String get devSampleHistoryRefused;
 }
 
 class _AppLocalizationsDelegate

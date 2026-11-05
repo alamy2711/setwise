@@ -576,5 +576,317 @@
         "type": "String"
       }
     }
-  }
+  },
+  "progressOverview": "Overview",
+  "progressExercises": "Exercises",
+  "periodToday": "Today",
+  "periodThisWeek": "This week",
+  "periodAllTime": "All time",
+  "periodPickTitle": "Show",
+  "periodWeek": "Week",
+  "periodMonth": "Month",
+  "periodYear": "Year",
+  "periodPickDay": "A day…",
+  "periodCustom": "A date range…",
+  "periodPrevious": "Previous period",
+  "periodNext": "Next period",
+  "periodChange": "Change period, {current}",
+  "@periodChange": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "periodComparedWith": "Changes compared with {period}.",
+  "@periodComparedWith": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "statWorkouts": "Workouts",
+  "statVolume": "Volume",
+  "statSets": "Sets",
+  "statReps": "Reps",
+  "statAverageTime": "Average time",
+  "statPerWeek": "Per week",
+  "statFootnote": "Warm-up sets aren't counted. Volume is weight × reps on weighted exercises.",
+  "statChangeSemantic": "{label}: {value}, {change} from the previous period.",
+  "@statChangeSemantic": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "chartVolume": "Volume",
+  "chartSets": "Sets",
+  "chartWorkouts": "Workouts",
+  "progressNoWorkoutsInPeriod": "No workouts in this period.",
+  "progressNoWorkoutsInPeriodHelp": "Pick another period, or log a workout from Train.",
+  "consistencyTitle": "Consistency",
+  "consistencyWeeks": "{trained} of {total} weeks",
+  "@consistencyWeeks": {
+    "placeholders": {
+      "trained": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "consistencyStreak": "{count, plural, =0{No streak right now} =1{1-week streak} other{{count}-week streak}}",
+  "@consistencyStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "consistencyHelp": "Weeks with at least one workout, over the 12 weeks up to the end of this period.",
+  "musclesTitle": "Muscles",
+  "musclesHelp": "Sets per muscle. A set counts fully for the muscles an exercise mainly works and half for the ones that assist.",
+  "regionUpper": "Upper body",
+  "regionLower": "Lower body",
+  "regionCore": "Core",
+  "musclesSets": "{value} sets",
+  "@musclesSets": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "musclesShare": "{share} of sets",
+  "@musclesShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "showAll": "Show all",
+  "showLess": "Show less",
+  "mostTrainedTitle": "Most trained",
+  "progressWorkoutsCount": "{count, plural, =1{1 workout} other{{count} workouts}}",
+  "@progressWorkoutsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mostImprovedTitle": "Most improved",
+  "mostImprovedHelp": "Change in best e1RM from the first to the last workout of this period, on the same machine.",
+  "mostImprovedNone": "Needs at least two workouts of the same exercise on the same machine in this period.",
+  "mostImprovedChange": "{from} → {to}",
+  "@mostImprovedChange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsTitle": "Records",
+  "recordsRecentTitle": "Records, last 90 days",
+  "recordsEmpty": "No records in this period.",
+  "recordsEmptyHelp": "A record is a set or workout that beats everything before it on the same exercise and machine.",
+  "recordHeaviest": "Heaviest",
+  "recordE1rm": "Best e1RM",
+  "recordRepsAtLoad": "Most reps at this weight",
+  "recordMostReps": "Most reps",
+  "recordSessionVolume": "Best workout volume",
+  "recordLongestDuration": "Longest",
+  "recordLongestDistance": "Farthest",
+  "recordBadge": "PR",
+  "recordSemantic": "Personal record: {kinds}.",
+  "@recordSemantic": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRecords": "{count, plural, =1{1 record} other{{count} records}}",
+  "@sessionRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressSearchHint": "Search your exercises",
+  "progressLastTrained": "Last {date}",
+  "@progressLastTrained": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "progressExercisesEmpty": "Exercises appear here once a workout with them is finished.",
+  "progressExercisesNoMatch": "No logged exercise matches “{query}”.",
+  "@progressExercisesNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "exerciseProgressTitle": "Progress",
+  "progressAllMachines": "All machines",
+  "metricE1rm": "e1RM",
+  "metricWeight": "Weight",
+  "metricReps": "Reps",
+  "metricVolume": "Volume",
+  "metricDuration": "Longest",
+  "metricDistance": "Distance",
+  "range3m": "3M",
+  "range6m": "6M",
+  "range1y": "1Y",
+  "rangeAll": "All",
+  "range3mLong": "Last 3 months",
+  "range6mLong": "Last 6 months",
+  "range1yLong": "Last 12 months",
+  "rangeAllLong": "All time",
+  "progressLatest": "Latest, {date}",
+  "@progressLatest": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "progressBestOn": "Best {value}, {date}",
+  "@progressBestOn": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "formulaEpley": "e1RM by Epley: weight × (1 + reps ÷ 30), from sets of 12 reps or fewer.",
+  "formulaBrzycki": "e1RM by Brzycki: weight × 36 ÷ (37 − reps), from sets of 12 reps or fewer.",
+  "formulaChange": "Change formula",
+  "progressLevelExcluded": "Machines loaded by pin position aren't shown with weights in kg or lb.",
+  "progressPickMachineForRecords": "Records are kept per machine. Pick one above to see its records.",
+  "progressMachineLevelNote": "This machine is loaded by pin position, so weights show as levels.",
+  "bestSetsTitle": "Best by reps",
+  "bestSetsHelp": "The heaviest weight you've lifted for each number of reps.",
+  "bestSetsReps": "{count, plural, =1{1 rep} other{{count} reps}}",
+  "@bestSetsReps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressSessionsTitle": "Workouts",
+  "progressShowAllCount": "Show all {count}",
+  "@progressShowAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressChartSemantics": "{metric} over time: {count} workouts from {first} to {last}. Latest {latest}, best {best}.",
+  "@progressChartSemantics": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "latest": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "progressBarSemantics": "{metric} per period: {count} bars, total {total}.",
+  "@progressBarSemantics": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "progressRingSemantics": "Sets by body region: {summary}.",
+  "@progressRingSemantics": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "progressConsistencySemantics": "Workouts per week for the last {count} weeks.",
+  "@progressConsistencySemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressOnePoint": "One workout so far. Log another to see a trend.",
+  "progressNoDataForMetric": "No sets with this measure in the selected range.",
+  "exerciseProgressNone": "No finished workouts with this exercise yet.",
+  "exerciseProgressOpen": "Progress",
+  "exerciseProgressSummary": "{workouts} · last {date}",
+  "@exerciseProgressSummary": {
+    "placeholders": {
+      "workouts": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsProgressSection": "Progress",
+  "settingsE1rmFormula": "e1RM formula",
+  "settingsE1rmHelp": "How estimated one-rep maxes are worked out, for every chart and record.",
+  "e1rmEpley": "Epley",
+  "e1rmBrzycki": "Brzycki",
+  "devSampleHistory": "Fill with 5 years of sample workouts",
+  "devSampleHistorySubtitle": "Debug builds only, and only while no workouts exist",
+  "devSampleHistoryDone": "Added {summary}",
+  "@devSampleHistoryDone": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "devSampleHistoryRefused": "There are workouts already. Sample data is only added to an empty log."
 }

@@ -11,6 +11,7 @@ import '../../../core/design_system/design_system.dart';
 import '../../../core/time/clock.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/application/exercise_providers.dart';
+import '../../progress/application/progress_providers.dart';
 import '../../workout/application/workout_providers.dart';
 import '../../workout/domain/workout.dart';
 import '../../workout/presentation/session_exercise_card.dart';
@@ -90,12 +91,17 @@ class _SessionBody extends ConsumerWidget {
     final start = sessionLocalStart(session.startedAt, session.utcOffsetMinutes);
     final end = session.endedAt == null ? null : sessionLocalStart(session.endedAt!, session.utcOffsetMinutes);
     final summary = ref.watch(historyProvider).value?.where((h) => h.id == session.id).firstOrNull;
+    var records = 0;
+    for (final e in session.exercises) {
+      records += entryRecords(ref, session, e)?.kinds.length ?? 0;
+    }
 
     final meta = [
       '${formatDay(start, now, l)}, ${formatTime(start, l)}${end == null ? '' : '–${formatTime(end, l)}'}',
       if (end != null) l.historyMinutes(session.endedAt!.difference(session.startedAt).inMinutes),
       l.workoutSetsCount(session.completedSets),
       if (summary != null && summary.volumeKg > 0) formatVolume(summary.volumeKg, l),
+      if (records > 0) l.sessionRecords(records),
     ].join(' · ');
 
     return SwScrollPage(

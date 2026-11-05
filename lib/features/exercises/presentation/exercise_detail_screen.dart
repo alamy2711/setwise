@@ -10,6 +10,9 @@ import '../../../core/l10n/labels.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../equipment/application/equipment_providers.dart';
 import '../../equipment/domain/equipment.dart';
+import '../../progress/application/progress_providers.dart';
+import '../../workout/presentation/workout_format.dart';
+import '../../../core/time/clock.dart';
 import '../application/exercise_providers.dart';
 import '../domain/exercise.dart';
 import 'exercise_row.dart';
@@ -63,6 +66,7 @@ class _DetailBody extends ConsumerWidget {
     final favorite = ref.watch(favoriteIdsProvider).value?.contains(e.id) ?? false;
     final pinned = ref.watch(pinnedIdsProvider).value?.contains(e.id) ?? false;
     final linked = ref.watch(linkedEquipmentProvider(e.id));
+    final progress = ref.watch(exerciseProgressProvider(e.id)).value;
     final org = ref.read(organizationRepositoryProvider);
 
     final subtitle = [
@@ -119,6 +123,25 @@ class _DetailBody extends ConsumerWidget {
             ),
           ),
         ),
+        if (progress != null && !progress.isEmpty)
+          SliverToBoxAdapter(
+            child: SwGutter(
+              top: SwSpace.md,
+              child: SwCard(
+                padding: EdgeInsets.zero,
+                child: SwListRow(
+                  title: l.exerciseProgressOpen,
+                  subtitle: l.exerciseProgressSummary(
+                    l.progressWorkoutsCount({for (final s in progress.sessions) s.sessionId}.length),
+                    formatShortDate(progress.sessions.last.localStart, ref.watch(clockProvider).now(), l),
+                  ),
+                  leading: Icon(LucideIcons.chartLine, size: SwSize.icon, color: sw.colors.accent),
+                  trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
+                  onTap: () => context.push(Routes.exerciseProgressPath(e.id)),
+                ),
+              ),
+            ),
+          ),
         SliverToBoxAdapter(
           child: SwGutter(
             top: SwSpace.md,

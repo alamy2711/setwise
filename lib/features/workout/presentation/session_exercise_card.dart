@@ -13,6 +13,8 @@ import '../../../core/units/load.dart';
 import '../../../core/units/number_format.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/domain/tracking_type.dart';
+import '../../progress/application/progress_providers.dart';
+import '../../progress/presentation/progress_format.dart';
 import '../../settings/domain/settings.dart';
 import '../application/workout_actions.dart';
 import '../../equipment/application/equipment_providers.dart';
@@ -61,6 +63,7 @@ class SessionExerciseCard extends ConsumerWidget {
     final cols = ledgerColumns(type);
     final rows = buildLedger(entry.sets, previous);
     final now = ref.watch(clockProvider).now();
+    final records = entryRecords(ref, session, entry)?.bySet ?? const {};
 
     final lastLine = previous == null
         ? l.lastTimeNone
@@ -174,9 +177,12 @@ class SessionExerciseCard extends ConsumerWidget {
                 SetType.backoff => l.setBadgeBackoff,
                 SetType.working => '${++working}',
               };
+              final record = records[s.id];
+              final semantics = ledgerSemantics(row, badge, type, l, unit);
               return SwSetRow(
                 key: ValueKey(s.id),
                 badge: badge,
+                recordLabel: record == null ? null : l.recordBadge,
                 tone: switch (s.setType) {
                   SetType.warmup => SwSetTone.warmup,
                   SetType.drop => SwSetTone.drop,
@@ -189,7 +195,9 @@ class SessionExerciseCard extends ConsumerWidget {
                 reps: cols.secondIsTime ? _timeValue(row) : _repsValue(row),
                 completed: s.completed,
                 completeLabel: l.completeSet,
-                semanticSummary: ledgerSemantics(row, badge, type, l, unit),
+                semanticSummary: record == null
+                    ? semantics
+                    : '$semantics ${l.recordSemantic(record.map((k) => recordKindLabel(k, l)).join(', '))}',
                 onToggleComplete: () => _toggle(context, ref, row),
                 onTapPrevious: row.previous == null || s.completed ? null : () => _copyPrevious(ref, row),
                 onTapLoad: () => cols.firstIsDistance ? _editDistance(context, ref, row) : _editLoad(context, ref, row, unit, step),

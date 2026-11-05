@@ -1171,4 +1171,438 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gymNameHint => 'Home, City gym';
+
+  @override
+  String get progressOverview => 'Overview';
+
+  @override
+  String get progressExercises => 'Exercises';
+
+  @override
+  String get periodToday => 'Today';
+
+  @override
+  String get periodThisWeek => 'This week';
+
+  @override
+  String get periodAllTime => 'All time';
+
+  @override
+  String get periodPickTitle => 'Show';
+
+  @override
+  String get periodWeek => 'Week';
+
+  @override
+  String get periodMonth => 'Month';
+
+  @override
+  String get periodYear => 'Year';
+
+  @override
+  String get periodPickDay => 'A day…';
+
+  @override
+  String get periodCustom => 'A date range…';
+
+  @override
+  String get periodPrevious => 'Previous period';
+
+  @override
+  String get periodNext => 'Next period';
+
+  @override
+  String periodChange(String current) {
+    return 'Change period, $current';
+  }
+
+  @override
+  String periodComparedWith(String period) {
+    return 'Changes compared with $period.';
+  }
+
+  @override
+  String get statWorkouts => 'Workouts';
+
+  @override
+  String get statVolume => 'Volume';
+
+  @override
+  String get statSets => 'Sets';
+
+  @override
+  String get statReps => 'Reps';
+
+  @override
+  String get statAverageTime => 'Average time';
+
+  @override
+  String get statPerWeek => 'Per week';
+
+  @override
+  String get statFootnote =>
+      'Warm-up sets aren\'t counted. Volume is weight × reps on weighted exercises.';
+
+  @override
+  String statChangeSemantic(String label, String value, String change) {
+    return '$label: $value, $change from the previous period.';
+  }
+
+  @override
+  String get chartVolume => 'Volume';
+
+  @override
+  String get chartSets => 'Sets';
+
+  @override
+  String get chartWorkouts => 'Workouts';
+
+  @override
+  String get progressNoWorkoutsInPeriod => 'No workouts in this period.';
+
+  @override
+  String get progressNoWorkoutsInPeriodHelp =>
+      'Pick another period, or log a workout from Train.';
+
+  @override
+  String get consistencyTitle => 'Consistency';
+
+  @override
+  String consistencyWeeks(int trained, int total) {
+    return '$trained of $total weeks';
+  }
+
+  @override
+  String consistencyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-week streak',
+      one: '1-week streak',
+      zero: 'No streak right now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consistencyHelp =>
+      'Weeks with at least one workout, over the 12 weeks up to the end of this period.';
+
+  @override
+  String get musclesTitle => 'Muscles';
+
+  @override
+  String get musclesHelp =>
+      'Sets per muscle. A set counts fully for the muscles an exercise mainly works and half for the ones that assist.';
+
+  @override
+  String get regionUpper => 'Upper body';
+
+  @override
+  String get regionLower => 'Lower body';
+
+  @override
+  String get regionCore => 'Core';
+
+  @override
+  String musclesSets(String value) {
+    return '$value sets';
+  }
+
+  @override
+  String musclesShare(String share) {
+    return '$share of sets';
+  }
+
+  @override
+  String get showAll => 'Show all';
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get mostTrainedTitle => 'Most trained';
+
+  @override
+  String progressWorkoutsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workouts',
+      one: '1 workout',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mostImprovedTitle => 'Most improved';
+
+  @override
+  String get mostImprovedHelp =>
+      'Change in best e1RM from the first to the last workout of this period, on the same machine.';
+
+  @override
+  String get mostImprovedNone =>
+      'Needs at least two workouts of the same exercise on the same machine in this period.';
+
+  @override
+  String mostImprovedChange(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String get recordsTitle => 'Records';
+
+  @override
+  String get recordsRecentTitle => 'Records, last 90 days';
+
+  @override
+  String get recordsEmpty => 'No records in this period.';
+
+  @override
+  String get recordsEmptyHelp =>
+      'A record is a set or workout that beats everything before it on the same exercise and machine.';
+
+  @override
+  String get recordHeaviest => 'Heaviest';
+
+  @override
+  String get recordE1rm => 'Best e1RM';
+
+  @override
+  String get recordRepsAtLoad => 'Most reps at this weight';
+
+  @override
+  String get recordMostReps => 'Most reps';
+
+  @override
+  String get recordSessionVolume => 'Best workout volume';
+
+  @override
+  String get recordLongestDuration => 'Longest';
+
+  @override
+  String get recordLongestDistance => 'Farthest';
+
+  @override
+  String get recordBadge => 'PR';
+
+  @override
+  String recordSemantic(String kinds) {
+    return 'Personal record: $kinds.';
+  }
+
+  @override
+  String sessionRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '1 record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressSearchHint => 'Search your exercises';
+
+  @override
+  String progressLastTrained(String date) {
+    return 'Last $date';
+  }
+
+  @override
+  String get progressExercisesEmpty =>
+      'Exercises appear here once a workout with them is finished.';
+
+  @override
+  String progressExercisesNoMatch(String query) {
+    return 'No logged exercise matches “$query”.';
+  }
+
+  @override
+  String get exerciseProgressTitle => 'Progress';
+
+  @override
+  String get progressAllMachines => 'All machines';
+
+  @override
+  String get metricE1rm => 'e1RM';
+
+  @override
+  String get metricWeight => 'Weight';
+
+  @override
+  String get metricReps => 'Reps';
+
+  @override
+  String get metricVolume => 'Volume';
+
+  @override
+  String get metricDuration => 'Longest';
+
+  @override
+  String get metricDistance => 'Distance';
+
+  @override
+  String get range3m => '3M';
+
+  @override
+  String get range6m => '6M';
+
+  @override
+  String get range1y => '1Y';
+
+  @override
+  String get rangeAll => 'All';
+
+  @override
+  String get range3mLong => 'Last 3 months';
+
+  @override
+  String get range6mLong => 'Last 6 months';
+
+  @override
+  String get range1yLong => 'Last 12 months';
+
+  @override
+  String get rangeAllLong => 'All time';
+
+  @override
+  String progressLatest(String date) {
+    return 'Latest, $date';
+  }
+
+  @override
+  String progressBestOn(String value, String date) {
+    return 'Best $value, $date';
+  }
+
+  @override
+  String get formulaEpley =>
+      'e1RM by Epley: weight × (1 + reps ÷ 30), from sets of 12 reps or fewer.';
+
+  @override
+  String get formulaBrzycki =>
+      'e1RM by Brzycki: weight × 36 ÷ (37 − reps), from sets of 12 reps or fewer.';
+
+  @override
+  String get formulaChange => 'Change formula';
+
+  @override
+  String get progressLevelExcluded =>
+      'Machines loaded by pin position aren\'t shown with weights in kg or lb.';
+
+  @override
+  String get progressPickMachineForRecords =>
+      'Records are kept per machine. Pick one above to see its records.';
+
+  @override
+  String get progressMachineLevelNote =>
+      'This machine is loaded by pin position, so weights show as levels.';
+
+  @override
+  String get bestSetsTitle => 'Best by reps';
+
+  @override
+  String get bestSetsHelp =>
+      'The heaviest weight you\'ve lifted for each number of reps.';
+
+  @override
+  String bestSetsReps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reps',
+      one: '1 rep',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressSessionsTitle => 'Workouts';
+
+  @override
+  String progressShowAllCount(int count) {
+    return 'Show all $count';
+  }
+
+  @override
+  String progressChartSemantics(
+    String metric,
+    int count,
+    String first,
+    String last,
+    String latest,
+    String best,
+  ) {
+    return '$metric over time: $count workouts from $first to $last. Latest $latest, best $best.';
+  }
+
+  @override
+  String progressBarSemantics(String metric, int count, String total) {
+    return '$metric per period: $count bars, total $total.';
+  }
+
+  @override
+  String progressRingSemantics(String summary) {
+    return 'Sets by body region: $summary.';
+  }
+
+  @override
+  String progressConsistencySemantics(int count) {
+    return 'Workouts per week for the last $count weeks.';
+  }
+
+  @override
+  String get progressOnePoint =>
+      'One workout so far. Log another to see a trend.';
+
+  @override
+  String get progressNoDataForMetric =>
+      'No sets with this measure in the selected range.';
+
+  @override
+  String get exerciseProgressNone =>
+      'No finished workouts with this exercise yet.';
+
+  @override
+  String get exerciseProgressOpen => 'Progress';
+
+  @override
+  String exerciseProgressSummary(String workouts, String date) {
+    return '$workouts · last $date';
+  }
+
+  @override
+  String get settingsProgressSection => 'Progress';
+
+  @override
+  String get settingsE1rmFormula => 'e1RM formula';
+
+  @override
+  String get settingsE1rmHelp =>
+      'How estimated one-rep maxes are worked out, for every chart and record.';
+
+  @override
+  String get e1rmEpley => 'Epley';
+
+  @override
+  String get e1rmBrzycki => 'Brzycki';
+
+  @override
+  String get devSampleHistory => 'Fill with 5 years of sample workouts';
+
+  @override
+  String get devSampleHistorySubtitle =>
+      'Debug builds only, and only while no workouts exist';
+
+  @override
+  String devSampleHistoryDone(String summary) {
+    return 'Added $summary';
+  }
+
+  @override
+  String get devSampleHistoryRefused =>
+      'There are workouts already. Sample data is only added to an empty log.';
 }

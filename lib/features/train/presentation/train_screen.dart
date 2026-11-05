@@ -6,7 +6,9 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
+import '../../../core/database/database_providers.dart';
 import '../../../core/time/clock.dart';
+import '../../dev_catalog/data/synthetic_history.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/application/exercise_providers.dart';
 import '../../exercises/domain/exercise.dart';
@@ -20,6 +22,21 @@ import '../../workout/presentation/workout_format.dart';
 /// workouts.
 class TrainScreen extends ConsumerWidget {
   const TrainScreen({super.key});
+
+  /// Debug only: five years of generated workouts, for looking at Progress with real volume.
+  /// Refuses when any workout exists, so it can never mix with a real log.
+  Future<void> _fillSampleHistory(BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context);
+    final db = ref.read(appDatabaseProvider);
+    final existing = await db.customSelect('SELECT COUNT(*) AS n FROM workout_sessions').getSingle();
+    if (!context.mounted) return;
+    if (existing.read<int>('n') > 0) {
+      SwToast.show(context, message: l.devSampleHistoryRefused, tone: SwToastTone.negative);
+      return;
+    }
+    final stats = await generateSyntheticHistory(db, end: ref.read(clockProvider).now());
+    if (context.mounted) SwToast.show(context, message: l.devSampleHistoryDone('$stats'));
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -120,6 +137,12 @@ class TrainScreen extends ConsumerWidget {
                       subtitle: 'Fixture data, not saved',
                       trailing: Icon(LucideIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
                       onTap: () => context.push(Routes.workoutPreview),
+                    ),
+                    const SwDivider(),
+                    SwListRow(
+                      title: l.devSampleHistory,
+                      subtitle: l.devSampleHistorySubtitle,
+                      onTap: () => _fillSampleHistory(context, ref),
                     ),
                   ],
                 ),

@@ -13,6 +13,7 @@ import '../features/history/presentation/history_screen.dart';
 import '../features/history/presentation/session_screen.dart';
 import '../features/history/presentation/trash_screen.dart';
 import '../features/library/presentation/library_screen.dart';
+import '../features/progress/presentation/exercise_progress_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/shell/presentation/app_shell.dart';
@@ -39,6 +40,8 @@ abstract final class Routes {
   static const exerciseNew = '/exercise-new';
   static const exerciseEdit = '/exercise/:id/edit';
   static String exerciseEditPath(String id) => '/exercise/$id/edit';
+  static const exerciseProgress = '/exercise/:id/progress';
+  static String exerciseProgressPath(String id) => '/exercise/$id/progress';
 
   static const equipment = '/equipment/:id';
   static String equipmentPath(String id) => '/equipment/$id';
@@ -85,6 +88,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Library
       GoRoute(path: Routes.exerciseNew, builder: (_, s) => ExerciseFormScreen(initialName: s.extra as String?)),
       GoRoute(path: Routes.exerciseEdit, builder: (_, s) => ExerciseFormScreen(exerciseId: _id(s))),
+      GoRoute(path: Routes.exerciseProgress, builder: (_, s) => ExerciseProgressScreen(exerciseId: _id(s))),
       GoRoute(path: Routes.exercise, builder: (_, s) => ExerciseDetailScreen(exerciseId: _id(s))),
       GoRoute(path: Routes.equipmentNew, builder: (_, s) => EquipmentScreen(linkExerciseId: s.extra as String?)),
       GoRoute(path: Routes.equipment, builder: (_, s) => EquipmentScreen(equipmentId: _id(s))),

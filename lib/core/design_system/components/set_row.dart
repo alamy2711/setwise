@@ -116,7 +116,12 @@ class SwSetRow extends StatelessWidget {
     this.onTapReps,
     this.onLongPress,
     this.showLoad = true,
+    this.recordLabel,
   });
+
+  /// A short mark ("PR") shown under the badge in the accent colour when this set is a
+  /// personal record. Records are data, so they get the accent. Include it in [semanticSummary].
+  final String? recordLabel;
 
   /// False for exercises without a load; matches a header with a null `loadLabel`.
   final bool showLoad;
@@ -173,10 +178,28 @@ class SwSetRow extends StatelessWidget {
                 children: [
                   SizedBox(
                     width: cols.badge,
-                    child: Text(
-                      badge,
-                      textAlign: TextAlign.center,
-                      style: sw.text.numberM.copyWith(color: completed ? c.ink : badgeColor),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          badge,
+                          textAlign: TextAlign.center,
+                          style: sw.text.numberM.copyWith(color: completed ? c.ink : badgeColor),
+                        ),
+                        if (recordLabel != null)
+                          Text(
+                            recordLabel!,
+                            maxLines: 1,
+                            textAlign: TextAlign.center,
+                            style: sw.text.caption.copyWith(
+                              fontSize: 11,
+                              height: 1.1,
+                              fontWeight: FontWeight.w700,
+                              fontVariations: const [FontVariation('wght', 700), FontVariation('wdth', 100)],
+                              color: c.accent,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                   const SizedBox(width: SwSpace.sm),

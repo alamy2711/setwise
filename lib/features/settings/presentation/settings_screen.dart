@@ -12,6 +12,8 @@ import '../../../core/units/number_format.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../backup/application/backup_providers.dart';
 import '../../backup/domain/backup.dart';
+import '../../progress/domain/e1rm.dart';
+import '../../progress/presentation/progress_format.dart';
 import '../domain/settings.dart';
 
 /// Rest defaults outside this range are almost certainly typos.
@@ -223,6 +225,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           subtitle: l.settingsKeepScreenOnHelp,
           value: s.keepScreenOn,
           onChanged: (v) => _repo.set(SettingsKeys.keepScreenOn, v),
+        ),
+      ]),
+      _Group(title: l.settingsProgressSection, children: [
+        Padding(
+          padding: const EdgeInsets.all(SwSpace.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.settingsE1rmFormula, style: sw.text.subheading),
+              const SizedBox(height: SwSpace.xxs),
+              Text(l.settingsE1rmHelp, style: sw.text.caption.copyWith(color: sw.colors.muted)),
+              const SizedBox(height: SwSpace.md),
+              SwSegmented<E1rmFormula>(
+                segments: [for (final f in E1rmFormula.values) (f, formulaName(f, l))],
+                value: s.e1rmFormula,
+                onChanged: (f) => _repo.set(SettingsKeys.e1rmFormula, f.dbValue),
+              ),
+              const SizedBox(height: SwSpace.sm),
+              Text(formulaText(s.e1rmFormula, l), style: sw.text.caption.copyWith(color: sw.colors.muted)),
+            ],
+          ),
         ),
       ]),
       _Group(title: l.settingsAppearanceSection, children: [
