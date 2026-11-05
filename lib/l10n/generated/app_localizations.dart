@@ -4875,6 +4875,323 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Long-press your home screen, then tap Widgets.'**
   String get homeWidgetAddSteps;
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get insightsTitle;
+
+  /// No description provided for @insightAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All insights'**
+  String get insightAll;
+
+  /// No description provided for @insightWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why am I seeing this?'**
+  String get insightWhy;
+
+  /// No description provided for @insightDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get insightDismiss;
+
+  /// No description provided for @insightRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show again'**
+  String get insightRestore;
+
+  /// No description provided for @insightDismissedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Insight dismissed'**
+  String get insightDismissedToast;
+
+  /// No description provided for @insightShowDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Show 1 dismissed} other{Show {count} dismissed}}'**
+  String insightShowDismissed(int count);
+
+  /// No description provided for @insightHideDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide dismissed'**
+  String get insightHideDismissed;
+
+  /// No description provided for @insightDismissedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed'**
+  String get insightDismissedTitle;
+
+  /// No description provided for @insightDismissedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A dismissed insight comes back by itself when the data behind it changes.'**
+  String get insightDismissedHelp;
+
+  /// No description provided for @insightEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to point out right now'**
+  String get insightEmptyTitle;
+
+  /// No description provided for @insightEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights appear when your log shows a pattern, such as a lift that has levelled off. Each one shows the rule and the data behind it.'**
+  String get insightEmptyMessage;
+
+  /// No description provided for @insightOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights are off'**
+  String get insightOffTitle;
+
+  /// No description provided for @insightOffMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'They can be turned on in Settings, under Progress.'**
+  String get insightOffMessage;
+
+  /// No description provided for @insightOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get insightOpenSettings;
+
+  /// No description provided for @insightRuleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The rule'**
+  String get insightRuleTitle;
+
+  /// No description provided for @insightDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The data'**
+  String get insightDataTitle;
+
+  /// No description provided for @insightFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out on this phone from your own log. Nothing is sent anywhere.'**
+  String get insightFootnote;
+
+  /// No description provided for @insightOpenProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Open progress for {exercise}'**
+  String insightOpenProgress(String exercise);
+
+  /// No description provided for @insightAndMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and {count} more'**
+  String insightAndMore(String names, int count);
+
+  /// No description provided for @insightWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}'**
+  String insightWeekOf(String date);
+
+  /// No description provided for @insightLastDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {days} days'**
+  String insightLastDays(int days);
+
+  /// No description provided for @insightDaysBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'The {days} days before'**
+  String insightDaysBefore(int days);
+
+  /// No description provided for @insightLastWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {weeks} weeks'**
+  String insightLastWeeks(int weeks);
+
+  /// No description provided for @insightWeeksBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Best in the {weeks} weeks before'**
+  String insightWeeksBefore(int weeks);
+
+  /// No description provided for @insightAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get insightAverage;
+
+  /// No description provided for @insightTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get insightTotal;
+
+  /// No description provided for @insightRecordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 record this week} other{{count} records this week}}'**
+  String insightRecordsTitle(int count);
+
+  /// No description provided for @insightRecordsRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown when a set since {day} beats your earlier best for the same exercise on the same machine. The first workout on a machine sets the baseline, and warm-ups don\'t count.'**
+  String insightRecordsRule(String day);
+
+  /// No description provided for @insightPlateauTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{exercise} has levelled off'**
+  String insightPlateauTitle(String exercise);
+
+  /// No description provided for @insightPlateauBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Best e1RM {value} for {weeks} weeks'**
+  String insightPlateauBody(String value, int weeks);
+
+  /// No description provided for @insightPlateauRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown when an exercise on one machine has at least {minRecent} workouts in the last {recentWeeks} weeks and at least {minTotal} counting the {baselineWeeks} weeks before, and its best e1RM in the last {recentWeeks} weeks is not above its best in the {baselineWeeks} weeks before. Warm-ups and loads set by pin position are left out.'**
+  String insightPlateauRule(
+    int minRecent,
+    int recentWeeks,
+    int minTotal,
+    int baselineWeeks,
+  );
+
+  /// No description provided for @insightVolumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume up {percent}'**
+  String insightVolumeTitle(String percent);
+
+  /// No description provided for @insightVolumeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days against the {weeks}-week average'**
+  String insightVolumeBody(int weeks);
+
+  /// No description provided for @insightVolumeRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown when the last 7 days\' volume is at least {percent} above the average of the {weeks} weeks before, with workouts in at least {minWeeks} of those weeks. Volume is weight × reps of work sets; warm-ups and loads set by pin position are left out. Weeks are 7-day spans ending today, and the average includes weeks without workouts.'**
+  String insightVolumeRule(String percent, int weeks, int minWeeks);
+
+  /// No description provided for @insightSleepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep {minutes} min below usual'**
+  String insightSleepTitle(int minutes);
+
+  /// No description provided for @insightSleepBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{average} a night over the last {days} days'**
+  String insightSleepBody(String average, int days);
+
+  /// No description provided for @insightSleepRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown when at least {minRecent} nights are logged in the last {recentDays} days and at least {minBaseline} in the {baselineDays} days before, and the recent average is at least {minDrop} min below the earlier one. Sleep comes from your check-ins.'**
+  String insightSleepRule(
+    int minRecent,
+    int recentDays,
+    int minBaseline,
+    int baselineDays,
+    int minDrop,
+  );
+
+  /// No description provided for @insightGapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{muscle}: no sets in {days} days'**
+  String insightGapTitle(String muscle, int days);
+
+  /// No description provided for @insightGapBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Trained in {trained} of the {weeks} weeks before'**
+  String insightGapBody(int trained, int weeks);
+
+  /// No description provided for @insightGapRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown when a muscle had sets in at least {minWeeks} of the {weeks} weeks before the last {days} days and none in those days. Only when at least {minWorkouts} workouts were logged in those days, so it stays quiet during a break. Primary muscles count a set fully, secondary ones half.'**
+  String insightGapRule(int minWeeks, int weeks, int days, int minWorkouts);
+
+  /// No description provided for @insightLastTrained.
+  ///
+  /// In en, this message translates to:
+  /// **'Last trained'**
+  String get insightLastTrained;
+
+  /// No description provided for @insightRecentWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts in the last {days} days'**
+  String insightRecentWorkouts(int days);
+
+  /// No description provided for @insightBalancePushTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More push than pull'**
+  String get insightBalancePushTitle;
+
+  /// No description provided for @insightBalancePullTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More pull than push'**
+  String get insightBalancePullTitle;
+
+  /// No description provided for @insightBalanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{push} push and {pull} pull sets in {days} days'**
+  String insightBalanceBody(String push, String pull, int days);
+
+  /// No description provided for @insightBalanceRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown when, over the last {days} days, one side has at least {ratio} times the sets of the other and the two together have at least {minSets} sets. Push: {push}. Pull: {pull}. Primary muscles count a set fully, secondary ones half.'**
+  String insightBalanceRule(
+    int days,
+    String ratio,
+    int minSets,
+    String push,
+    String pull,
+  );
+
+  /// No description provided for @insightPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Push'**
+  String get insightPush;
+
+  /// No description provided for @insightPull.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull'**
+  String get insightPull;
+
+  /// No description provided for @insightAverageOfWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Average of the {weeks} weeks before'**
+  String insightAverageOfWeeks(int weeks);
 }
 
 class _AppLocalizationsDelegate

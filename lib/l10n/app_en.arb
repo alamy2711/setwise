@@ -1660,5 +1660,306 @@
   "homeWidgetSettingsSection": "Home screen",
   "homeWidgetAdd": "Add the widget",
   "homeWidgetAddHelp": "Start a workout from your home screen.",
-  "homeWidgetAddSteps": "Long-press your home screen, then tap Widgets."
+  "homeWidgetAddSteps": "Long-press your home screen, then tap Widgets.",
+  "insightsTitle": "Insights",
+  "insightAll": "All insights",
+  "insightWhy": "Why am I seeing this?",
+  "insightDismiss": "Dismiss",
+  "insightRestore": "Show again",
+  "insightDismissedToast": "Insight dismissed",
+  "insightShowDismissed": "{count, plural, =1{Show 1 dismissed} other{Show {count} dismissed}}",
+  "@insightShowDismissed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightHideDismissed": "Hide dismissed",
+  "insightDismissedTitle": "Dismissed",
+  "insightDismissedHelp": "A dismissed insight comes back by itself when the data behind it changes.",
+  "insightEmptyTitle": "Nothing to point out right now",
+  "insightEmptyMessage": "Insights appear when your log shows a pattern, such as a lift that has levelled off. Each one shows the rule and the data behind it.",
+  "insightOffTitle": "Insights are off",
+  "insightOffMessage": "They can be turned on in Settings, under Progress.",
+  "insightOpenSettings": "Open settings",
+  "insightRuleTitle": "The rule",
+  "insightDataTitle": "The data",
+  "insightFootnote": "Worked out on this phone from your own log. Nothing is sent anywhere.",
+  "insightOpenProgress": "Open progress for {exercise}",
+  "@insightOpenProgress": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "insightAndMore": "{names} and {count} more",
+  "@insightAndMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightWeekOf": "Week of {date}",
+  "@insightWeekOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "insightLastDays": "Last {days} days",
+  "@insightLastDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "insightDaysBefore": "The {days} days before",
+  "@insightDaysBefore": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "insightLastWeeks": "Last {weeks} weeks",
+  "@insightLastWeeks": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "insightWeeksBefore": "Best in the {weeks} weeks before",
+  "@insightWeeksBefore": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "insightAverage": "Average",
+  "insightTotal": "Total",
+  "insightRecordsTitle": "{count, plural, =1{1 record this week} other{{count} records this week}}",
+  "@insightRecordsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightRecordsRule": "Shown when a set since {day} beats your earlier best for the same exercise on the same machine. The first workout on a machine sets the baseline, and warm-ups don't count.",
+  "@insightRecordsRule": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "insightPlateauTitle": "{exercise} has levelled off",
+  "@insightPlateauTitle": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "insightPlateauBody": "Best e1RM {value} for {weeks} weeks",
+  "@insightPlateauBody": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "insightPlateauRule": "Shown when an exercise on one machine has at least {minRecent} workouts in the last {recentWeeks} weeks and at least {minTotal} counting the {baselineWeeks} weeks before, and its best e1RM in the last {recentWeeks} weeks is not above its best in the {baselineWeeks} weeks before. Warm-ups and loads set by pin position are left out.",
+  "@insightPlateauRule": {
+    "placeholders": {
+      "minRecent": {
+        "type": "int"
+      },
+      "recentWeeks": {
+        "type": "int"
+      },
+      "minTotal": {
+        "type": "int"
+      },
+      "baselineWeeks": {
+        "type": "int"
+      }
+    }
+  },
+  "insightVolumeTitle": "Volume up {percent}",
+  "@insightVolumeTitle": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "insightVolumeBody": "Last 7 days against the {weeks}-week average",
+  "@insightVolumeBody": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "insightVolumeRule": "Shown when the last 7 days' volume is at least {percent} above the average of the {weeks} weeks before, with workouts in at least {minWeeks} of those weeks. Volume is weight × reps of work sets; warm-ups and loads set by pin position are left out. Weeks are 7-day spans ending today, and the average includes weeks without workouts.",
+  "@insightVolumeRule": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "int"
+      },
+      "minWeeks": {
+        "type": "int"
+      }
+    }
+  },
+  "insightSleepTitle": "Sleep {minutes} min below usual",
+  "@insightSleepTitle": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "insightSleepBody": "{average} a night over the last {days} days",
+  "@insightSleepBody": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "insightSleepRule": "Shown when at least {minRecent} nights are logged in the last {recentDays} days and at least {minBaseline} in the {baselineDays} days before, and the recent average is at least {minDrop} min below the earlier one. Sleep comes from your check-ins.",
+  "@insightSleepRule": {
+    "placeholders": {
+      "minRecent": {
+        "type": "int"
+      },
+      "recentDays": {
+        "type": "int"
+      },
+      "minBaseline": {
+        "type": "int"
+      },
+      "baselineDays": {
+        "type": "int"
+      },
+      "minDrop": {
+        "type": "int"
+      }
+    }
+  },
+  "insightGapTitle": "{muscle}: no sets in {days} days",
+  "@insightGapTitle": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "insightGapBody": "Trained in {trained} of the {weeks} weeks before",
+  "@insightGapBody": {
+    "placeholders": {
+      "trained": {
+        "type": "int"
+      },
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "insightGapRule": "Shown when a muscle had sets in at least {minWeeks} of the {weeks} weeks before the last {days} days and none in those days. Only when at least {minWorkouts} workouts were logged in those days, so it stays quiet during a break. Primary muscles count a set fully, secondary ones half.",
+  "@insightGapRule": {
+    "placeholders": {
+      "minWeeks": {
+        "type": "int"
+      },
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "minWorkouts": {
+        "type": "int"
+      }
+    }
+  },
+  "insightLastTrained": "Last trained",
+  "insightRecentWorkouts": "Workouts in the last {days} days",
+  "@insightRecentWorkouts": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "insightBalancePushTitle": "More push than pull",
+  "insightBalancePullTitle": "More pull than push",
+  "insightBalanceBody": "{push} push and {pull} pull sets in {days} days",
+  "@insightBalanceBody": {
+    "placeholders": {
+      "push": {
+        "type": "String"
+      },
+      "pull": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "insightBalanceRule": "Shown when, over the last {days} days, one side has at least {ratio} times the sets of the other and the two together have at least {minSets} sets. Push: {push}. Pull: {pull}. Primary muscles count a set fully, secondary ones half.",
+  "@insightBalanceRule": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "ratio": {
+        "type": "String"
+      },
+      "minSets": {
+        "type": "int"
+      },
+      "push": {
+        "type": "String"
+      },
+      "pull": {
+        "type": "String"
+      }
+    }
+  },
+  "insightPush": "Push",
+  "insightPull": "Pull",
+  "insightAverageOfWeeks": "Average of the {weeks} weeks before",
+  "@insightAverageOfWeeks": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  }
 }
