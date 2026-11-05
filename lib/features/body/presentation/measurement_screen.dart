@@ -28,6 +28,7 @@ class MeasurementScreen extends ConsumerWidget {
 
   Future<void> _readingMenu(BuildContext context, WidgetRef ref, BodyMeasurement m, String title) async {
     final l = AppLocalizations.of(context);
+    if (m.isImported) return _importedInfo(context, m, title);
     final action = await showActionSheet<_ReadingAction>(
       context,
       title: title,
@@ -51,6 +52,45 @@ class MeasurementScreen extends ConsumerWidget {
           onAction: () => unawaited(repo.restoreMeasurement(deleted)),
         );
     }
+  }
+
+  /// Imported readings are read-only (D20): the sheet says where to change them instead.
+  Future<void> _importedInfo(BuildContext context, BodyMeasurement m, String title) {
+    final l = AppLocalizations.of(context);
+    final origin = m.externalOrigin;
+    return showSwSheet<void>(
+      context: context,
+      title: title,
+      builder: (sheet) {
+        final sw = sheet.sw;
+        return SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(
+            SwSpace.gutter,
+            0,
+            SwSpace.gutter,
+            SwSpace.lg + MediaQuery.paddingOf(sheet).bottom,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.healthImportedLabel, style: sw.text.subheading),
+              const SizedBox(height: SwSpace.xs),
+              Text(l.healthImportedMessage, style: sw.text.body.copyWith(color: sw.colors.muted)),
+              if (origin != null) ...[
+                const SizedBox(height: SwSpace.sm),
+                Text(l.healthImportedOrigin(origin), style: sw.text.caption.copyWith(color: sw.colors.faint)),
+              ],
+              const SizedBox(height: SwSpace.lg),
+              SwButton(
+                label: l.actionClose,
+                variant: SwButtonVariant.secondary,
+                onPressed: () => Navigator.of(sheet).pop(),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   @override
@@ -241,10 +281,11 @@ class _ReadingRow extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
     final note = reading.note;
+    final imported = reading.isImported;
     return SwPressable(
       onTap: onTap,
       pressedScale: 0.99,
-      semanticLabel: [date, value, ?note, l.bodyReadingOptions].join(', '),
+      semanticLabel: [date, value, ?note, imported ? l.healthImportedSemantics : l.bodyReadingOptions].join(', '),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: SwSize.setRow),
         child: Padding(
@@ -256,6 +297,10 @@ class _ReadingRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(date, style: sw.text.subheading),
+                    if (imported) ...[
+                      const SizedBox(height: SwSpace.xxs),
+                      Text(l.healthImportedLabel, style: sw.text.caption.copyWith(color: sw.colors.muted)),
+                    ],
                     if (note != null) ...[
                       const SizedBox(height: SwSpace.xxs),
                       Text(note, style: sw.text.caption.copyWith(color: sw.colors.muted), maxLines: 2, overflow: TextOverflow.ellipsis),

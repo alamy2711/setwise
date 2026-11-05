@@ -1516,5 +1516,105 @@
   "reminderWorkoutTitle": "Training day",
   "reminderWorkoutBody": "Your log is ready.",
   "reminderCheckinTitle": "Check-in",
-  "reminderCheckinBody": "How did you sleep?"
+  "reminderCheckinBody": "How did you sleep?",
+  "healthSettingsTitle": "Health Connect",
+  "healthSyncSwitch": "Sync with Health Connect",
+  "healthSyncHelp": "Body weight both ways, steps read only.",
+  "healthSyncNow": "Sync now",
+  "healthStatusSyncing": "Syncing…",
+  "healthStatusNever": "Not synced yet",
+  "healthStatusJustNow": "Synced just now",
+  "healthStatusMinutes": "Synced {minutes} min ago",
+  "@healthStatusMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "healthStatusHours": "{hours, plural, =1{Synced 1 hour ago} other{Synced {hours} hours ago}}",
+  "@healthStatusHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "healthStatusDate": "Synced {date}",
+  "@healthStatusDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "healthProblemPermission": "Permission needed",
+  "healthProblemNotInstalled": "Health Connect isn't installed",
+  "healthProblemNeedsUpdate": "Health Connect needs an update",
+  "healthProblemUnsupported": "Health Connect isn't available on this phone",
+  "healthProblemFailed": "Last sync failed",
+  "healthFixPermission": "Tap to allow access",
+  "healthFixInstall": "Tap to get it from Google Play",
+  "healthFixRetry": "Tap to try again",
+  "healthPrivacyRow": "Privacy",
+  "healthEnabledToast": "Sync is on",
+  "healthDeniedToast": "Permission needed to sync",
+  "healthStillDenied": "Allow Setwise in Health Connect, App permissions",
+  "healthDisabledToast": "Sync is off. Imported weights stay.",
+  "healthSyncedToast": "Synced",
+  "healthStepsTitle": "Steps",
+  "healthStepsToday": "steps today",
+  "healthStepsAverage": "7-day average {steps}",
+  "@healthStepsAverage": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "healthStepsCount": "{steps} steps",
+  "@healthStepsCount": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "healthStepsChartSemantics": "Steps, last {days} days. Today {today}, 7-day average {average}.",
+  "@healthStepsChartSemantics": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "today": {
+        "type": "String"
+      },
+      "average": {
+        "type": "String"
+      }
+    }
+  },
+  "healthStepsEmpty": "No steps in the last 30 days.",
+  "healthStepsFailed": "Couldn't read steps.",
+  "healthOpenSettings": "Settings",
+  "healthPrivacyTitle": "Health Connect",
+  "healthPrivacyReadsTitle": "Reads",
+  "healthPrivacyReads": "Body weight and steps from the last 30 days. Weights from other apps are read-only here. Steps are never stored.",
+  "healthPrivacyWritesTitle": "Writes",
+  "healthPrivacyWrites": "Only the body weight you log in Setwise, with your edits and deletions.",
+  "healthPrivacyWhereTitle": "Stays on your phone",
+  "healthPrivacyWhere": "Nothing leaves your phone. Setwise has no account and no server.",
+  "healthPrivacyRevokeTitle": "Turn it off",
+  "healthPrivacyRevoke": "Switch off sync in Settings. To revoke access, open Health Connect, then App permissions, then Setwise.",
+  "healthImportedLabel": "From Health Connect",
+  "healthImportedMessage": "Read-only. Change it in the app that recorded it.",
+  "healthImportedOrigin": "Recorded by {app}",
+  "@healthImportedOrigin": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "healthImportedSemantics": "from Health Connect, read-only"
 }

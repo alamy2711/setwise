@@ -2642,4 +2642,166 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderCheckinBody => 'How did you sleep?';
+
+  @override
+  String get healthSettingsTitle => 'Health Connect';
+
+  @override
+  String get healthSyncSwitch => 'Sync with Health Connect';
+
+  @override
+  String get healthSyncHelp => 'Body weight both ways, steps read only.';
+
+  @override
+  String get healthSyncNow => 'Sync now';
+
+  @override
+  String get healthStatusSyncing => 'Syncing…';
+
+  @override
+  String get healthStatusNever => 'Not synced yet';
+
+  @override
+  String get healthStatusJustNow => 'Synced just now';
+
+  @override
+  String healthStatusMinutes(int minutes) {
+    return 'Synced $minutes min ago';
+  }
+
+  @override
+  String healthStatusHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Synced $hours hours ago',
+      one: 'Synced 1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthStatusDate(String date) {
+    return 'Synced $date';
+  }
+
+  @override
+  String get healthProblemPermission => 'Permission needed';
+
+  @override
+  String get healthProblemNotInstalled => 'Health Connect isn\'t installed';
+
+  @override
+  String get healthProblemNeedsUpdate => 'Health Connect needs an update';
+
+  @override
+  String get healthProblemUnsupported =>
+      'Health Connect isn\'t available on this phone';
+
+  @override
+  String get healthProblemFailed => 'Last sync failed';
+
+  @override
+  String get healthFixPermission => 'Tap to allow access';
+
+  @override
+  String get healthFixInstall => 'Tap to get it from Google Play';
+
+  @override
+  String get healthFixRetry => 'Tap to try again';
+
+  @override
+  String get healthPrivacyRow => 'Privacy';
+
+  @override
+  String get healthEnabledToast => 'Sync is on';
+
+  @override
+  String get healthDeniedToast => 'Permission needed to sync';
+
+  @override
+  String get healthStillDenied =>
+      'Allow Setwise in Health Connect, App permissions';
+
+  @override
+  String get healthDisabledToast => 'Sync is off. Imported weights stay.';
+
+  @override
+  String get healthSyncedToast => 'Synced';
+
+  @override
+  String get healthStepsTitle => 'Steps';
+
+  @override
+  String get healthStepsToday => 'steps today';
+
+  @override
+  String healthStepsAverage(String steps) {
+    return '7-day average $steps';
+  }
+
+  @override
+  String healthStepsCount(String steps) {
+    return '$steps steps';
+  }
+
+  @override
+  String healthStepsChartSemantics(int days, String today, String average) {
+    return 'Steps, last $days days. Today $today, 7-day average $average.';
+  }
+
+  @override
+  String get healthStepsEmpty => 'No steps in the last 30 days.';
+
+  @override
+  String get healthStepsFailed => 'Couldn\'t read steps.';
+
+  @override
+  String get healthOpenSettings => 'Settings';
+
+  @override
+  String get healthPrivacyTitle => 'Health Connect';
+
+  @override
+  String get healthPrivacyReadsTitle => 'Reads';
+
+  @override
+  String get healthPrivacyReads =>
+      'Body weight and steps from the last 30 days. Weights from other apps are read-only here. Steps are never stored.';
+
+  @override
+  String get healthPrivacyWritesTitle => 'Writes';
+
+  @override
+  String get healthPrivacyWrites =>
+      'Only the body weight you log in Setwise, with your edits and deletions.';
+
+  @override
+  String get healthPrivacyWhereTitle => 'Stays on your phone';
+
+  @override
+  String get healthPrivacyWhere =>
+      'Nothing leaves your phone. Setwise has no account and no server.';
+
+  @override
+  String get healthPrivacyRevokeTitle => 'Turn it off';
+
+  @override
+  String get healthPrivacyRevoke =>
+      'Switch off sync in Settings. To revoke access, open Health Connect, then App permissions, then Setwise.';
+
+  @override
+  String get healthImportedLabel => 'From Health Connect';
+
+  @override
+  String get healthImportedMessage =>
+      'Read-only. Change it in the app that recorded it.';
+
+  @override
+  String healthImportedOrigin(String app) {
+    return 'Recorded by $app';
+  }
+
+  @override
+  String get healthImportedSemantics => 'from Health Connect, read-only';
 }

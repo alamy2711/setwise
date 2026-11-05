@@ -19,6 +19,8 @@ import '../features/body/data/photo_store.dart';
 import '../features/reminders/application/reminder_service.dart';
 import '../features/reminders/data/plugin_reminder_gateway.dart';
 import '../features/reminders/presentation/reminder_open.dart';
+import '../features/health/application/health_providers.dart';
+import '../features/health/data/plugin_health_gateway.dart';
 import '../features/workout/data/drift_workout_repository.dart';
 import 'app.dart';
 import 'providers.dart';
@@ -57,6 +59,7 @@ Future<void> bootstrap() async {
         reminderGatewayProvider.overrideWithValue(PluginReminderGateway(localNotifications)),
         reminderOpenerProvider.overrideWith((ref) => (kind) => openReminderTarget(ref, kind)),
         photoStoreProvider.overrideWithValue(photos),
+        healthGatewayProvider.overrideWithValue(PluginHealthGateway()),
       ],
       child: const SetwiseApp(),
     ),
