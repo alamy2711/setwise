@@ -3,6 +3,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/body/presentation/compare_screen.dart';
+import '../features/body/presentation/measurement_screen.dart';
+import '../features/body/presentation/measurement_types_screen.dart';
+import '../features/body/presentation/photo_screen.dart';
+import '../features/body/presentation/photos_screen.dart';
 import '../features/credits/presentation/credits_screen.dart';
 import '../features/dev_catalog/presentation/catalog_screen.dart';
 import '../features/dev_catalog/presentation/workout_preview_screen.dart';
@@ -15,6 +20,7 @@ import '../features/history/presentation/trash_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/progress/presentation/exercise_progress_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
+import '../features/recovery/presentation/checkins_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/shell/presentation/app_shell.dart';
 import '../features/train/presentation/train_screen.dart';
@@ -49,6 +55,16 @@ abstract final class Routes {
 
   static const settings = '/settings';
   static const credits = '/settings/credits';
+
+  // Body and recovery
+  static const bodyTypes = '/body/types';
+  static const bodyMeasurement = '/body/measurement/:typeId';
+  static String bodyMeasurementPath(String typeId) => '/body/measurement/$typeId';
+  static const bodyPhotos = '/body/photos';
+  static const bodyPhoto = '/body/photo/:id';
+  static String bodyPhotoPath(String id) => '/body/photo/$id';
+  static const bodyCompare = '/body/compare';
+  static const recovery = '/recovery';
 
   static const catalog = '/dev/catalog';
   static const workoutPreview = '/dev/workout-preview';
@@ -96,6 +112,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Settings
       GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
       GoRoute(path: Routes.credits, builder: (_, _) => const CreditsScreen()),
+
+      // Body and recovery
+      GoRoute(path: Routes.bodyTypes, builder: (_, _) => const MeasurementTypesScreen()),
+      GoRoute(path: Routes.bodyMeasurement, builder: (_, s) => MeasurementScreen(typeId: s.pathParameters['typeId']!)),
+      GoRoute(path: Routes.bodyPhotos, builder: (_, _) => const PhotosScreen()),
+      GoRoute(path: Routes.bodyPhoto, builder: (_, s) => PhotoScreen(photoId: _id(s))),
+      GoRoute(path: Routes.bodyCompare, builder: (_, _) => const CompareScreen()),
+      GoRoute(path: Routes.recovery, builder: (_, _) => const CheckinsScreen()),
 
       // Developer tools: compiled into debug builds only.
       if (kDebugMode) ...[

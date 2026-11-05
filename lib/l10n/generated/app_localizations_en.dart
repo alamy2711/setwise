@@ -1612,4 +1612,502 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devSampleHistoryRefused =>
       'There are workouts already. Sample data is only added to an empty log.';
+
+  @override
+  String get bodySegment => 'Body';
+
+  @override
+  String get bodyMeasurementsTitle => 'Measurements';
+
+  @override
+  String get bodyLog => 'Log';
+
+  @override
+  String bodyLogType(String name) {
+    return 'Log $name';
+  }
+
+  @override
+  String get bodyLogTitle => 'Log a measurement';
+
+  @override
+  String get bodyEditReadingTitle => 'Edit reading';
+
+  @override
+  String get bodyFieldType => 'Measurement';
+
+  @override
+  String get bodyFieldValue => 'Value';
+
+  @override
+  String get bodyFieldDate => 'Date';
+
+  @override
+  String get bodyFieldNote => 'Note';
+
+  @override
+  String get bodyNoteHint => 'Optional';
+
+  @override
+  String get bodyNoValue => '—';
+
+  @override
+  String get bodyNoValueLabel => 'Not set';
+
+  @override
+  String get bodyNoReadings => 'No readings yet';
+
+  @override
+  String get bodyNoChange => 'No change';
+
+  @override
+  String bodyChangeSincePrevious(String change) {
+    return '$change since the reading before';
+  }
+
+  @override
+  String bodyRowSemantics(String name, String value, String date) {
+    return '$name: $value, $date';
+  }
+
+  @override
+  String bodyRowSemanticsChange(
+    String name,
+    String value,
+    String change,
+    String date,
+  ) {
+    return '$name: $value, $change since the reading before, $date';
+  }
+
+  @override
+  String bodyRowSemanticsEmpty(String name) {
+    return '$name: no readings yet';
+  }
+
+  @override
+  String get bodyReadingsTitle => 'Readings';
+
+  @override
+  String get bodyReadingOptions => 'edit or delete';
+
+  @override
+  String get bodyReadingDeleted => 'Reading deleted';
+
+  @override
+  String get bodyMeasurementEmpty =>
+      'No readings yet. Log one to start the line.';
+
+  @override
+  String get bodyMeasurementOnePoint =>
+      'One reading so far. The line starts with the next.';
+
+  @override
+  String bodyChartSemantics(
+    String name,
+    int count,
+    String first,
+    String last,
+    String latest,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count readings',
+      one: '1 reading',
+    );
+    return '$name over time: $_temp0 from $first to $last. Latest $latest.';
+  }
+
+  @override
+  String get bodyTypeMissing => 'This measurement type no longer exists.';
+
+  @override
+  String get bodyTypeBodyWeight => 'Body weight';
+
+  @override
+  String get bodyTypeBodyFat => 'Body fat';
+
+  @override
+  String get bodyTypeWaist => 'Waist';
+
+  @override
+  String get bodyTypeChest => 'Chest';
+
+  @override
+  String get bodyTypeHips => 'Hips';
+
+  @override
+  String get bodyTypeArms => 'Arms';
+
+  @override
+  String get bodyTypeThighs => 'Thighs';
+
+  @override
+  String get bodyKindMass => 'Weight';
+
+  @override
+  String get bodyKindLength => 'Length';
+
+  @override
+  String get bodyKindPercent => 'Percent';
+
+  @override
+  String get bodyTypesTitle => 'Measurement types';
+
+  @override
+  String get bodyTypesHelp =>
+      'Archived types are hidden from Body. Their readings are kept.';
+
+  @override
+  String get bodyTypeAdd => 'Add type';
+
+  @override
+  String get bodyTypeNewTitle => 'New measurement type';
+
+  @override
+  String get bodyTypeRename => 'Rename';
+
+  @override
+  String get bodyTypeRenameTitle => 'Rename type';
+
+  @override
+  String get bodyTypeNameLabel => 'Name';
+
+  @override
+  String get bodyTypeNameRequired => 'Give it a name.';
+
+  @override
+  String get bodyTypeKindLabel => 'Measures';
+
+  @override
+  String get bodyTypeMoveUp => 'Move up';
+
+  @override
+  String get bodyTypeMoveDown => 'Move down';
+
+  @override
+  String get bodyTypeBuiltIn => 'Built in';
+
+  @override
+  String get bodyTypeArchived => 'Archived';
+
+  @override
+  String bodyTypeDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get bodyTypeDeleteMessage =>
+      'Only a type with no readings can be deleted.';
+
+  @override
+  String bodyTypeInUseTitle(String name) {
+    return '$name has readings';
+  }
+
+  @override
+  String get bodyTypeInUseMessage =>
+      'Archive it instead: it leaves Body and its readings are kept.';
+
+  @override
+  String get bodyLengthUnit => 'Length';
+
+  @override
+  String get bodyLengthUnitHelp =>
+      'For body measurements such as waist and arms. Body weight follows the default unit.';
+
+  @override
+  String get bodyUnitCm => 'cm';
+
+  @override
+  String get bodyUnitIn => 'in';
+
+  @override
+  String get photoSectionTitle => 'Photos';
+
+  @override
+  String get photoAll => 'All photos';
+
+  @override
+  String get photoAdd => 'Add photo';
+
+  @override
+  String get photoCompare => 'Compare';
+
+  @override
+  String get photoEmpty =>
+      'Progress photos stay on this phone and go into your backups.';
+
+  @override
+  String get photoSourceTitle => 'Add a photo';
+
+  @override
+  String get photoSourceCamera => 'Take a photo';
+
+  @override
+  String get photoSourceGallery => 'Choose from gallery';
+
+  @override
+  String get photoAddFailed => 'The photo couldn\'t be added.';
+
+  @override
+  String get photoUnavailable => 'Photos can\'t be stored on this device.';
+
+  @override
+  String get photoMissing => 'The photo file is missing';
+
+  @override
+  String photoSemantics(String date) {
+    return 'Photo, $date';
+  }
+
+  @override
+  String photoSemanticsPose(String date, String pose) {
+    return 'Photo, $date, $pose';
+  }
+
+  @override
+  String get photoTitle => 'Photo';
+
+  @override
+  String get photoNotFound => 'This photo was deleted.';
+
+  @override
+  String get photoPose => 'Pose';
+
+  @override
+  String get photoPoseFront => 'Front';
+
+  @override
+  String get photoPoseSide => 'Side';
+
+  @override
+  String get photoPoseBack => 'Back';
+
+  @override
+  String get photoPoseOther => 'Other';
+
+  @override
+  String get photoNote => 'Note';
+
+  @override
+  String get photoNoteHint => 'Add a note';
+
+  @override
+  String get photoDelete => 'Delete photo';
+
+  @override
+  String get photoDeleteTitle => 'Delete this photo?';
+
+  @override
+  String get photoDeleteMessage =>
+      'It is removed from this phone. Backups made before keep it.';
+
+  @override
+  String get photoDeleted => 'Photo deleted';
+
+  @override
+  String get photoCompareTitle => 'Compare';
+
+  @override
+  String get photoCompareNeedTwo => 'Add at least two photos to compare them.';
+
+  @override
+  String get photoCompareBefore => 'Before';
+
+  @override
+  String get photoCompareAfter => 'After';
+
+  @override
+  String get photoCompareSideBySide => 'Side by side';
+
+  @override
+  String get photoCompareSlider => 'Slider';
+
+  @override
+  String photoWeeksApart(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks apart',
+      one: '1 week apart',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoDaysApart(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days apart',
+      one: '1 day apart',
+      zero: 'Same day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoDividerLabel => 'Comparison divider';
+
+  @override
+  String photoDividerValue(String percent) {
+    return '$percent before';
+  }
+
+  @override
+  String get checkinToday => 'Today';
+
+  @override
+  String get checkinPrompt => 'How do you feel today?';
+
+  @override
+  String get checkinAction => 'Check in';
+
+  @override
+  String get checkinEditToday => 'Edit today\'s check-in';
+
+  @override
+  String checkinTodaySemantics(String summary) {
+    return 'Today\'s check-in: $summary. Edit';
+  }
+
+  @override
+  String checkinSheetTitle(String day) {
+    return 'Check-in, $day';
+  }
+
+  @override
+  String get checkinSleep => 'Sleep';
+
+  @override
+  String get checkinSleepPadTitle => 'Hours slept';
+
+  @override
+  String get checkinHoursUnit => 'h';
+
+  @override
+  String checkinHoursValue(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get checkinEnergy => 'Energy';
+
+  @override
+  String get checkinEnergyHelp => 'From 1, drained, to 5, great.';
+
+  @override
+  String get checkinEnergy1 => 'Drained';
+
+  @override
+  String get checkinEnergy2 => 'Low';
+
+  @override
+  String get checkinEnergy3 => 'Okay';
+
+  @override
+  String get checkinEnergy4 => 'Good';
+
+  @override
+  String get checkinEnergy5 => 'Great';
+
+  @override
+  String checkinEnergySemantics(int value, String label) {
+    return 'Energy $value of 5, $label';
+  }
+
+  @override
+  String checkinEnergyOutOf(String value) {
+    return '$value/5';
+  }
+
+  @override
+  String get checkinRestDay => 'Rest day';
+
+  @override
+  String get checkinRestDayHelp => 'A day off training, planned or not.';
+
+  @override
+  String get checkinSoreness => 'Soreness';
+
+  @override
+  String get checkinSorenessHelp =>
+      'Tap a muscle to step through a little, sore and very sore.';
+
+  @override
+  String get checkinSoreMild => 'a little';
+
+  @override
+  String get checkinSoreSore => 'sore';
+
+  @override
+  String get checkinSoreVery => 'very sore';
+
+  @override
+  String checkinMuscleLevel(String muscle, String level) {
+    return '$muscle: $level';
+  }
+
+  @override
+  String get checkinNote => 'Note';
+
+  @override
+  String checkinSummarySlept(String time) {
+    return 'Slept $time';
+  }
+
+  @override
+  String checkinSummaryEnergy(int value) {
+    return 'Energy $value/5';
+  }
+
+  @override
+  String checkinSummarySore(String muscles) {
+    return 'Sore: $muscles';
+  }
+
+  @override
+  String get checkinRecoveryTitle => 'Recovery';
+
+  @override
+  String get checkinAll => 'All check-ins';
+
+  @override
+  String get checkinListTitle => 'Check-ins';
+
+  @override
+  String get checkinListEmptyTitle => 'No check-ins yet';
+
+  @override
+  String get checkinListEmptyMessage =>
+      'A check-in takes a few seconds: sleep, energy and anything sore.';
+
+  @override
+  String get checkinRecentEmpty => 'No check-ins in the last two weeks.';
+
+  @override
+  String get checkinSleepAverage => 'Sleep, 7-day average';
+
+  @override
+  String get checkinEnergyAverage => 'Energy, 7-day average';
+
+  @override
+  String get checkinSleepChartTitle => 'Sleep, last 14 days';
+
+  @override
+  String checkinSleepChartSemantics(int days, int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: '$nights nights logged',
+      one: '1 night logged',
+      zero: 'no nights logged',
+    );
+    return 'Sleep over the last $days days: $_temp0.';
+  }
+
+  @override
+  String get checkinNoSleep => 'No sleep logged';
 }
