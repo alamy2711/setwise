@@ -353,6 +353,53 @@ the Pixel 6 emulator against the real Phase 4 database. It migrated to v3, leavi
   - Reminders: not yet checked across a real reboot, or for cold-start taps.
   - All four: checked on the emulator only.
 
+## Visual redesign (Direction v2), between Phases 5 and 6
+
+Asked for on 2026-11-05: the app read as text-heavy and "book-like". The owner chose plate orange,
+dark by default, a body map plus equipment icon for every exercise, and one exercise at a time while
+training. The spec is DESIGN.md, "Direction v2".
+
+**Status (2026-11-05):** built and merged. 475 tests pass, analyze is clean, and every main screen
+was checked on the Pixel 6 emulator.
+
+- ✅ Foundation:
+  - tokens (plate orange, condensed heavy figures, rounder shapes);
+  - hugeicons everywhere through `SwIcons`/`SwIcon`, plus Setwise's own gym icons in the same style;
+  - `SwBodyMap` on Ryan Graves' anatomy art (CC BY 4.0, credited) and `ExerciseThumb`;
+  - launcher icon, splash, widget and in-app marks in orange.
+- ✅ Workout:
+  - focus mode with one exercise per page, a body map hero and big load and reps with steppers;
+  - one-tap last-time values, set dots by type, and a Done button that ticks, advances and rests;
+  - a record flash, and a rest bar with −15, +15 and skip;
+  - an exercise list sheet with drag to reorder. History's editor keeps the ledger.
+- ✅ Library:
+  - thumbnail rows, a body-map muscle filter, category and equipment icon chips;
+  - a visual picker with multi-add;
+  - an exercise page with a front-and-back map, last and best, and Start/Add to workout;
+  - an exercise form where the name is the only typing; equipment and collections restyled.
+- ✅ Train: a week strip, a tap-only check-in (sleep stepper and energy faces), template cards with
+  maps, and a bottom Start/Resume.
+- ✅ History: a calendar, and weekly cards with a session heat map.
+- ✅ Templates, check-in (soreness tapped on the body), notebook and Settings, all with far less text.
+- ✅ Progress:
+  - big figures with deltas, a body heatmap for muscles, and streak pips;
+  - chart-first exercise progress;
+  - body tiles with sparklines, and insight cards that lead with charts.
+- ⏳ Open items:
+  - **Query budget.** On the dev machine, near idle, three queries are over 100 ms: prior bests for
+    an overview window (110 ms), the history list (100 ms) and insights' first load of the week
+    (149 ms). The first two are unchanged since Phase 3 (then 96 and 81 ms). Next step: D6's
+    rebuildable bests aggregate, measured on a real phone (Phase 6).
+  - **Week start differs.** The calendar and week strip follow the locale (Sunday in en_US), but
+    Progress weeks start on Monday. They should agree.
+  - **Shared pieces left local.** The rebuilds' components are still per area
+    (`home_components.dart`, `home_icons.dart`, `library_tiles.dart`, `progress_visuals.dart`,
+    `workout_controls.dart`). Fold them into one design-system set and `SwIcons`.
+  - **List thumbnails light primary muscles only**, so a muscle filter can match an exercise whose
+    thumbnail doesn't show that muscle.
+  - **Custom pull-up bar icon** is cramped at small sizes.
+  - **Not yet checked:** a real phone, a TalkBack pass and 200% font scale.
+
 ## Phase 6 — Quality assurance
 
 Database integrity and migration from every released version. Restart during an active workout.
