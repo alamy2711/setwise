@@ -152,9 +152,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workoutAddSet => 'Add set';
 
   @override
-  String get workoutEmptyTitle => 'Add your first exercise';
-
-  @override
   String get workoutEmptyMessage =>
       'Pick from your pinned and recent exercises, or search the library.';
 
@@ -3102,4 +3099,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String insightAverageOfWeeks(int weeks) {
     return 'Average of the $weeks weeks before';
   }
+
+  @override
+  String get workoutV2Done => 'Done';
+
+  @override
+  String get workoutV2NotDone => 'Not done';
+
+  @override
+  String get workoutV2NextExercise => 'Next exercise';
+
+  @override
+  String get workoutV2PreviousExercise => 'Previous exercise';
+
+  @override
+  String get workoutV2FinishWorkout => 'Finish workout';
+
+  @override
+  String workoutV2Position(int index, int count) {
+    return 'Exercise $index of $count';
+  }
+
+  @override
+  String workoutV2SetNumber(String number) {
+    return 'Set $number';
+  }
+
+  @override
+  String workoutV2UseLast(String value) {
+    return 'Use last time, $value';
+  }
+
+  @override
+  String get workoutV2Weight => 'Weight';
+
+  @override
+  String get workoutV2Distance => 'Distance';
+
+  @override
+  String get workoutV2BodyMap => 'Muscles worked';
+
+  @override
+  String get workoutV2NewRecord => 'New record';
+
+  @override
+  String get workoutV2Exercises => 'Exercises';
+
+  @override
+  String workoutV2SetsDone(int done, int total) {
+    return '$done of $total sets done';
+  }
+
+  @override
+  String get workoutV2Reorder => 'Drag to reorder';
 }

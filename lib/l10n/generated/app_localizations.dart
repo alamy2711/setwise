@@ -352,12 +352,6 @@ abstract class AppLocalizations {
   /// **'Add set'**
   String get workoutAddSet;
 
-  /// No description provided for @workoutEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Add your first exercise'**
-  String get workoutEmptyTitle;
-
   /// No description provided for @workoutEmptyMessage.
   ///
   /// In en, this message translates to:
@@ -5204,6 +5198,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Average of the {weeks} weeks before'**
   String insightAverageOfWeeks(int weeks);
+
+  /// No description provided for @workoutV2Done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get workoutV2Done;
+
+  /// No description provided for @workoutV2NotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done'**
+  String get workoutV2NotDone;
+
+  /// No description provided for @workoutV2NextExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Next exercise'**
+  String get workoutV2NextExercise;
+
+  /// No description provided for @workoutV2PreviousExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous exercise'**
+  String get workoutV2PreviousExercise;
+
+  /// No description provided for @workoutV2FinishWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish workout'**
+  String get workoutV2FinishWorkout;
+
+  /// No description provided for @workoutV2Position.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise {index} of {count}'**
+  String workoutV2Position(int index, int count);
+
+  /// No description provided for @workoutV2SetNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {number}'**
+  String workoutV2SetNumber(String number);
+
+  /// No description provided for @workoutV2UseLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Use last time, {value}'**
+  String workoutV2UseLast(String value);
+
+  /// No description provided for @workoutV2Weight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get workoutV2Weight;
+
+  /// No description provided for @workoutV2Distance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get workoutV2Distance;
+
+  /// No description provided for @workoutV2BodyMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles worked'**
+  String get workoutV2BodyMap;
+
+  /// No description provided for @workoutV2NewRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get workoutV2NewRecord;
+
+  /// No description provided for @workoutV2Exercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get workoutV2Exercises;
+
+  /// No description provided for @workoutV2SetsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} sets done'**
+  String workoutV2SetsDone(int done, int total);
+
+  /// No description provided for @workoutV2Reorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder'**
+  String get workoutV2Reorder;
 }
 
 class _AppLocalizationsDelegate

@@ -9,7 +9,6 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
 import '../../../core/design_system/design_system.dart';
-import '../../../core/notifications/rest_notifications.dart';
 import '../../../core/time/clock.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/application/exercise_providers.dart';
@@ -18,12 +17,14 @@ import '../../templates/presentation/template_sheets.dart';
 import '../application/workout_actions.dart';
 import '../application/workout_providers.dart';
 import '../domain/workout.dart';
-import 'session_exercise_card.dart';
+import 'exercise_list_sheet.dart';
+import 'focus_exercise_page.dart';
 import 'workout_format.dart';
+import 'workout_rest.dart';
 import 'workout_sheets.dart';
 
-/// The workout in progress. It lives in the database (D7): leaving this screen, killing the app
-/// or rebooting loses nothing, and the Train tab offers to resume it.
+/// The workout in progress, one exercise at a time. It lives in the database (D7): leaving this
+/// screen, killing the app or rebooting loses nothing, and the Train tab offers to resume it.
 class WorkoutScreen extends ConsumerStatefulWidget {
   const WorkoutScreen({super.key});
 
@@ -32,21 +33,10 @@ class WorkoutScreen extends ConsumerStatefulWidget {
 }
 
 class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
-  Timer? _minuteTick;
   bool _wakelock = false;
 
   @override
-  void initState() {
-    super.initState();
-    // The subtitle shows whole minutes, so a coarse tick is enough.
-    _minuteTick = Timer.periodic(const Duration(seconds: 20), (_) {
-      if (mounted) setState(() {});
-    });
-  }
-
-  @override
   void dispose() {
-    _minuteTick?.cancel();
     if (_wakelock) unawaited(WakelockPlus.disable());
     super.dispose();
   }
@@ -105,95 +95,151 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
   }
 }
 
-class _ActiveWorkout extends ConsumerWidget {
+class _ActiveWorkout extends ConsumerStatefulWidget {
   const _ActiveWorkout({required this.session, required this.back});
 
   final WorkoutSession session;
   final Widget back;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_ActiveWorkout> createState() => _ActiveWorkoutState();
+}
+
+class _ActiveWorkoutState extends ConsumerState<_ActiveWorkout> {
+  PageController? _pages;
+
+  /// The exercise on screen, by id, so reordering or removing others keeps it in view.
+  String? _currentId;
+  int _lastIndex = 0;
+
+  WorkoutSession get session => widget.session;
+
+  @override
+  void dispose() {
+    _pages?.dispose();
+    super.dispose();
+  }
+
+  /// Where to land on open: the first exercise with a set still to do.
+  int _initialIndex(List<SessionExercise> exercises) {
+    final i = exercises.indexWhere((e) => e.sets.isEmpty || e.sets.any((s) => !s.completed));
+    return i < 0 ? exercises.length - 1 : i;
+  }
+
+  int _resolveIndex() {
+    final exercises = session.exercises;
+    if (exercises.isEmpty) return 0;
+    var i = exercises.indexWhere((e) => e.id == _currentId);
+    if (i < 0) {
+      i = _currentId == null ? _initialIndex(exercises) : _lastIndex.clamp(0, exercises.length - 1);
+      _currentId = exercises[i].id;
+    }
+    _lastIndex = i;
+    return i;
+  }
+
+  void _goTo(int index, {bool animate = true}) {
+    final exercises = session.exercises;
+    if (index < 0 || index >= exercises.length) return;
+    setState(() => _currentId = exercises[index].id);
+    final pages = _pages;
+    if (pages == null || !pages.hasClients) return;
+    final duration = SwMotion.duration(context, SwMotion.slow);
+    if (!animate || duration == Duration.zero || (pages.page ?? 0).round() == index) {
+      pages.jumpToPage(index);
+    } else {
+      unawaited(pages.animateToPage(index, duration: duration, curve: SwMotion.emphasized));
+    }
+  }
+
+  /// After a tick in a superset, move to the next exercise of the round that still has a set to do.
+  void _afterComplete(SessionExercise entry) {
+    final key = entry.supersetKey;
+    if (key == null || !mounted) return;
+    final exercises = session.exercises;
+    final group = [for (var i = 0; i < exercises.length; i++) if (exercises[i].supersetKey == key) i];
+    final at = group.indexWhere((i) => exercises[i].id == entry.id);
+    if (at < 0) return;
+    for (var step = 1; step < group.length; step++) {
+      final i = group[(at + step) % group.length];
+      if (exercises[i].sets.any((s) => !s.completed)) return _goTo(i);
+    }
+  }
+
+  Future<void> _openList(int index) async {
+    final result = await showExerciseListSheet(context, session.id, index);
+    if (!mounted) return;
+    switch (result) {
+      case GoToExercise(:final index):
+        _goTo(index, animate: false);
+      case AddExerciseRequest():
+        await _add();
+      case null:
+        break;
+    }
+  }
+
+  Future<void> _add() async {
+    final id = await addExerciseFlow(context, ref, session.id);
+    if (id != null && mounted) setState(() => _currentId = id);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final now = ref.watch(clockProvider).now();
     final taxonomy = ref.watch(exerciseTaxonomyProvider).value;
     final categories = ref.watch(sessionCategoriesProvider(session.id)).value ?? const [];
-    final elapsed = now.difference(session.startedAt);
     final exercises = session.exercises;
+    final index = _resolveIndex();
+    final pages = _pages ??= PageController(initialPage: index);
+    if (pages.hasClients && (pages.page ?? index).round() != index && !pages.position.isScrollingNotifier.value) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && pages.hasClients) pages.jumpToPage(_resolveIndex());
+      });
+    }
 
-    return Column(
-      children: [
-        Expanded(
-          child: SwScrollPage(
+    return SafeArea(
+      child: Column(
+        children: [
+          _TopBar(
             title: sessionTitle(session.title, categories, taxonomy, l),
-            subtitle: l.workoutElapsed(elapsed.inMinutes),
-            leading: back,
-            actions: [
-              SwIconButton(
-                icon: SwIcons.ellipsis,
-                semanticLabel: l.workoutOptions,
-                onPressed: () => _workoutMenu(context, ref),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(right: SwSpace.md, left: SwSpace.xs),
-                child: SwButton(
-                  label: l.workoutFinish,
-                  variant: SwButtonVariant.accent,
-                  size: SwButtonSize.compact,
-                  onPressed: () => _finish(context, ref),
-                ),
-              ),
-            ],
-            bottomPadding: 140,
-            slivers: [
-              if (exercises.isEmpty)
-                SliverToBoxAdapter(
-                  child: SwGutter(
-                    top: SwSpace.md,
-                    child: SwCard(
-                      padding: EdgeInsets.zero,
-                      child: SwEmptyState(title: l.workoutEmptyTitle, message: l.workoutEmptyMessage),
-                    ),
-                  ),
-                ),
-              SliverList.builder(
-                itemCount: exercises.length,
-                itemBuilder: (context, i) {
-                  final e = exercises[i];
-                  final groupStart = e.supersetKey != null && (i == 0 || exercises[i - 1].supersetKey != e.supersetKey);
-                  final inGroupAfterFirst = e.supersetKey != null && !groupStart;
-                  return SwGutter(
-                    top: inGroupAfterFirst ? SwSpace.xs : SwSpace.md,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (groupStart) _SupersetLabel(label: l.supersetLabel),
-                        SessionExerciseCard(key: ValueKey(e.id), session: session, entry: e, index: i),
-                      ],
-                    ),
-                  );
-                },
-              ),
-              SliverToBoxAdapter(
-                child: SwGutter(
-                  top: SwSpace.lg,
-                  child: SwButton(
-                    label: l.workoutAddExercise,
-                    icon: SwIcons.plus,
-                    variant: exercises.isEmpty ? SwButtonVariant.primary : SwButtonVariant.secondary,
-                    expand: true,
-                    onPressed: () => addExerciseFlow(context, ref, session.id),
-                  ),
-                ),
-              ),
-            ],
+            startedAt: session.startedAt,
+            back: widget.back,
+            onMenu: () => _workoutMenu(context),
+            onFinish: () => _finish(context),
           ),
-        ),
-        _RestBar(session: session),
-      ],
+          Expanded(
+            child: exercises.isEmpty
+                ? _EmptyWorkout(onAdd: _add)
+                : PageView.builder(
+                    controller: pages,
+                    itemCount: exercises.length,
+                    onPageChanged: (i) {
+                      if (i < exercises.length) setState(() => _currentId = exercises[i].id);
+                    },
+                    itemBuilder: (context, i) => FocusExercisePage(
+                      key: ValueKey(exercises[i].id),
+                      session: session,
+                      entry: exercises[i],
+                      index: i,
+                      onPrevious: i > 0 ? () => _goTo(i - 1) : null,
+                      onNext: i < exercises.length - 1 ? () => _goTo(i + 1) : null,
+                      onOpenList: () => _openList(i),
+                      onCompleted: _afterComplete,
+                      onFinish: () => _finish(context),
+                    ),
+                  ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(SwSpace.gutter, 0, SwSpace.gutter, SwSpace.md),
+            child: WorkoutRest(session: session),
+          ),
+        ],
+      ),
     );
   }
 
-  Future<void> _finish(BuildContext context, WidgetRef ref) async {
+  Future<void> _finish(BuildContext context) async {
     final l = AppLocalizations.of(context);
     final actions = ref.read(workoutActionsProvider);
     final done = session.completedSets;
@@ -228,13 +274,14 @@ class _ActiveWorkout extends ConsumerWidget {
     if (context.mounted) context.go(Routes.sessionPath(session.id));
   }
 
-  Future<void> _workoutMenu(BuildContext context, WidgetRef ref) async {
+  Future<void> _workoutMenu(BuildContext context) async {
     final l = AppLocalizations.of(context);
     final repo = ref.read(workoutRepositoryProvider);
     final action = await showActionSheet<String>(
       context,
       title: l.workoutOptions,
       actions: [
+        (value: 'add', label: l.workoutAddExercise, icon: SwIcons.plus, destructive: false),
         (value: 'rename', label: l.workoutRename, icon: SwIcons.pencil, destructive: false),
         (value: 'notes', label: l.workoutNotes, icon: SwIcons.stickyNote, destructive: false),
         (value: 'template', label: l.templateSaveAs, icon: SwIcons.layoutTemplate, destructive: false),
@@ -243,6 +290,8 @@ class _ActiveWorkout extends ConsumerWidget {
     );
     if (action == null || !context.mounted) return;
     switch (action) {
+      case 'add':
+        await _add();
       case 'rename':
         final t = await editTextSheet(
           context,
@@ -254,7 +303,12 @@ class _ActiveWorkout extends ConsumerWidget {
         );
         if (t != null) await repo.updateSessionInfo(session.id, title: t);
       case 'notes':
-        final t = await editTextSheet(context, title: l.workoutNotes, label: l.workoutNotesLabel, initial: session.notes);
+        final t = await editTextSheet(
+          context,
+          title: l.workoutNotes,
+          label: l.workoutNotesLabel,
+          initial: session.notes,
+        );
         if (t != null) await repo.updateSessionInfo(session.id, notes: t);
       case 'template':
         await saveAsTemplateFlow(context, ref, session);
@@ -275,183 +329,162 @@ class _ActiveWorkout extends ConsumerWidget {
   }
 }
 
-/// Opens the picker and adds the chosen exercise, or creates one first. Shared with the history
-/// editor so past workouts can gain an exercise too.
-Future<void> addExerciseFlow(BuildContext context, WidgetRef ref, String sessionId) async {
+/// Opens the picker and adds the chosen exercise, or creates one first. Returns the new entry's
+/// id. Shared with the history editor so past workouts can gain an exercise too.
+Future<String?> addExerciseFlow(BuildContext context, WidgetRef ref, String sessionId) async {
   final result = await showExercisePicker(context);
-  if (result == null || !context.mounted) return;
+  if (result == null || !context.mounted) return null;
   final String? exerciseId = switch (result) {
     PickedExercise(:final exerciseId) => exerciseId,
     CreateExerciseRequest(:final name) => await context.push<String>(Routes.exerciseNew, extra: name),
   };
-  if (exerciseId == null) return;
-  await ref.read(workoutActionsProvider).addExercise(sessionId, exerciseId);
+  if (exerciseId == null) return null;
+  return ref.read(workoutActionsProvider).addExercise(sessionId, exerciseId);
 }
 
-class _SupersetLabel extends StatelessWidget {
-  const _SupersetLabel({required this.label});
+// -------------------------------------------------------------------------------------------------
+// Top bar: minimise, title and clock, options, Finish
 
-  final String label;
+class _TopBar extends StatelessWidget {
+  const _TopBar({
+    required this.title,
+    required this.startedAt,
+    required this.back,
+    required this.onMenu,
+    required this.onFinish,
+  });
+
+  final String title;
+  final DateTime startedAt;
+  final Widget back;
+  final VoidCallback onMenu;
+  final VoidCallback onFinish;
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final sw = context.sw;
     return Padding(
-      padding: const EdgeInsets.only(left: SwSpace.sm, bottom: SwSpace.xs),
+      padding: const EdgeInsets.fromLTRB(SwSpace.xs, SwSpace.xs, SwSpace.md, 0),
       child: Row(
         children: [
-          SwIcon(SwIcons.link, size: 14, color: sw.colors.muted),
+          back,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: sw.text.caption.copyWith(color: sw.colors.muted),
+                ),
+                _Elapsed(startedAt: startedAt),
+              ],
+            ),
+          ),
+          SwIconButton(icon: SwIcons.ellipsis, semanticLabel: l.workoutOptions, onPressed: onMenu),
           const SizedBox(width: SwSpace.xs),
-          Text(label, style: sw.text.caption.copyWith(color: sw.colors.muted)),
+          SwButton(
+            label: l.workoutFinish,
+            variant: SwButtonVariant.secondary,
+            size: SwButtonSize.compact,
+            onPressed: onFinish,
+          ),
         ],
       ),
     );
   }
 }
 
-/// The rest countdown. Its end time is stored with the session, so it survives the app being
-/// killed; only this bar ticks every second.
-class _RestBar extends ConsumerStatefulWidget {
-  const _RestBar({required this.session});
+/// The workout clock. Only this ticks every second.
+class _Elapsed extends ConsumerStatefulWidget {
+  const _Elapsed({required this.startedAt});
 
-  final WorkoutSession session;
+  final DateTime startedAt;
 
   @override
-  ConsumerState<_RestBar> createState() => _RestBarState();
+  ConsumerState<_Elapsed> createState() => _ElapsedState();
 }
 
-class _RestBarState extends ConsumerState<_RestBar> with WidgetsBindingObserver {
+class _ElapsedState extends ConsumerState<_Elapsed> {
   Timer? _tick;
-  bool _resumed = true;
-
-  /// The end time already handled, so a slow database round trip can't announce it twice.
-  DateTime? _handledEnd;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    _tick = Timer.periodic(const Duration(milliseconds: 250), (_) => _onTick());
+    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
     _tick?.cancel();
     super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) => _resumed = state == AppLifecycleState.resumed;
-
-  DateTime? get _ends => widget.session.restTimerEndsAt;
-
-  void _onTick() {
-    final ends = _ends;
-    if (ends == null || !mounted) return;
-    final now = ref.read(clockProvider).now();
-    if (!now.isBefore(ends)) {
-      if (_handledEnd == ends) return;
-      _handledEnd = ends;
-      // Rest is over while we're watching: say so here. In the background the notification does.
-      if (_resumed) {
-        unawaited(HapticFeedback.heavyImpact());
-        SwToast.show(context, message: AppLocalizations.of(context).restOver, tone: SwToastTone.positive);
-        unawaited(ref.read(restNotificationsProvider).cancel());
-      }
-      unawaited(ref.read(workoutRepositoryProvider).clearRestTimer(widget.session.id));
-    }
-    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
-    final ends = _ends;
-    final now = ref.watch(clockProvider).now();
-    final remaining = ends?.difference(now);
-    final visible = remaining != null && remaining > Duration.zero;
-    final total = widget.session.restTimerTotal ?? const Duration(seconds: 90);
-    final actions = ref.read(workoutActionsProvider);
-    final text = restNotificationText(l);
+    final elapsed = ref.watch(clockProvider).now().difference(widget.startedAt);
+    final text = formatClock(elapsed.isNegative ? Duration.zero : elapsed);
+    return Semantics(
+      label: l.workoutElapsed(elapsed.inMinutes),
+      excludeSemantics: true,
+      child: Text(text, style: sw.text.numberM.copyWith(fontSize: 20, height: 1.15)),
+    );
+  }
+}
 
-    return AnimatedSize(
-      duration: SwMotion.duration(context, SwMotion.base),
-      curve: SwMotion.emphasized,
-      child: !visible
-          ? const SizedBox(width: double.infinity)
-          : Container(
-              decoration: BoxDecoration(
-                color: sw.colors.surface,
-                border: Border(top: BorderSide(color: sw.colors.line)),
-              ),
-              child: SafeArea(
-                top: false,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: FractionallySizedBox(
-                        widthFactor: (remaining.inMilliseconds / total.inMilliseconds).clamp(0.0, 1.0),
-                        child: Container(height: 3, color: sw.colors.accent),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(SwSpace.gutter, SwSpace.sm, SwSpace.sm, SwSpace.sm),
-                      child: Row(
-                        children: [
-                          Semantics(
-                            container: true,
-                            label: '${l.restLabel} ${formatClock(remaining + const Duration(milliseconds: 999))}',
-                            excludeSemantics: true,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(l.restLabel, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-                                Text(formatClock(remaining + const Duration(milliseconds: 999)), style: sw.text.numberL),
-                              ],
-                            ),
-                          ),
-                          const Spacer(),
-                          Semantics(
-                            label: l.restLess,
-                            excludeSemantics: true,
-                            button: true,
-                            child: SwButton(
-                              label: '−15',
-                              variant: SwButtonVariant.secondary,
-                              size: SwButtonSize.compact,
-                              onPressed: () => actions.adjustRest(widget.session, const Duration(seconds: -15), text),
-                            ),
-                          ),
-                          const SizedBox(width: SwSpace.sm),
-                          Semantics(
-                            label: l.restMore,
-                            excludeSemantics: true,
-                            button: true,
-                            child: SwButton(
-                              label: '+15',
-                              variant: SwButtonVariant.secondary,
-                              size: SwButtonSize.compact,
-                              onPressed: () => actions.adjustRest(widget.session, const Duration(seconds: 15), text),
-                            ),
-                          ),
-                          const SizedBox(width: SwSpace.xs),
-                          SwButton(
-                            label: l.restSkip,
-                            variant: SwButtonVariant.ghost,
-                            size: SwButtonSize.compact,
-                            onPressed: () => actions.skipRest(widget.session.id),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+// -------------------------------------------------------------------------------------------------
+// Empty workout
+
+class _EmptyWorkout extends StatelessWidget {
+  const _EmptyWorkout({required this.onAdd});
+
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final sw = context.sw;
+    final c = sw.colors;
+    return Padding(
+      padding: const EdgeInsets.all(SwSpace.gutter),
+      child: Center(
+        child: SwPressable(
+          onTap: onAdd,
+          borderRadius: SwRadius.lgAll,
+          semanticLabel: l.workoutAddExercise,
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: SwSpace.xl, vertical: SwSpace.x4),
+            decoration: BoxDecoration(color: c.surface, borderRadius: SwRadius.lgAll),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 96,
+                  height: 96,
+                  decoration: BoxDecoration(color: c.accent, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  child: SwIcon(SwIcons.plus, size: 44, color: c.onAccent, strokeWidth: 2.2),
                 ),
-              ),
+                const SizedBox(height: SwSpace.xl),
+                Text(l.workoutAddExercise, style: sw.text.title, textAlign: TextAlign.center),
+                const SizedBox(height: SwSpace.sm),
+                Text(
+                  l.workoutEmptyMessage,
+                  style: sw.text.body.copyWith(color: c.muted),
+                  textAlign: TextAlign.center,
+                ),
+              ],
             ),
+          ),
+        ),
+      ),
     );
   }
 }

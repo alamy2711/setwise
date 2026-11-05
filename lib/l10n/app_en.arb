@@ -80,7 +80,6 @@
   "workoutFinish": "Finish",
   "workoutAddExercise": "Add exercise",
   "workoutAddSet": "Add set",
-  "workoutEmptyTitle": "Add your first exercise",
   "workoutEmptyMessage": "Pick from your pinned and recent exercises, or search the library.",
   "workoutNoneActiveTitle": "No workout in progress",
   "workoutNoneActiveMessage": "Start one from the Train tab whenever you're ready.",
@@ -1963,5 +1962,54 @@
         "type": "int"
       }
     }
-  }
+  },
+  "workoutV2Done": "Done",
+  "workoutV2NotDone": "Not done",
+  "workoutV2NextExercise": "Next exercise",
+  "workoutV2PreviousExercise": "Previous exercise",
+  "workoutV2FinishWorkout": "Finish workout",
+  "workoutV2Position": "Exercise {index} of {count}",
+  "@workoutV2Position": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutV2SetNumber": "Set {number}",
+  "@workoutV2SetNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutV2UseLast": "Use last time, {value}",
+  "@workoutV2UseLast": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutV2Weight": "Weight",
+  "workoutV2Distance": "Distance",
+  "workoutV2BodyMap": "Muscles worked",
+  "workoutV2NewRecord": "New record",
+  "workoutV2Exercises": "Exercises",
+  "workoutV2SetsDone": "{done} of {total} sets done",
+  "@workoutV2SetsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutV2Reorder": "Drag to reorder"
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:setwise/app/router.dart';
+import 'package:setwise/core/design_system/design_system.dart';
 import 'package:setwise/core/time/clock.dart';
 import 'package:setwise/core/units/load.dart';
 import 'package:setwise/features/settings/data/drift_settings_repository.dart';
@@ -10,6 +11,7 @@ import 'package:setwise/features/settings/domain/settings.dart';
 import 'package:setwise/features/workout/data/drift_workout_repository.dart';
 import 'package:setwise/features/workout/domain/workout.dart';
 
+import '../../helpers/pump.dart';
 import '../library/library_harness.dart';
 
 void main() {
@@ -106,8 +108,34 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.text('PR'), findsOneWidget, reason: '102.5 × 5 beats 100 × 5; the second set only ties');
+    expect(findSwIcon(SwIcons.record), findsOneWidget, reason: '102.5 × 5 beats 100 × 5; the second set only ties');
     expect(find.bySemanticsLabel(RegExp('Personal record: Heaviest, Best e1RM')), findsOneWidget);
+    await h.dispose();
+  });
+
+  testWidgets('ticking a set that beats history flashes a new record', (tester) async {
+    final h = await LibraryHarness.pump(tester, location: Routes.train);
+    await logBench(h, DateTime(2026, 2, 27, 18), [(100, 5)]);
+    final id = await logBench(h, DateTime(2026, 3, 2, 17), [], finish: false);
+    final repo = DriftWorkoutRepository(h.db, h.container.read(clockProvider));
+    await h.run(() async {
+      final set = (await repo.getSession(id))!.exercises.single.sets.single;
+      await repo.updateSet(set.id, const SetPatch(load: Load(105, LoadUnit.kg), reps: 5));
+    });
+    h.router.go(Routes.workout);
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text('New record'), findsNothing);
+    await tester.tap(find.bySemanticsLabel('Complete set'));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text('New record'), findsOneWidget);
+    expect(findSwIcon(SwIcons.record), findsNWidgets(2), reason: 'the flash and the set dot');
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(findSwIcon(SwIcons.record), findsOneWidget, reason: 'the flash goes; the set dot keeps the mark');
     await h.dispose();
   });
 
