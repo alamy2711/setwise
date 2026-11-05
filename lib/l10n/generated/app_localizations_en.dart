@@ -2804,4 +2804,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthImportedSemantics => 'from Health Connect, read-only';
+
+  @override
+  String get homeWidgetInProgress => 'In progress';
+
+  @override
+  String get homeWidgetLastWorkout => 'Last workout';
+
+  @override
+  String get homeWidgetEmptyTitle => 'No workouts yet';
+
+  @override
+  String get homeWidgetEmptyDetail => 'Your last workout shows here.';
+
+  @override
+  String get homeWidgetEmptySummary =>
+      'No workouts yet. Your last workout shows here.';
+
+  @override
+  String homeWidgetSets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sets',
+      one: '1 set',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetActiveSummary(String title, String time, String sets) {
+    return 'Workout in progress: $title. Started at $time, $sets.';
+  }
+
+  @override
+  String homeWidgetLastSummary(String title, String details) {
+    return 'Last workout: $title, $details.';
+  }
+
+  @override
+  String get homeWidgetResumeDescription => 'Resume the workout';
+
+  @override
+  String get homeWidgetStartDescription => 'Start a workout';
+
+  @override
+  String get homeWidgetSettingsSection => 'Home screen';
+
+  @override
+  String get homeWidgetAdd => 'Add the widget';
+
+  @override
+  String get homeWidgetAddHelp => 'Start a workout from your home screen.';
+
+  @override
+  String get homeWidgetAddSteps =>
+      'Long-press your home screen, then tap Widgets.';
 }

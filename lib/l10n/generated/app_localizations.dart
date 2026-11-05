@@ -4791,6 +4791,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'from Health Connect, read-only'**
   String get healthImportedSemantics;
+
+  /// No description provided for @homeWidgetInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get homeWidgetInProgress;
+
+  /// No description provided for @homeWidgetLastWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Last workout'**
+  String get homeWidgetLastWorkout;
+
+  /// No description provided for @homeWidgetEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No workouts yet'**
+  String get homeWidgetEmptyTitle;
+
+  /// No description provided for @homeWidgetEmptyDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last workout shows here.'**
+  String get homeWidgetEmptyDetail;
+
+  /// No description provided for @homeWidgetEmptySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'No workouts yet. Your last workout shows here.'**
+  String get homeWidgetEmptySummary;
+
+  /// No description provided for @homeWidgetSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 set} other{{count} sets}}'**
+  String homeWidgetSets(int count);
+
+  /// No description provided for @homeWidgetActiveSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout in progress: {title}. Started at {time}, {sets}.'**
+  String homeWidgetActiveSummary(String title, String time, String sets);
+
+  /// No description provided for @homeWidgetLastSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Last workout: {title}, {details}.'**
+  String homeWidgetLastSummary(String title, String details);
+
+  /// No description provided for @homeWidgetResumeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume the workout'**
+  String get homeWidgetResumeDescription;
+
+  /// No description provided for @homeWidgetStartDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a workout'**
+  String get homeWidgetStartDescription;
+
+  /// No description provided for @homeWidgetSettingsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Home screen'**
+  String get homeWidgetSettingsSection;
+
+  /// No description provided for @homeWidgetAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the widget'**
+  String get homeWidgetAdd;
+
+  /// No description provided for @homeWidgetAddHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a workout from your home screen.'**
+  String get homeWidgetAddHelp;
+
+  /// No description provided for @homeWidgetAddSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press your home screen, then tap Widgets.'**
+  String get homeWidgetAddSteps;
 }
 
 class _AppLocalizationsDelegate

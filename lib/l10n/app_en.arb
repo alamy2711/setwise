@@ -1616,5 +1616,49 @@
       }
     }
   },
-  "healthImportedSemantics": "from Health Connect, read-only"
+  "healthImportedSemantics": "from Health Connect, read-only",
+  "homeWidgetInProgress": "In progress",
+  "homeWidgetLastWorkout": "Last workout",
+  "homeWidgetEmptyTitle": "No workouts yet",
+  "homeWidgetEmptyDetail": "Your last workout shows here.",
+  "homeWidgetEmptySummary": "No workouts yet. Your last workout shows here.",
+  "homeWidgetSets": "{count, plural, =1{1 set} other{{count} sets}}",
+  "@homeWidgetSets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetActiveSummary": "Workout in progress: {title}. Started at {time}, {sets}.",
+  "@homeWidgetActiveSummary": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetLastSummary": "Last workout: {title}, {details}.",
+  "@homeWidgetLastSummary": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetResumeDescription": "Resume the workout",
+  "homeWidgetStartDescription": "Start a workout",
+  "homeWidgetSettingsSection": "Home screen",
+  "homeWidgetAdd": "Add the widget",
+  "homeWidgetAddHelp": "Start a workout from your home screen.",
+  "homeWidgetAddSteps": "Long-press your home screen, then tap Widgets."
 }

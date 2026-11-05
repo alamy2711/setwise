@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget text. The app pushes every string the widget shows, translated, with the
+     data (lib/l10n). These are only for the first draw before Setwise has run, and for the widget
+     picker. -->
+<resources>
+    <string name="widget_name">Setwise</string>
+    <string name="widget_description">Start or resume a workout, and see your last one.</string>
+    <string name="widget_empty_title">No workouts yet</string>
+    <string name="widget_empty_detail">Your last workout shows here.</string>
+    <string name="widget_start">Start workout</string>
+    <string name="widget_start_description">Start a workout</string>
+    <string name="widget_open_description">Open Setwise</string>
+    <!-- The widget picker's preview (Android 12 and later). -->
+    <string name="widget_preview_title">Chest and back</string>
+    <string name="widget_preview_detail">Tue 3 Nov · 12 sets · 48 min</string>
+</resources>

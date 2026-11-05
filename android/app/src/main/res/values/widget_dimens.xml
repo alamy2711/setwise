@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DESIGN.md: cards 18. From Android 12 the launcher's own widget radius is used instead
+         (drawable-v31), so Setwise sits with the other widgets on the home screen. -->
+    <dimen name="widget_radius">18dp</dimen>
+    <dimen name="widget_pad_h">16dp</dimen>
+    <dimen name="widget_pad_v">12dp</dimen>
+</resources>
