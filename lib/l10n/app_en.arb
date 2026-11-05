@@ -279,6 +279,93 @@
   "trainSeeAll": "See all",
   "unitKg": "kg",
   "unitLb": "lb",
+  "settingsTitle": "Settings",
+  "settingsUnitsSection": "Units",
+  "settingsDefaultUnit": "Weight unit",
+  "settingsDefaultUnitHelp": "Used for new sets, unless a machine has its own unit.",
+  "settingsIncrementKg": "Step in kg",
+  "settingsIncrementLb": "Step in lb",
+  "settingsIncrementHelp": "How much + and − change a weight, unless a machine sets its own step.",
+  "settingsIncrementPadTitle": "Step, {unit}",
+  "@settingsIncrementPadTitle": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsIncrementInvalid": "The step has to be more than zero.",
+  "settingsRestSection": "Rest timer",
+  "settingsRestDefault": "Default rest",
+  "settingsRestDefaultHelp": "Exercises can set their own.",
+  "settingsRestPadTitle": "Default rest, seconds",
+  "settingsRestRange": "Rest has to be between {min} seconds and {max} minutes.",
+  "@settingsRestRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsRestAutoStart": "Start after each set",
+  "settingsRestAutoStartHelp": "The timer starts when you tick a set.",
+  "settingsRestNotify": "Notify when rest is over",
+  "settingsRestNotifyHelp": "Shows a notification while Setwise is in the background.",
+  "settingsRestNotifyDenied": "Notifications are off for Setwise. Allow them in Android settings to use this.",
+  "settingsWorkoutSection": "Workout",
+  "settingsKeepScreenOn": "Keep the screen on",
+  "settingsKeepScreenOnHelp": "Only while a workout is open.",
+  "settingsAppearanceSection": "Appearance",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsDataSection": "Your data",
+  "settingsTrash": "Deleted workouts",
+  "settingsTrashHelp": "Kept for 30 days, then removed for good.",
+  "settingsCredits": "Credits and licences",
+  "backupExport": "Back up now",
+  "backupExportHelp": "Saves everything to one file you can keep anywhere.",
+  "backupRestore": "Restore from a backup",
+  "backupRestoreHelp": "Replaces everything on this phone with the backup.",
+  "backupConfirmTitle": "Restore this backup?",
+  "backupConfirmMessage": "It holds {count, plural, =0{no workouts} =1{1 workout} other{{count} workouts}}. Replace everything on this phone with this backup? Your current data is saved as a safety copy first.",
+  "@backupConfirmMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupConfirmAction": "Restore",
+  "backupRestored": "Backup restored.",
+  "backupExportFailed": "Couldn't create the backup. Nothing was changed.",
+  "backupRestoreFailed": "Couldn't restore the backup. Your data is unchanged.",
+  "backupProblemUnreadable": "That file isn't a zip Setwise can read.",
+  "backupProblemMissingData": "That zip isn't a Setwise backup.",
+  "backupProblemMalformed": "The backup file is damaged.",
+  "backupProblemNotSetwise": "That file comes from another app.",
+  "backupProblemNewer": "This backup comes from a newer version of Setwise. Update the app, then restore it.",
+  "backupProblemUnknown": "This backup holds data this version of Setwise doesn't know.",
+  "backupProblemIntegrity": "The backup's records don't fit together, so nothing was restored.",
+  "creditsTitle": "Credits",
+  "creditsDatasetSection": "Exercise library",
+  "creditsDatasetPerEntry": "Each exercise keeps its own licence and author, shown on its page in the library.",
+  "creditsSource": "Source: {url}",
+  "@creditsSource": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "creditsDatasetMissing": "The exercise library hasn't been loaded yet.",
+  "creditsFontSection": "Typeface",
+  "creditsFontBody": "Archivo by Omnibus-Type, used under the SIL Open Font License 1.1.",
+  "creditsPackages": "Open-source licences",
+  "creditsPackagesHelp": "The packages Setwise is built with",
   "actionSave": "Save",
   "actionEdit": "Edit",
   "actionAdd": "Add",

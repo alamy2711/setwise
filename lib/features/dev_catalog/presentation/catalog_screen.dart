@@ -23,6 +23,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   String _range = 'week';
   final _chips = <String>{'Chest'};
   bool _done = false;
+  bool _switchOn = true;
 
   @override
   Widget build(BuildContext context) {
@@ -189,6 +190,21 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                   segments: const [('week', 'Week'), ('month', 'Month'), ('year', 'Year'), ('all', 'All')],
                   value: _range,
                   onChanged: (v) => setState(() => _range = v),
+                ),
+              ]),
+              section('Switches', [
+                SwSwitchRow(
+                  title: 'Start after each set',
+                  subtitle: 'The timer starts when you tick a set.',
+                  value: _switchOn,
+                  onChanged: (v) => setState(() => _switchOn = v),
+                ),
+                Row(
+                  children: [
+                    SwSwitch(value: !_switchOn, semanticLabel: 'Example', onChanged: (v) => setState(() => _switchOn = !v)),
+                    const SwSwitch(value: true, semanticLabel: 'Disabled on', onChanged: null),
+                    const SwSwitch(value: false, semanticLabel: 'Disabled off', onChanged: null),
+                  ],
                 ),
               ]),
               section('Number controls', [

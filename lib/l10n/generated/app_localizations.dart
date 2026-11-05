@@ -928,6 +928,342 @@ abstract class AppLocalizations {
   /// **'lb'**
   String get unitLb;
 
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsUnitsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get settingsUnitsSection;
+
+  /// No description provided for @settingsDefaultUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight unit'**
+  String get settingsDefaultUnit;
+
+  /// No description provided for @settingsDefaultUnitHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for new sets, unless a machine has its own unit.'**
+  String get settingsDefaultUnitHelp;
+
+  /// No description provided for @settingsIncrementKg.
+  ///
+  /// In en, this message translates to:
+  /// **'Step in kg'**
+  String get settingsIncrementKg;
+
+  /// No description provided for @settingsIncrementLb.
+  ///
+  /// In en, this message translates to:
+  /// **'Step in lb'**
+  String get settingsIncrementLb;
+
+  /// No description provided for @settingsIncrementHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How much + and − change a weight, unless a machine sets its own step.'**
+  String get settingsIncrementHelp;
+
+  /// No description provided for @settingsIncrementPadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Step, {unit}'**
+  String settingsIncrementPadTitle(String unit);
+
+  /// No description provided for @settingsIncrementInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The step has to be more than zero.'**
+  String get settingsIncrementInvalid;
+
+  /// No description provided for @settingsRestSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest timer'**
+  String get settingsRestSection;
+
+  /// No description provided for @settingsRestDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default rest'**
+  String get settingsRestDefault;
+
+  /// No description provided for @settingsRestDefaultHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises can set their own.'**
+  String get settingsRestDefaultHelp;
+
+  /// No description provided for @settingsRestPadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Default rest, seconds'**
+  String get settingsRestPadTitle;
+
+  /// No description provided for @settingsRestRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest has to be between {min} seconds and {max} minutes.'**
+  String settingsRestRange(int min, int max);
+
+  /// No description provided for @settingsRestAutoStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start after each set'**
+  String get settingsRestAutoStart;
+
+  /// No description provided for @settingsRestAutoStartHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The timer starts when you tick a set.'**
+  String get settingsRestAutoStartHelp;
+
+  /// No description provided for @settingsRestNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify when rest is over'**
+  String get settingsRestNotify;
+
+  /// No description provided for @settingsRestNotifyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows a notification while Setwise is in the background.'**
+  String get settingsRestNotifyHelp;
+
+  /// No description provided for @settingsRestNotifyDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Setwise. Allow them in Android settings to use this.'**
+  String get settingsRestNotifyDenied;
+
+  /// No description provided for @settingsWorkoutSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout'**
+  String get settingsWorkoutSection;
+
+  /// No description provided for @settingsKeepScreenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the screen on'**
+  String get settingsKeepScreenOn;
+
+  /// No description provided for @settingsKeepScreenOnHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only while a workout is open.'**
+  String get settingsKeepScreenOnHelp;
+
+  /// No description provided for @settingsAppearanceSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceSection;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsDataSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get settingsDataSection;
+
+  /// No description provided for @settingsTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted workouts'**
+  String get settingsTrash;
+
+  /// No description provided for @settingsTrashHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept for 30 days, then removed for good.'**
+  String get settingsTrashHelp;
+
+  /// No description provided for @settingsCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits and licences'**
+  String get settingsCredits;
+
+  /// No description provided for @backupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backupExport;
+
+  /// No description provided for @backupExportHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves everything to one file you can keep anywhere.'**
+  String get backupExportHelp;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup'**
+  String get backupRestore;
+
+  /// No description provided for @backupRestoreHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces everything on this phone with the backup.'**
+  String get backupRestoreHelp;
+
+  /// No description provided for @backupConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup?'**
+  String get backupConfirmTitle;
+
+  /// No description provided for @backupConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It holds {count, plural, =0{no workouts} =1{1 workout} other{{count} workouts}}. Replace everything on this phone with this backup? Your current data is saved as a safety copy first.'**
+  String backupConfirmMessage(int count);
+
+  /// No description provided for @backupConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupConfirmAction;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored.'**
+  String get backupRestored;
+
+  /// No description provided for @backupExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the backup. Nothing was changed.'**
+  String get backupExportFailed;
+
+  /// No description provided for @backupRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore the backup. Your data is unchanged.'**
+  String get backupRestoreFailed;
+
+  /// No description provided for @backupProblemUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'That file isn\'t a zip Setwise can read.'**
+  String get backupProblemUnreadable;
+
+  /// No description provided for @backupProblemMissingData.
+  ///
+  /// In en, this message translates to:
+  /// **'That zip isn\'t a Setwise backup.'**
+  String get backupProblemMissingData;
+
+  /// No description provided for @backupProblemMalformed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup file is damaged.'**
+  String get backupProblemMalformed;
+
+  /// No description provided for @backupProblemNotSetwise.
+  ///
+  /// In en, this message translates to:
+  /// **'That file comes from another app.'**
+  String get backupProblemNotSetwise;
+
+  /// No description provided for @backupProblemNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup comes from a newer version of Setwise. Update the app, then restore it.'**
+  String get backupProblemNewer;
+
+  /// No description provided for @backupProblemUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup holds data this version of Setwise doesn\'t know.'**
+  String get backupProblemUnknown;
+
+  /// No description provided for @backupProblemIntegrity.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup\'s records don\'t fit together, so nothing was restored.'**
+  String get backupProblemIntegrity;
+
+  /// No description provided for @creditsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get creditsTitle;
+
+  /// No description provided for @creditsDatasetSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise library'**
+  String get creditsDatasetSection;
+
+  /// No description provided for @creditsDatasetPerEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Each exercise keeps its own licence and author, shown on its page in the library.'**
+  String get creditsDatasetPerEntry;
+
+  /// No description provided for @creditsSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {url}'**
+  String creditsSource(String url);
+
+  /// No description provided for @creditsDatasetMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The exercise library hasn\'t been loaded yet.'**
+  String get creditsDatasetMissing;
+
+  /// No description provided for @creditsFontSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Typeface'**
+  String get creditsFontSection;
+
+  /// No description provided for @creditsFontBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Archivo by Omnibus-Type, used under the SIL Open Font License 1.1.'**
+  String get creditsFontBody;
+
+  /// No description provided for @creditsPackages.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licences'**
+  String get creditsPackages;
+
+  /// No description provided for @creditsPackagesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The packages Setwise is built with'**
+  String get creditsPackagesHelp;
+
   /// No description provided for @actionSave.
   ///
   /// In en, this message translates to:
