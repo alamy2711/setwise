@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 
 import '../../../core/database/app_database.dart';
 import '../../../core/database/connection.dart';
+import '../../../core/database/seed/builtin_rows.dart';
 import '../../../core/database/seed/dataset_seeder.dart';
 import '../../../core/time/clock.dart';
 import '../domain/backup.dart';
@@ -125,8 +126,9 @@ class BackupService {
     );
   }
 
-  /// Brings tables written by an older schema up to the current one. Schema v1 is the first, so
-  /// this is a no-op; each later schema version adds a step here, mirroring its Drift migration.
+  /// Brings tables written by an older schema up to the current one, mirroring the Drift
+  /// migrations. v1 → v2 only added tables, so a v1 backup simply has none of them, and the
+  /// built-in measurement types are added after the restore (D19).
   Map<String, Object?> upgradeBackup(int fromVersion, Map<String, Object?> tables) => tables;
 
   // ---------------------------------------------------------------------------------------------
@@ -171,6 +173,7 @@ class BackupService {
     }
     // An older backup carries an older dataset: bring the library up to the bundled one.
     await DatasetSeeder(_db, clock: clock).seedIfNeeded(await loadDataset());
+    await ensureBuiltinRows(_db, nowMs: clock.now().ms);
     return copy;
   }
 

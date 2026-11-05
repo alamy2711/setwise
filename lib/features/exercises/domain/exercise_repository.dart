@@ -20,7 +20,7 @@ abstract interface class ExerciseRepository {
 
   Future<void> setArchived(String id, {required bool archived});
 
-  /// Deletes a custom exercise that no workout references. Returns false (and deletes nothing)
-  /// when history exists: such exercises can only be archived (D5).
+  /// Deletes a custom exercise that no workout or template references, with its notes. Returns
+  /// false (and deletes nothing) otherwise: such exercises can only be archived (D5, D15).
   Future<bool> deleteIfUnused(String id);
 }

@@ -12,6 +12,74 @@ class ExerciseUsage {
   final int sessionCount;
 }
 
+/// A user-ordered list of exercises.
+class ExerciseCollection {
+  const ExerciseCollection({required this.id, required this.name, required this.sortKey, required this.count});
+
+  final String id;
+  final String name;
+  final String sortKey;
+  final int count;
+}
+
+class ExerciseTag {
+  const ExerciseTag({required this.id, required this.name, this.count = 0});
+
+  final String id;
+  final String name;
+
+  /// Exercises carrying the tag (0 where it isn't counted).
+  final int count;
+}
+
+/// Thrown when a tag would get the same name as another one (names ignore case).
+class DuplicateTagName implements Exception {
+  const DuplicateTagName(this.existingId);
+
+  final String existingId;
+}
+
+/// How the library lists exercises. The choice is a setting (`library.sort`).
+enum ExerciseSort {
+  name('name'),
+  recent('recent'),
+  frequent('frequent');
+
+  const ExerciseSort(this.dbValue);
+
+  final String dbValue;
+
+  static ExerciseSort fromDb(Object? v) => values.firstWhere((s) => s.dbValue == v, orElse: () => name);
+}
+
+/// Orders [list] by [sort]. Usage ties, and exercises never used, fall back to name order, which
+/// is how [list] arrives from the repository.
+List<Exercise> sortExercises(List<Exercise> list, ExerciseSort sort, List<ExerciseUsage> usage) {
+  if (sort == ExerciseSort.name) return list;
+  final byId = {for (final u in usage) u.exerciseId: u};
+  final indexed = [for (var i = 0; i < list.length; i++) (i, list[i])];
+  int compare((int, Exercise) a, (int, Exercise) b) {
+    final ua = byId[a.$2.id];
+    final ub = byId[b.$2.id];
+    if (ua == null || ub == null) {
+      if (ua != null) return -1;
+      if (ub != null) return 1;
+      return a.$1.compareTo(b.$1);
+    }
+    final c = switch (sort) {
+      ExerciseSort.recent => ub.lastUsedAt.compareTo(ua.lastUsedAt),
+      ExerciseSort.frequent => ub.sessionCount != ua.sessionCount
+          ? ub.sessionCount.compareTo(ua.sessionCount)
+          : ub.lastUsedAt.compareTo(ua.lastUsedAt),
+      ExerciseSort.name => 0,
+    };
+    return c != 0 ? c : a.$1.compareTo(b.$1);
+  }
+
+  indexed.sort(compare);
+  return [for (final (_, e) in indexed) e];
+}
+
 abstract interface class OrganizationRepository {
   Stream<Set<String>> watchFavoriteIds();
 
@@ -27,6 +95,41 @@ abstract interface class OrganizationRepository {
 
   /// Usage over the last [window], newest first.
   Stream<List<ExerciseUsage>> watchUsage({Duration window = const Duration(days: 90)});
+
+  /// Usage over all finished workouts, re-read only when finished workouts change (D14). For the
+  /// library's "recently used" and "most used" orders.
+  Stream<List<ExerciseUsage>> watchAllTimeUsage();
+
+  // Collections, in the user's order.
+  Stream<List<ExerciseCollection>> watchCollections();
+  Stream<ExerciseCollection?> watchCollection(String id);
+
+  /// The collection's exercise ids in the user's order.
+  Stream<List<String>> watchCollectionExerciseIds(String collectionId);
+
+  /// Ids of the collections [exerciseId] is in.
+  Stream<Set<String>> watchCollectionsOf(String exerciseId);
+  Future<String> createCollection(String name);
+  Future<void> renameCollection(String id, String name);
+  Future<void> deleteCollection(String id);
+  Future<void> moveCollection(String id, int newIndex);
+
+  /// Adds at the end. Adding an exercise that is already there changes nothing.
+  Future<void> addToCollection(String collectionId, String exerciseId);
+  Future<void> removeFromCollection(String collectionId, String exerciseId);
+  Future<void> moveInCollection(String collectionId, String exerciseId, int newIndex);
+
+  // Tags, alphabetical.
+  Stream<List<ExerciseTag>> watchTags();
+  Stream<List<ExerciseTag>> watchTagsOf(String exerciseId);
+
+  /// Creates a tag, or returns the existing one with the same name (ignoring case).
+  Future<String> createTag(String name);
+
+  /// Throws [DuplicateTagName] when another tag already has [name].
+  Future<void> renameTag(String id, String name);
+  Future<void> deleteTag(String id);
+  Future<void> setTagged(String exerciseId, String tagId, {required bool tagged});
 }
 
 enum PickerSection { pinned, favorites, frequent, recent, all, results }
@@ -89,7 +192,10 @@ List<PickerGroup> buildPickerGroups({
   final frequent = take(frequentIds, frequentLimit);
   final recentIds = (usage.toList()..sort((a, b) => b.lastUsedAt.compareTo(a.lastUsedAt))).map((u) => u.exerciseId);
   final recent = take(recentIds, recentLimit);
-  final rest = [for (final e in all) if (!used.contains(e.id)) e];
+  final rest = [
+    for (final e in all)
+      if (!used.contains(e.id)) e,
+  ];
 
   return [
     if (pinned.isNotEmpty) PickerGroup(PickerSection.pinned, pinned),

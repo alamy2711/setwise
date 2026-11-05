@@ -616,7 +616,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupConfirmTitle => 'Restore this backup?';
 
   @override
-  String backupConfirmMessage(int count) {
+  String backupConfirmMessage(int photos, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -624,7 +624,14 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 workout',
       zero: 'no workouts',
     );
-    return 'It holds $_temp0. Replace everything on this phone with this backup? Your current data is saved as a safety copy first.';
+    String _temp1 = intl.Intl.pluralLogic(
+      photos,
+      locale: localeName,
+      other: '$photos photos',
+      one: '1 photo',
+      zero: 'no photos',
+    );
+    return 'It holds $_temp0 and $_temp1. Replace everything on this phone with this backup? Your current data is saved as a safety copy first.';
   }
 
   @override
@@ -1021,7 +1028,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exerciseDeleteBlockedMessage =>
-      'Exercises you\'ve logged can\'t be deleted, so your history stays complete. Archive it to hide it from the library and the picker.';
+      'Exercises you\'ve logged or put in a template can\'t be deleted, so your history and plans stay complete. Archive it to hide it from the library and the picker.';
 
   @override
   String get exerciseNotFound => 'This exercise no longer exists.';

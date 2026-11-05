@@ -107,23 +107,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final controller = ref.read(backupControllerProvider);
     setState(() => _busy = _Busy.restore);
     try {
-      final BackupData? data;
+      final PendingRestore? pending;
       try {
-        data = await controller.pickAndValidate();
+        pending = await controller.pickAndValidate();
       } on BackupException catch (e) {
         return _toast(backupProblemMessage(l, e.problem), tone: SwToastTone.negative);
       }
-      if (data == null || !mounted) return;
+      if (pending == null) return;
+      if (!mounted) return await pending.discard();
       final confirmed = await showSwConfirm(
         context: context,
         title: l.backupConfirmTitle,
-        message: l.backupConfirmMessage(data.workoutCount),
+        message: l.backupConfirmMessage(pending.data.workoutCount, pending.photoCount),
         confirmLabel: l.backupConfirmAction,
         cancelLabel: l.actionCancel,
         destructive: true,
       );
-      if (!confirmed) return;
-      await controller.restore(data);
+      if (!confirmed) return await pending.discard();
+      await controller.restore(pending);
       _toast(l.backupRestored, tone: SwToastTone.positive);
     } on BackupException catch (e) {
       _toast(backupProblemMessage(l, e.problem), tone: SwToastTone.negative);

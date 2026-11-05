@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path/path.dart' as p;
 
 import '../core/database/app_database.dart';
 import '../core/database/connection.dart';
@@ -12,8 +14,10 @@ import '../core/database/seed/dataset_seeder.dart';
 import '../core/notifications/notification_permission.dart';
 import '../core/notifications/rest_notifications.dart';
 import '../core/time/clock.dart';
+import '../features/body/data/photo_store.dart';
 import '../features/workout/data/drift_workout_repository.dart';
 import 'app.dart';
+import 'providers.dart';
 
 /// Starts the app: framework bindings, error handling, the database, then the root widget.
 ///
@@ -36,6 +40,7 @@ Future<void> bootstrap() async {
   final location = await DatabaseLocation.resolve();
   final db = await openAppDatabase(location);
   final notifications = PluginRestNotifications();
+  final photos = PhotoStore(Directory(p.join(location.directory.path, 'photos')));
 
   runApp(
     ProviderScope(
@@ -44,6 +49,7 @@ Future<void> bootstrap() async {
         databaseLocationProvider.overrideWithValue(location),
         restNotificationsProvider.overrideWithValue(notifications),
         notificationPermissionProvider.overrideWithValue(notifications),
+        photoStoreProvider.overrideWithValue(photos),
       ],
       child: const SetwiseApp(),
     ),

@@ -57,6 +57,11 @@ class DriftExerciseRepository implements ExerciseRepository {
           'AND m.muscle_id IN (${_marks(query.muscleIds.length)}))');
       args.addAll(query.muscleIds.map(Variable.withString));
     }
+    if (query.tagIds.isNotEmpty) {
+      where.add('EXISTS (SELECT 1 FROM exercise_tags x WHERE x.exercise_id = e.id '
+          'AND x.tag_id IN (${_marks(query.tagIds.length)}))');
+      args.addAll(query.tagIds.map(Variable.withString));
+    }
     final sql = '''
       SELECT e.*,
         (SELECT group_concat(m.muscle_id) FROM exercise_muscles m
@@ -66,7 +71,7 @@ class DriftExerciseRepository implements ExerciseRepository {
       ORDER BY COALESCE(e.custom_name, e.name) COLLATE NOCASE
     ''';
     return _db
-        .customSelect(sql, variables: args, readsFrom: {_db.exercises, _db.exerciseMuscles})
+        .customSelect(sql, variables: args, readsFrom: {_db.exercises, _db.exerciseMuscles, _db.exerciseTags})
         .watch()
         .map((rows) {
       final list = [
@@ -201,6 +206,14 @@ class DriftExerciseRepository implements ExerciseRepository {
             ..limit(1))
           .getSingleOrNull();
       if (used != null) return false;
+      final inTemplate = await (_db.selectOnly(_db.templateExercises)
+            ..addColumns([_db.templateExercises.id])
+            ..where(_db.templateExercises.exerciseId.equals(id))
+            ..limit(1))
+          .getSingleOrNull();
+      if (inTemplate != null) return false;
+      // Its notes have no foreign key (D18), so they go here, in the same transaction.
+      await (_db.delete(_db.notes)..where((t) => t.kind.equals('exercise') & t.refId.equals(id))).go();
       // Variations pointing here fall back to standalone exercises (ON DELETE SET NULL).
       await (_db.delete(_db.exercises)..where((t) => t.id.equals(id))).go();
       return true;

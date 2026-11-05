@@ -103,6 +103,7 @@ class ExerciseQuery {
     this.muscleIds = const {},
     this.categoryIds = const {},
     this.equipmentKindIds = const {},
+    this.tagIds = const {},
     this.includeArchived = false,
   });
 
@@ -110,9 +111,13 @@ class ExerciseQuery {
   final Set<String> muscleIds;
   final Set<String> categoryIds;
   final Set<String> equipmentKindIds;
+
+  /// Exercises with any of these tags.
+  final Set<String> tagIds;
   final bool includeArchived;
 
-  bool get hasFilters => muscleIds.isNotEmpty || categoryIds.isNotEmpty || equipmentKindIds.isNotEmpty;
+  bool get hasFilters =>
+      muscleIds.isNotEmpty || categoryIds.isNotEmpty || equipmentKindIds.isNotEmpty || tagIds.isNotEmpty;
 
   static const _sets = SetEquality<String>();
 
@@ -123,7 +128,8 @@ class ExerciseQuery {
       other.includeArchived == includeArchived &&
       _sets.equals(other.muscleIds, muscleIds) &&
       _sets.equals(other.categoryIds, categoryIds) &&
-      _sets.equals(other.equipmentKindIds, equipmentKindIds);
+      _sets.equals(other.equipmentKindIds, equipmentKindIds) &&
+      _sets.equals(other.tagIds, tagIds);
 
   @override
   int get hashCode => Object.hash(
@@ -132,6 +138,7 @@ class ExerciseQuery {
         _sets.hash(muscleIds),
         _sets.hash(categoryIds),
         _sets.hash(equipmentKindIds),
+        _sets.hash(tagIds),
       );
 
   ExerciseQuery copyWith({
@@ -139,6 +146,7 @@ class ExerciseQuery {
     Set<String>? muscleIds,
     Set<String>? categoryIds,
     Set<String>? equipmentKindIds,
+    Set<String>? tagIds,
     bool? includeArchived,
   }) =>
       ExerciseQuery(
@@ -146,6 +154,7 @@ class ExerciseQuery {
         muscleIds: muscleIds ?? this.muscleIds,
         categoryIds: categoryIds ?? this.categoryIds,
         equipmentKindIds: equipmentKindIds ?? this.equipmentKindIds,
+        tagIds: tagIds ?? this.tagIds,
         includeArchived: includeArchived ?? this.includeArchived,
       );
 }

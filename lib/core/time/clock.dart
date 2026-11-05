@@ -32,3 +32,15 @@ extension EpochMs on DateTime {
 }
 
 DateTime fromMs(int ms) => DateTime.fromMillisecondsSinceEpoch(ms);
+
+/// A local calendar day as `YYYY-MM-DD`, the key of a daily check-in. Sorts like the dates do.
+String dayKey(DateTime local) {
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${local.year.toString().padLeft(4, '0')}-${two(local.month)}-${two(local.day)}';
+}
+
+/// Midnight (local) of the day a [dayKey] names.
+DateTime dayFromKey(String key) {
+  final parts = key.split('-');
+  return DateTime(int.parse(parts[0]), int.parse(parts[1]), int.parse(parts[2]));
+}

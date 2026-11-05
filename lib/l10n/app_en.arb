@@ -331,9 +331,12 @@
   "backupRestore": "Restore from a backup",
   "backupRestoreHelp": "Replaces everything on this phone with the backup.",
   "backupConfirmTitle": "Restore this backup?",
-  "backupConfirmMessage": "It holds {count, plural, =0{no workouts} =1{1 workout} other{{count} workouts}}. Replace everything on this phone with this backup? Your current data is saved as a safety copy first.",
+  "backupConfirmMessage": "It holds {count, plural, =0{no workouts} =1{1 workout} other{{count} workouts}} and {photos, plural, =0{no photos} =1{1 photo} other{{photos} photos}}. Replace everything on this phone with this backup? Your current data is saved as a safety copy first.",
   "@backupConfirmMessage": {
     "placeholders": {
+      "photos": {
+        "type": "int"
+      },
       "count": {
         "type": "int"
       }
@@ -502,7 +505,7 @@
   "exerciseDeleteMessage": "It is removed from your library. This can't be undone.",
   "exerciseDeletedToast": "Exercise deleted",
   "exerciseDeleteBlockedTitle": "This exercise has workout history",
-  "exerciseDeleteBlockedMessage": "Exercises you've logged can't be deleted, so your history stays complete. Archive it to hide it from the library and the picker.",
+  "exerciseDeleteBlockedMessage": "Exercises you've logged or put in a template can't be deleted, so your history and plans stay complete. Archive it to hide it from the library and the picker.",
   "exerciseNotFound": "This exercise no longer exists.",
   "exerciseFormNewTitle": "New exercise",
   "exerciseFormEditTitle": "Edit exercise",

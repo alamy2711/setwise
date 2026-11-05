@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:typed_data';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -34,18 +34,24 @@ class _Permission implements NotificationPermission {
 }
 
 class _Files implements BackupFiles {
-  Uint8List? shared;
-  String? sharedName;
+  _Files() : dir = Directory.systemTemp.createTempSync('setwise-settings-test');
+
+  final Directory dir;
+  File? shared;
   List<int>? toPick;
 
   @override
-  Future<void> share(Uint8List zip, String fileName) async {
-    shared = zip;
-    sharedName = fileName;
-  }
+  Future<File> exportFile(String fileName) async => File('${dir.path}/$fileName');
 
   @override
-  Future<List<int>?> pick() async => toPick;
+  Future<void> share(File zip) async => shared = zip;
+
+  @override
+  Future<String?> pick() async {
+    if (toPick == null) return null;
+    final f = File('${dir.path}/picked.zip')..writeAsBytesSync(toPick!);
+    return f.path;
+  }
 }
 
 /// Lets Drift's streams deliver, then rebuilds.
@@ -66,6 +72,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     db = (await tester.runAsync(seededDb))!;
     files = _Files();
+    addTearDown(() => files.dir.deleteSync(recursive: true));
     final clock = testClock();
     await tester.pumpWidget(
       ProviderScope(
@@ -150,8 +157,8 @@ void main() {
     await pump(tester);
     await tester.tap(find.text('Back up now'));
     await settle(tester);
-    expect(files.sharedName, 'setwise-backup-2026-03-02.zip');
-    final data = BackupArchive.unpack(files.shared!);
+    expect(files.shared!.path, endsWith('setwise-backup-2026-03-02.zip'));
+    final data = BackupArchive.unpack(files.shared!.readAsBytesSync());
     expect(data['app'], 'setwise');
     await finish(tester);
   });

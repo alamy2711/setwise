@@ -1,16 +1,17 @@
 # Setwise — Database schema
 
-Status: schema version 1 implemented in Phase 2 (`lib/core/database/`, dump in
-`drift_schemas/setwise/drift_schema_v1.json`). Last updated 2026-11-05.
+Status: schema version 2 implemented in Phase 4 (`lib/core/database/`, dumps in
+`drift_schemas/setwise/`). Last updated 2026-11-05.
 
-**What v1 contains.** v1 holds the tables Phase 2 uses: reference data, exercises, aliases,
-muscles, favourites, pins, gyms, equipment, exercise–equipment links, sessions, session exercises,
-sets and settings. The collections, tags, search history, template, body, recovery and notes
-tables arrive with their phases as schema v2+ through generated migrations. Differences from the
-original proposal are marked *(v1)* below.
+**What each version contains.** v1 (Phase 2) holds reference data, exercises, aliases, muscles,
+favourites, pins, gyms, equipment, exercise–equipment links, sessions, session exercises, sets
+and settings. v2 (Phase 4) adds the template, collection, tag, body, recovery and notes tables and
+one index on `workout_sessions(template_id)`. The v1 → v2 step only creates tables and indexes and
+inserts the built-in measurement types (D19), so no existing row is rewritten. Search history is
+not built. Differences from the original proposal are marked *(v1)* or *(v2)* below.
 
 SQLite through Drift. `PRAGMA foreign_keys = ON`, WAL journal. The decisions behind this design
-(D1–D12) are in [ARCHITECTURE.md](ARCHITECTURE.md#4-key-decisions).
+(D1–D19) are in [ARCHITECTURE.md](ARCHITECTURE.md#4-key-decisions).
 
 ## Conventions
 
@@ -94,13 +95,15 @@ rows make an indexed `LIKE` search instant. FTS5 is only added if that stops bei
 | exercise_favorites | exercise_id PK, created_at | |
 | exercise_pins | exercise_id PK, sort_key | User-ordered |
 | collections | id, name, sort_key, created_at, updated_at | "Machines I usually use" |
-| collection_items | collection_id, exercise_id, sort_key | PK is the pair |
-| tags | id, name UNIQUE, color_key | |
-| exercise_tags | exercise_id, tag_id | PK is the pair |
-| search_history | id, query, created_at | Capped at 20 rows |
+| collection_items | collection_id CASCADE, exercise_id CASCADE, sort_key, created_at | PK is the pair. Counts leave out archived exercises |
+| tags | id, name, created_at, updated_at | *(v2)* Unique index on `name COLLATE NOCASE`. No `color_key`: colour is for data, not labels (DESIGN.md) |
+| exercise_tags | exercise_id CASCADE, tag_id CASCADE | PK is the pair. The library filter matches any of the chosen tags |
+| search_history | id, query, created_at | Not built yet |
 
 Recent and frequent exercises are queries over `session_exercises` joined to finished sessions in the
-last 90 days. They are not stored.
+last 90 days. They are not stored. The library's "recently used" and "most used" orders use the
+same query over all time, re-run only when the finished-workouts change signal moves (D14). The
+chosen order is the `library.sort` setting.
 
 ## Equipment and gyms
 
@@ -136,7 +139,7 @@ logging.
 | started_at, ended_at | ended_at NULL while active |
 | utc_offset_minutes | Offset at start. Day bucketing uses it |
 | gym_id | FK NULL |
-| template_id | TEXT NULL. Provenance only. *(v1)* The foreign key is added with the templates table in Phase 4 |
+| template_id | TEXT NULL. Provenance only, with no foreign key (D15). Partial index where not NULL |
 | notes | |
 | rest_timer_ends_at | INTEGER NULL. Lets the rest timer survive process death |
 | rest_timer_total_ms | INTEGER NULL *(v1)*. The rest length, for the progress bar after a restart |
@@ -207,28 +210,43 @@ it goes to the trash.
 | Table | Columns |
 | --- | --- |
 | template_folders | id, name, sort_key, timestamps |
-| workout_templates | id, folder_id NULL, name, notes, sort_key, archived_at, timestamps |
-| template_exercises | id, template_id CASCADE, exercise_id RESTRICT, equipment_id NULL, sort_key, superset_key, rest_seconds, notes |
-| template_sets | id, template_exercise_id CASCADE, sort_key, set_type, target_reps_min, target_reps_max, target_load_value, target_load_unit, target_rpe, target_duration_ms |
+| workout_templates | id, folder_id NULL (SET NULL), name, notes, sort_key, archived_at, timestamps |
+| template_exercises | id, template_id CASCADE, exercise_id RESTRICT, equipment_id NULL (SET NULL), sort_key, superset_key, rest_seconds, notes, timestamps |
+| template_sets | id, template_exercise_id CASCADE, sort_key, set_type, target_load_value, target_load_unit, target_reps, target_duration_ms, target_distance_m, timestamps |
 
-Starting a workout from a template copies rows into the session in one transaction. The template is
-never modified by what happens in the workout. "Save as template" copies the other way.
+*(v2)* The proposal had a rep range (`target_reps_min` / `target_reps_max`) and `target_rpe`. One
+target rep count was built instead, because a target becomes the set's entered reps when the
+workout starts, and a range can't do that. A range can be added later as its own columns.
+
+Starting a workout from a template copies rows into the session in one transaction (D15). The
+session gets the template's name as its title and `template_id` as provenance. Each exercise gets
+fresh snapshots, a new superset key per group, the template's rest and notes, and the template's
+sets with their set types. Target values are entered but not ticked. A set without targets starts
+empty and shows last time's values, as any set does. The template is never changed by the workout.
+"Save as template" copies the other way: exercises, machines, order, supersets, rest and set
+types. It copies today's values as targets only on request, and never copies that day's notes.
+Deleting a folder moves its templates out of any folder. Deleting a template clears
+`template_id` on its workouts and changes nothing else.
 
 ## Body, recovery and notes
 
 | Table | Columns | Notes |
 | --- | --- | --- |
-| measurement_types | id, name, kind (`mass` \| `length` \| `percent`), is_custom, sort_key | Seeded: body weight, waist, chest, arms, thighs, hips, body fat |
-| body_measurements | id, type_id, measured_at, value, note, timestamps | Canonical units: kg, cm, % |
-| progress_photos | id, taken_at, file_name, pose, note, timestamps | Files live in the app's private storage. Only the relative name is stored |
-| daily_checkins | id, day (`YYYY-MM-DD` UNIQUE), sleep_minutes, energy (1–5), is_rest_day, note, timestamps | |
-| soreness_entries | id, checkin_id CASCADE, muscle_id, level (1–5) | |
-| notes | id, kind (`general` \| `exercise` \| `equipment` \| `session`), ref_id NULL, body, pinned, timestamps | A pinned exercise note shows while logging that exercise |
+| measurement_types | id, name, kind (`mass` \| `length` \| `percent`), is_custom, sort_key, archived_at, timestamps | Built-in (D19), with slug ids: body_weight, body_fat, waist, chest, hips, arms, thighs. A custom type with readings is archived, not deleted |
+| body_measurements | id, type_id RESTRICT, measured_at, utc_offset_minutes, value ≥ 0, note, timestamps | Canonical units: kg, cm, % (D16). Index (type_id, measured_at) |
+| progress_photos | id, taken_at, utc_offset_minutes, file_name UNIQUE, pose (`front` \| `side` \| `back` \| `other`) NULL, note, timestamps | The files live in the app's private storage (D17). Only the file name is stored, limited to `[A-Za-z0-9_-]` plus an image extension |
+| daily_checkins | id, day (`YYYY-MM-DD` UNIQUE, local), sleep_minutes (0–1440), energy (1–5), is_rest_day, note, timestamps | One per calendar day. Saving one with nothing in it deletes it |
+| soreness_entries | checkin_id CASCADE, muscle_id, level (1–3) | *(v2)* PK is (checkin_id, muscle_id), with no id column. Levels: a little, sore, very sore |
+| notes | id, kind (`general` \| `exercise` \| `equipment`), ref_id NULL, body, pinned, timestamps | `CHECK ((kind = 'general') = (ref_id IS NULL))`. Index (kind, ref_id). No `session` kind: workout notes stay on the workout (D18) |
+
+Pinned exercise notes show while logging that exercise, and pinned machine notes show while logging
+on that machine.
 
 ## Settings
 
 **app_settings**: `key TEXT PK`, `value TEXT` (JSON). This covers the default unit, global
-increments, rest defaults, auto-start rest, theme, the e1RM formula, and keep-screen-on (D9).
+increments, rest defaults, auto-start rest, theme, the e1RM formula, keep-screen-on (D9), and from Phase 4 the length unit for body
+measurements (`unit.length`) and the library order (`library.sort`).
 
 ## Migrations and integrity
 
@@ -241,3 +259,7 @@ increments, rest defaults, auto-start rest, theme, the e1RM formula, and keep-sc
   never deletes a bundled exercise that history references. Exercises removed upstream are archived.
 - Settings → Data health runs `PRAGMA integrity_check` and `PRAGMA foreign_key_check`, and reports
   orphaned photo files.
+- Backups (D11, D17) are `data.json` plus `photos/<file_name>` for every photo row whose file
+  exists. Photos are stored uncompressed in the zip, which is streamed to and from disk. A restore
+  refuses entries that aren't plain photo names, unpacks the photos to a staging folder, restores
+  the rows in one transaction, and only then swaps the photo folder.

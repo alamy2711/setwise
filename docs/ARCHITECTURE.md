@@ -1,6 +1,6 @@
 # Setwise — Architecture
 
-Status: Phase 0 proposal, awaiting approval. Last updated 2026-11-05.
+Status: Phase 0 proposal, extended with decisions from Phases 3 and 4. Last updated 2026-11-05.
 
 Setwise is an offline-first Android strength-training log. Everything the user records lives in one
 local SQLite database on the device. There is no backend, account, or analytics.
@@ -105,6 +105,11 @@ These have long-term consequences, so they are written down before any code exis
 | D13 | *(Phase 3)* **Records are computed in two ways, and neither is stored.** (1) Replay: walk an (exercise, machine)'s sets in order (exercise progress). (2) Seeded: take that scope's earlier bests as SQL aggregates (max load per rep count, max reps, duration, distance, best workout volume) and check only new sets against them (the ledger's PR marks, the overview's records for a period). A test checks that both give identical results. | A PR cache table (allowed by D6). A full replay for every view: about 130 ms at 5 years on the dev machine (386 ms reading whole rows), over the 100 ms budget. | No stale records, and no schema change. Cost follows the window shown, not the length of the history. If phones turn out too slow, the rebuildable cache stays the fallback. |
 | D14 | *(Phase 3)* **One cheap change signal for finished workouts.** Every write to a workout's exercises or sets also bumps the session's `updated_at`. History, trash and all analytics re-query when an aggregate over `workout_sessions` alone changes, not on every table write. | Re-running watchers on any write to the three workout tables. | Ticking a set in the workout in progress no longer re-runs the history and analytics queries. New write paths must touch the session; a test covers every current one. |
 | D12 | **One workout in progress at a time.** Starting another while one is active asks you to finish or keep the first. It never discards anything. Any number of finished sessions per day. | Allow parallel active sessions. | Simpler resume logic and no forgotten half-sessions. Two-a-days are still fully supported. |
+| D15 | *(Phase 4)* **Templates are plans that get copied, never linked.** Starting a workout copies the template's rows in one transaction. Nothing done in the workout writes back. `workout_sessions.template_id` only records where the workout came from and has no foreign key: deleting a template clears it in the same transaction. Templates show exercise names as they are now; workouts keep their snapshots (D5). An exercise used in a template can be archived but not deleted. Targets are optional. When a workout starts, a set's targets are filled in but not ticked. Sets without targets fill from last time, as usual. | A foreign key on `template_id`. Linked templates, where a workout follows later template edits. | Adding the foreign key would mean rebuilding `workout_sessions`, the largest table, with its partial unique index and every child key. Skipping it keeps the v1 → v2 migration purely additive. A template can be edited or deleted at any time without changing how any logged workout reads. |
+| D16 | *(Phase 4)* **Body measurements are stored in canonical units** (kg, cm, %), unlike sets (D3). Mass is shown in the default load unit, and length in a new length-unit setting (cm or in). | Store the value as entered, as sets do. | A reading is one number charted over years, and there is no machine label to stay faithful to. One unit per series keeps charts and changes simple SQL. 180 lb is stored as 81.65 kg and shown as 180.0 lb again. |
+| D17 | *(Phase 4)* **Progress photos are files in the app's private storage.** The database stores only the file name. Backups carry the files under `photos/`, streamed to and from disk. A restore unpacks them into a staging folder and swaps it in only after the database restore commits. | Images as BLOBs in SQLite. | The database stays small and fast to back up and copy before a migration. A failed restore leaves both the data and the photos as they were. Data health (Phase 6) has to report orphaned files. |
+| D18 | *(Phase 4)* **One `notes` table for general, exercise and machine notes**, keyed by `kind` + `ref_id` with no foreign key. The single-text notes added in Phase 2 stay as columns: workout notes, entry notes, setup notes and the machine description. The notebook reads workout notes from the sessions instead of copying them. | One notes table per kind. Moving the Phase 2 notes columns into the table. | One list, one search and one pin rule. Nothing has to migrate. Deleting a custom exercise deletes its notes in the same transaction. Pinned exercise and machine notes show while logging. |
+| D19 | *(Phase 4)* **The app ensures its built-in rows exist.** For now these are the measurement types. They are inserted if missing on create, after the v2 migration and after every restore. They have slug ids, and their names are translated in the UI. | Seed them only on create. | A v1 backup restored into v2 still gets body weight and the others. The user can rename or archive a built-in type, and it is never re-added on top. |
 
 ## 5. Dependencies
 
@@ -128,7 +133,7 @@ not all up front.
 | wakelock_plus | 1.8.x | 2 | Optional "keep screen on during workout" |
 | fl_chart | 1.3.x | 3 | Charts, wrapped in `SwLineChart` / `SwBarChart` / `SwRingChart`; screens never import it |
 | share_plus, file_picker, archive | 13.x / 13.x / latest | 2 (end) | Backup export/import |
-| image_picker | 1.2.x | 4 | Progress photos |
+| image_picker | 1.2.x | 4 | Progress photos (camera or gallery), resized to 2048 px on capture |
 | health | 13.3.x | 5 | Health Connect (weight, steps), opt-in |
 | home_widget | 0.10.x | 5 | Home-screen widget |
 

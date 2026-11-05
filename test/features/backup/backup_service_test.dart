@@ -10,17 +10,29 @@ import 'package:setwise/core/database/connection.dart';
 import 'package:setwise/core/database/seed/dataset_seeder.dart';
 import 'package:setwise/core/time/clock.dart';
 import 'package:setwise/core/units/load.dart';
+import 'package:archive/archive.dart';
+import 'package:setwise/core/database/seed/builtin_rows.dart';
+import 'package:setwise/features/backup/application/backup_providers.dart';
 import 'package:setwise/features/backup/data/backup_archive.dart';
+import 'package:setwise/features/body/data/photo_store.dart';
 import 'package:setwise/features/backup/data/backup_service.dart';
 import 'package:setwise/features/backup/domain/backup.dart';
+import 'package:setwise/features/body/data/drift_body_repository.dart';
+import 'package:setwise/features/body/domain/body.dart';
 import 'package:setwise/features/equipment/data/drift_equipment_repository.dart';
 import 'package:setwise/features/equipment/domain/equipment.dart';
 import 'package:setwise/features/exercises/data/drift_exercise_repository.dart';
 import 'package:setwise/features/exercises/domain/exercise.dart';
 import 'package:setwise/features/exercises/domain/tracking_type.dart';
+import 'package:setwise/features/notes/data/drift_notes_repository.dart';
+import 'package:setwise/features/notes/domain/note.dart';
 import 'package:setwise/features/organization/data/drift_organization_repository.dart';
+import 'package:setwise/features/recovery/data/drift_recovery_repository.dart';
+import 'package:setwise/features/recovery/domain/recovery.dart';
 import 'package:setwise/features/settings/data/drift_settings_repository.dart';
 import 'package:setwise/features/settings/domain/settings.dart';
+import 'package:setwise/features/templates/data/drift_template_repository.dart';
+import 'package:setwise/features/templates/domain/template.dart';
 import 'package:setwise/features/workout/data/drift_workout_repository.dart';
 import 'package:setwise/features/workout/domain/workout.dart';
 
@@ -108,6 +120,38 @@ Future<void> logRealisticData(AppDatabase db, FakeClock clock) async {
   await set(s2set, const SetPatch(load: Load(60, LoadUnit.kg), reps: 5));
   await workouts.finishSession(s2);
   await workouts.moveToTrash(s2);
+
+  // Phase 4: a template in a folder (one saved from the workout above), collections, tags,
+  // body measurements, a photo, a check-in with soreness, and notes of every kind.
+  final templates = DriftTemplateRepository(db, clock);
+  final folder = await templates.createFolder('Upper');
+  final saved = await templates.saveSessionAsTemplate(s1, name: 'Push', folderId: folder, includeValues: true);
+  final template = (await templates.getTemplate(saved))!;
+  await templates.setExerciseNotes(template.exercises.first.id, 'Seat 4');
+  await templates.updateSet(template.exercises.first.sets.first.id, const TemplateSetPatch(targetReps: 10));
+  final collection = await organization.createCollection('Machines I use');
+  await organization.addToCollection(collection, 'wger:chestpress');
+  await organization.addToCollection(collection, custom);
+  final tag = await organization.createTag('Home');
+  await organization.setTagged('wger:pullup', tag, tagged: true);
+  final body = DriftBodyRepository(db, clock);
+  await body.addMeasurement('body_weight', value: 81.4, at: clock.now(), note: 'Morning');
+  final calves = await body.createType('Calves', MeasurementKind.length);
+  await body.addMeasurement(calves, value: 38.5, at: clock.now());
+  await body.addPhoto(fileName: 'front.jpg', takenAt: clock.now(), pose: PhotoPose.front, note: 'Week 1');
+  await DriftRecoveryRepository(db, clock).save(
+    DailyCheckin(
+      day: dayKey(clock.now()),
+      sleep: const Duration(hours: 6, minutes: 45),
+      energy: 3,
+      note: 'Legs heavy',
+      soreness: const {'quadriceps': SorenessLevel.sore},
+    ),
+  );
+  final notes = DriftNotesRepository(db, clock);
+  await notes.addNote(NoteKind.general, body: 'Deload every 6th week');
+  await notes.addNote(NoteKind.exercise, refId: 'wger:bench', body: 'Elbows at 45°', pinned: true);
+  await notes.addNote(NoteKind.equipment, refId: machine, body: 'Left handle loose');
 
   // A workout still in progress, with a running rest timer and an unticked set.
   clock.advance(const Duration(days: 1));
@@ -329,10 +373,164 @@ void main() {
     await empty.close();
   });
 
+  test('the realistic data fills every table, so the round trip covers all of them', () async {
+    final db = await seededDb(clock: clock);
+    await logRealisticData(db, clock);
+    final data = await service(db).exportData();
+    final empty = [
+      for (final MapEntry(:key, :value) in (data['tables']! as Map<String, Object?>).entries)
+        if ((value! as List).isEmpty) key,
+    ];
+    expect(empty, isEmpty);
+    await db.close();
+  });
+
+  test('a v1 backup restores into v2 and gets the built-in measurement types back', () async {
+    final source = await seededDb(clock: clock);
+    await logRealisticData(source, clock);
+    final json = await service(source).exportData();
+    // What a v1 build wrote: schema 1, none of the Phase 4 tables.
+    final v1Tables = {
+      for (final MapEntry(:key, :value) in (json['tables']! as Map<String, Object?>).entries)
+        if (!_v2Tables.contains(key)) key: value,
+    };
+    final backup = service(source).validate({...json, 'schemaVersion': 1, 'tables': v1Tables});
+    final target = memoryDb();
+    await service(target).restore(backup);
+    final types = await target.select(target.measurementTypes).get();
+    expect(types.map((t) => t.id), containsAll(builtinMeasurementTypes.map((t) => t.id)));
+    expect(await target.select(target.workoutTemplates).get(), isEmpty);
+    expect(await target.select(target.workoutSessions).get(), hasLength(3));
+    await source.close();
+    await target.close();
+  });
+
+  group('photos', () {
+    late Directory dir;
+    setUp(() => dir = Directory.systemTemp.createTempSync('setwise-backup-photos'));
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    test('travel in the zip and replace the photos on restore', () async {
+      final source = await seededDb(clock: clock);
+      final sourcePhotos = PhotoStore(Directory(p.join(dir.path, 'a', 'photos')));
+      final front = await sourcePhotos.importFile((File(p.join(dir.path, 'f.jpg'))..writeAsBytesSync([1, 2, 3])).path);
+      sourcePhotos.directory.childFile('orphan.jpg').writeAsBytesSync([9]); // no row: not exported
+      await DriftBodyRepository(source, clock).addPhoto(fileName: front, takenAt: clock.now());
+      final files = _DirFiles(Directory(p.join(dir.path, 'out')));
+      await BackupController(service(source), files, sourcePhotos).exportAndShare();
+
+      final target = memoryDb();
+      final targetPhotos = PhotoStore(Directory(p.join(dir.path, 'b', 'photos')));
+      targetPhotos.directory.createSync(recursive: true);
+      targetPhotos.directory.childFile('old.jpg').writeAsBytesSync([7]);
+      final controller = BackupController(service(target), files, targetPhotos);
+      final pending = controller.open(files.shared!.path);
+      expect(pending.photoCount, 1);
+      await controller.restore(pending);
+
+      expect(targetPhotos.list(), [front]);
+      expect(targetPhotos.file(front).readAsBytesSync(), [1, 2, 3]);
+      expect((await target.select(target.progressPhotos).get()).single.fileName, front);
+      expect(targetPhotos.stagingDirectory.existsSync(), isFalse);
+      await source.close();
+      await target.close();
+    });
+
+    test('a failed restore leaves the current photos alone', () async {
+      final source = await seededDb(clock: clock);
+      final sourcePhotos = PhotoStore(Directory(p.join(dir.path, 'a', 'photos')));
+      final name = await sourcePhotos.importFile((File(p.join(dir.path, 'f.jpg'))..writeAsBytesSync([1])).path);
+      await DriftBodyRepository(source, clock).addPhoto(fileName: name, takenAt: clock.now());
+      final data = await service(source).exportData();
+      // A reading whose measurement type is missing: the restore must fail and roll back.
+      ((data['tables']! as Map<String, Object?>)['body_measurements']! as List).add({
+        'id': 'm1',
+        'type_id': 'nope',
+        'measured_at': 1,
+        'utc_offset_minutes': 0,
+        'value': 1.0,
+        'note': null,
+        'created_at': 1,
+        'updated_at': 1,
+      });
+      final zip = File(p.join(dir.path, 'bad.zip'));
+      await BackupArchive.write(zip, BackupService.encode(data), photos: [sourcePhotos.file(name)]);
+
+      final target = await seededDb(clock: clock);
+      final targetPhotos = PhotoStore(Directory(p.join(dir.path, 'b', 'photos')));
+      targetPhotos.directory.createSync(recursive: true);
+      targetPhotos.directory.childFile('mine.jpg').writeAsBytesSync([7]);
+      final controller = BackupController(service(target), _DirFiles(dir), targetPhotos);
+      await expectLater(controller.restore(controller.open(zip.path)), throwsA(isA<BackupException>()));
+      expect(targetPhotos.list(), ['mine.jpg']);
+      expect(targetPhotos.stagingDirectory.existsSync(), isFalse);
+      await source.close();
+      await target.close();
+    });
+
+    test('entries that are not plain photo names are refused', () async {
+      final zip = File(p.join(dir.path, 'evil.zip'));
+      final archive = Archive()
+        ..addFile(
+          ArchiveFile.string(
+            backupDataFile,
+            BackupService.encode(await service(await seededDb(clock: clock)).exportData()),
+          ),
+        )
+        ..addFile(ArchiveFile.bytes('photos/../../escape.jpg', [1]));
+      zip.writeAsBytesSync(ZipEncoder().encodeBytes(archive));
+      expect(
+        () => BackupArchive.open(zip.path),
+        throwsA(isA<BackupException>().having((e) => e.problem, 'problem', BackupProblem.malformed)),
+      );
+    });
+  });
+
   test('file name uses the local date', () {
     clock.current = DateTime(2026, 11, 5, 23, 30);
     final db = memoryDb();
     expect(service(db).fileName(), 'setwise-backup-2026-11-05.zip');
     return db.close();
   });
+}
+
+const _v2Tables = {
+  'template_folders',
+  'workout_templates',
+  'template_exercises',
+  'template_sets',
+  'collections',
+  'collection_items',
+  'tags',
+  'exercise_tags',
+  'measurement_types',
+  'body_measurements',
+  'progress_photos',
+  'daily_checkins',
+  'soreness_entries',
+  'notes',
+};
+
+/// Backup files in a plain folder, for tests.
+class _DirFiles implements BackupFiles {
+  _DirFiles(this.dir);
+
+  final Directory dir;
+  File? shared;
+
+  @override
+  Future<File> exportFile(String fileName) async {
+    dir.createSync(recursive: true);
+    return File(p.join(dir.path, fileName));
+  }
+
+  @override
+  Future<void> share(File zip) async => shared = zip;
+
+  @override
+  Future<String?> pick() async => shared?.path;
+}
+
+extension on Directory {
+  File childFile(String name) => File(p.join(path, name));
 }

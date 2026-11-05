@@ -1141,8 +1141,8 @@ abstract class AppLocalizations {
   /// No description provided for @backupConfirmMessage.
   ///
   /// In en, this message translates to:
-  /// **'It holds {count, plural, =0{no workouts} =1{1 workout} other{{count} workouts}}. Replace everything on this phone with this backup? Your current data is saved as a safety copy first.'**
-  String backupConfirmMessage(int count);
+  /// **'It holds {count, plural, =0{no workouts} =1{1 workout} other{{count} workouts}} and {photos, plural, =0{no photos} =1{1 photo} other{{photos} photos}}. Replace everything on this phone with this backup? Your current data is saved as a safety copy first.'**
+  String backupConfirmMessage(int photos, int count);
 
   /// No description provided for @backupConfirmAction.
   ///
@@ -1855,7 +1855,7 @@ abstract class AppLocalizations {
   /// No description provided for @exerciseDeleteBlockedMessage.
   ///
   /// In en, this message translates to:
-  /// **'Exercises you\'ve logged can\'t be deleted, so your history stays complete. Archive it to hide it from the library and the picker.'**
+  /// **'Exercises you\'ve logged or put in a template can\'t be deleted, so your history and plans stay complete. Archive it to hide it from the library and the picker.'**
   String get exerciseDeleteBlockedMessage;
 
   /// No description provided for @exerciseNotFound.

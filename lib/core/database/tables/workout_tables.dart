@@ -15,6 +15,9 @@ import 'exercise_tables.dart';
 @TableIndex.sql(
   'CREATE INDEX workout_sessions_started ON workout_sessions (started_at) WHERE deleted_at IS NULL',
 )
+@TableIndex.sql(
+  'CREATE INDEX workout_sessions_template ON workout_sessions (template_id) WHERE template_id IS NOT NULL',
+)
 class WorkoutSessions extends Table {
   TextColumn get id => text()();
   TextColumn get title => text().nullable()();
@@ -24,7 +27,8 @@ class WorkoutSessions extends Table {
   IntColumn get utcOffsetMinutes => integer()();
   TextColumn get gymId => text().nullable().references(Gyms, #id, onDelete: KeyAction.setNull)();
 
-  /// Provenance only. The templates table arrives in Phase 4 and adds the foreign key then.
+  /// The template it was started from. Provenance only, with no foreign key: deleting a template
+  /// clears it in the same transaction (D15).
   TextColumn get templateId => text().nullable()();
   TextColumn get notes => text().nullable()();
 
