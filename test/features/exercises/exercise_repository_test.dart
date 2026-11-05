@@ -80,6 +80,7 @@ void main() {
       expect(detail.exercise.source, ExerciseSource.custom);
       expect(detail.variationOf!.id, 'wger:pulldown');
       expect(await search('hs row'), [id]);
+      expect(detail.userAliases, ['HS row']);
 
       await repo.update(
         id,
@@ -110,6 +111,7 @@ void main() {
     final detail = (await repo.watchDetail('wger:bench').first)!;
     expect(detail.variations.map((e) => e.id), ['wger:incline']);
     expect(detail.aliases, ['Flat bench']);
+    expect(detail.userAliases, isEmpty, reason: 'dataset aliases are not the user\'s');
     expect(detail.instructions, ['Step one.', 'Step two.']);
   });
 }

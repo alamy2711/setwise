@@ -78,11 +78,17 @@ class ExerciseDetail {
     required this.licenseAuthor,
     required this.variationOf,
     required this.variations,
+    this.userAliases = const [],
   });
 
   final Exercise exercise;
   final Map<String, MuscleRole> muscles;
+
+  /// Every alias, dataset and user, alphabetically.
   final List<String> aliases;
+
+  /// The aliases the user added. The form edits only these; dataset aliases stay as shipped.
+  final List<String> userAliases;
   final List<String> instructions;
   final String? licenseCode;
   final String? licenseAuthor;

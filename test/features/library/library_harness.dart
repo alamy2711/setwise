@@ -1,0 +1,97 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:setwise/app/app.dart';
+import 'package:setwise/app/router.dart';
+import 'package:setwise/core/database/app_database.dart';
+import 'package:setwise/core/database/database_providers.dart';
+import 'package:setwise/core/design_system/design_system.dart';
+import 'package:setwise/core/time/clock.dart';
+
+import '../../helpers/db.dart';
+
+/// The whole app over a seeded in-memory database, on a phone-sized screen.
+class LibraryHarness {
+  LibraryHarness._(this.tester, this.db, this.container);
+
+  final WidgetTester tester;
+  final AppDatabase db;
+  final ProviderContainer container;
+
+  GoRouter get router => container.read(routerProvider);
+
+  static Future<LibraryHarness> pump(WidgetTester tester, {String location = Routes.library}) async {
+    tester.view.physicalSize = const Size(1200, 2700);
+    tester.view.devicePixelRatio = 3;
+    final db = (await tester.runAsync(() => seededDb()))!;
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(db),
+        clockProvider.overrideWithValue(testClock()),
+      ],
+    );
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const SetwiseApp()));
+    final h = LibraryHarness._(tester, db, container);
+    h.router.go(location);
+    await h.settle();
+    return h;
+  }
+
+  /// Lets Drift's stream queries deliver (they run in the fake-async zone), then settles.
+  Future<void> settle() async {
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> tap(Finder f) async {
+    // A focused field scrolls itself back into view; let go of it as a finger elsewhere would.
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pump();
+    await tester.ensureVisible(f);
+    await tester.pumpAndSettle();
+    await tester.tap(f);
+    await settle();
+  }
+
+  /// Runs a database call in the test's fake-async zone, pumping until it completes. Calls made
+  /// through `runAsync` would wait forever on Drift work queued in the fake zone.
+  Future<T> run<T>(Future<T> Function() body) async {
+    var done = false;
+    late T result;
+    Object? error;
+    unawaited(body().then((v) {
+      result = v;
+      done = true;
+    }, onError: (Object e) {
+      error = e;
+      done = true;
+    }));
+    for (var i = 0; i < 200 && !done; i++) {
+      await tester.pump(const Duration(milliseconds: 10));
+    }
+    if (error != null) throw error!;
+    if (!done) throw StateError('Database call did not complete');
+    return result;
+  }
+
+  Future<void> dispose() async {
+    SwToast.dismiss();
+    await tester.pumpWidget(const SizedBox.shrink());
+    container.dispose();
+    await tester.pump(const Duration(seconds: 1));
+    final closing = db.close();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.runAsync(() => closing);
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
+  }
+}
+
+/// The text input of the [SwTextField] labelled [label].
+Finder fieldLabeled(String label) =>
+    find.descendant(of: find.widgetWithText(SwTextField, label), matching: find.byType(TextField));
