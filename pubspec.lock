@@ -65,6 +65,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.13.1"
+  body_atlas:
+    dependency: transitive
+    description:
+      name: body_atlas
+      sha256: "0a440674a38ede9cf97a1336b6cf7001c080413e1087257b4f80f60a6e88b923"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.0"
   boolean_selector:
     dependency: transitive
     description:
@@ -414,6 +422,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_body_atlas:
+    dependency: "direct main"
+    description:
+      name: flutter_body_atlas
+      sha256: "2f2b9151f2161b7d17c76b20bbfd83df53f87fefced350d694da074864326fde"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.3"
   flutter_driver:
     dependency: transitive
     description: flutter
@@ -615,6 +631,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.2"
+  hugeicons:
+    dependency: "direct main"
+    description:
+      name: hugeicons
+      sha256: b93f0b14acf5d7491a84950907ae93be56aa35a20cd5619fe1d706aa340d690b
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.4.0"
   image:
     dependency: transitive
     description:
@@ -892,6 +916,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.9.1"
+  path_drawing:
+    dependency: "direct main"
+    description:
+      name: path_drawing
+      sha256: bbb1934c0cbb03091af082a6389ca2080345291ef07a5fa6d6e078ba8682f977
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
   path_parsing:
     dependency: transitive
     description:
@@ -1386,7 +1418,7 @@ packages:
     source: hosted
     version: "1.1.0"
   xml:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: xml
       sha256: "67f0aff7be013d107995e9b75bf4e7f2c3ef2dfdb2c8e68024bba0a7fd5756a4"
