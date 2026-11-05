@@ -15,6 +15,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/domain/tracking_type.dart';
 import '../../settings/domain/settings.dart';
 import '../application/workout_actions.dart';
+import '../../equipment/application/equipment_providers.dart';
 import '../application/workout_providers.dart';
 import '../domain/ledger.dart';
 import '../domain/workout.dart';
@@ -49,8 +50,8 @@ class SessionExerciseCard extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
     final previous = ref.watch(previousPerformanceProvider(_prevKey)).value;
-    final equipment = entry.equipmentId == null ? null : ref.watch(workoutEquipmentProvider(entry.equipmentId!)).value;
-    final machines = ref.watch(exerciseMachinesProvider(entry.exerciseId)).value ?? const [];
+    final equipment = entry.equipmentId == null ? null : ref.watch(equipmentItemProvider(entry.equipmentId!)).value;
+    final machines = ref.watch(linkedEquipmentProvider(entry.exerciseId)).value ?? const [];
     final setupNote = machines.firstWhereOrNull((m) => m.equipment.id == entry.equipmentId)?.setupNotes;
     final settings = ref.watch(settingsProvider).value ?? const Settings();
 

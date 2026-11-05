@@ -91,6 +91,7 @@ abstract interface class EquipmentRepository {
 
   /// Machines linked to [exerciseId], in the user's order.
   Stream<List<LinkedEquipment>> watchLinked(String exerciseId);
+  Future<List<LinkedEquipment>> getLinked(String exerciseId);
 
   /// Exercise ids linked to [equipmentId].
   Stream<List<String>> watchLinkedExerciseIds(String equipmentId);

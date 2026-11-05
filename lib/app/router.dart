@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/navigation/placeholder_screen.dart';
 import '../features/credits/presentation/credits_screen.dart';
 import '../features/dev_catalog/presentation/catalog_screen.dart';
 import '../features/dev_catalog/presentation/workout_preview_screen.dart';

@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/providers.dart';
-import '../../equipment/domain/equipment.dart';
 import '../domain/workout.dart';
 
 final activeSessionProvider =
@@ -54,12 +53,3 @@ final previousPerformanceProvider = FutureProvider.autoDispose.family<PreviousPe
         excludeSessionId: key.sessionId,
       );
 });
-
-final workoutEquipmentProvider = StreamProvider.family<EquipmentItem?, String>(
-  (ref, id) => ref.watch(equipmentRepositoryProvider).watchEquipmentItem(id),
-);
-
-/// Machines linked to an exercise, with their setup notes.
-final exerciseMachinesProvider = StreamProvider.family<List<LinkedEquipment>, String>(
-  (ref, exerciseId) => ref.watch(equipmentRepositoryProvider).watchLinked(exerciseId),
-);

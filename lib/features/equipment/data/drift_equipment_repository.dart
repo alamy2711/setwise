@@ -115,19 +115,26 @@ class DriftEquipmentRepository implements EquipmentRepository {
   }
 
   @override
-  Stream<List<LinkedEquipment>> watchLinked(String exerciseId) {
+  Stream<List<LinkedEquipment>> watchLinked(String exerciseId) => _linkedQuery(exerciseId).watch().map(_mapLinked);
+
+  @override
+  Future<List<LinkedEquipment>> getLinked(String exerciseId) async => _mapLinked(await _linkedQuery(exerciseId).get());
+
+  List<LinkedEquipment> _mapLinked(List<TypedResult> rows) => [
+        for (final r in rows)
+          LinkedEquipment(
+            equipment: equipmentFromRow(r.readTable(_db.equipment)),
+            setupNotes: r.readTable(_db.exerciseEquipment).setupNotes,
+          ),
+      ];
+
+  JoinedSelectStatement<HasResultSet, dynamic> _linkedQuery(String exerciseId) {
     final q = _db.select(_db.exerciseEquipment).join([
       innerJoin(_db.equipment, _db.equipment.id.equalsExp(_db.exerciseEquipment.equipmentId)),
     ])
       ..where(_db.exerciseEquipment.exerciseId.equals(exerciseId) & _db.equipment.archivedAt.isNull())
       ..orderBy([OrderingTerm(expression: _db.exerciseEquipment.sortKey)]);
-    return q.watch().map((rows) => [
-          for (final r in rows)
-            LinkedEquipment(
-              equipment: equipmentFromRow(r.readTable(_db.equipment)),
-              setupNotes: r.readTable(_db.exerciseEquipment).setupNotes,
-            ),
-        ]);
+    return q;
   }
 
   @override

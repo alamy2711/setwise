@@ -222,7 +222,7 @@ class _ActiveWorkout extends ConsumerWidget {
       cancelLabel: l.actionCancel,
     );
     if (!ok) return;
-    await HapticFeedback.heavyImpact();
+    unawaited(HapticFeedback.heavyImpact());
     await actions.finish(session.id);
     // Straight to the finished workout; its back arrow falls through to History.
     if (context.mounted) context.go(Routes.sessionPath(session.id));

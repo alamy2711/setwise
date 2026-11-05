@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -29,7 +31,7 @@ class WorkoutActions {
     final repo = _ref.read(workoutRepositoryProvider);
     var equipmentId = await repo.lastUsedEquipment(exerciseId);
     if (equipmentId == null) {
-      final linked = await _ref.read(equipmentRepositoryProvider).watchLinked(exerciseId).first;
+      final linked = await _ref.read(equipmentRepositoryProvider).getLinked(exerciseId);
       equipmentId = linked.firstOrNull?.equipment.id;
     }
     return repo.addExercise(sessionId, exerciseId, equipmentId: equipmentId);
@@ -43,7 +45,7 @@ class WorkoutActions {
     required LedgerRow row,
     required RestNotificationText text,
   }) async {
-    await HapticFeedback.mediumImpact();
+    unawaited(HapticFeedback.mediumImpact());
     await _ref.read(workoutRepositoryProvider).completeSet(row.set.id, patch: row.acceptPatch());
     if (!session.isActive) return;
     final settings = await _ref.read(settingsRepositoryProvider).get();

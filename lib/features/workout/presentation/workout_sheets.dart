@@ -11,9 +11,9 @@ import '../../../core/notifications/rest_notifications.dart';
 import '../../../core/units/load.dart';
 import '../../../core/units/number_format.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../equipment/domain/equipment.dart';
 import '../../settings/domain/settings.dart';
 import '../application/workout_actions.dart';
+import '../../equipment/application/equipment_providers.dart';
 import '../application/workout_providers.dart';
 import '../domain/workout.dart';
 import 'workout_format.dart';
@@ -24,10 +24,6 @@ RestNotificationText restNotificationText(AppLocalizations l) => RestNotificatio
   runningTitle: l.restRunningTitle,
   doneTitle: l.restOver,
   doneBody: l.restDoneBody,
-);
-
-final _allEquipmentProvider = StreamProvider<List<EquipmentItem>>(
-  (ref) => ref.watch(equipmentRepositoryProvider).watchEquipment(),
 );
 
 /// A sheet of actions. Returns the chosen value, or null if dismissed.
@@ -81,8 +77,8 @@ Future<void> pickMachine(BuildContext context, WidgetRef ref, SessionExercise en
     builder: (context) => Consumer(
       builder: (context, ref, _) {
         final sw = context.sw;
-        final linked = ref.watch(exerciseMachinesProvider(entry.exerciseId)).value ?? const [];
-        final all = ref.watch(_allEquipmentProvider).value ?? const [];
+        final linked = ref.watch(linkedEquipmentProvider(entry.exerciseId)).value ?? const [];
+        final all = ref.watch(equipmentListProvider(false)).value ?? const [];
         final linkedIds = {for (final m in linked) m.equipment.id};
         Widget check(String? id) => id == entry.equipmentId || (id == none && entry.equipmentId == null)
             ? Icon(LucideIcons.check, size: SwSize.icon, color: sw.colors.accent)
