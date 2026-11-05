@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/navigation/placeholder_screen.dart';
+import '../features/credits/presentation/credits_screen.dart';
 import '../features/dev_catalog/presentation/catalog_screen.dart';
 import '../features/dev_catalog/presentation/workout_preview_screen.dart';
 import '../features/history/presentation/history_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
+import '../features/settings/presentation/settings_screen.dart';
 import '../features/shell/presentation/app_shell.dart';
 import '../features/train/presentation/train_screen.dart';
 
@@ -72,8 +74,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.equipment, builder: (_, s) => PlaceholderScreen(name: 'Equipment ${_id(s)}')),
 
       // Settings
-      GoRoute(path: Routes.settings, builder: (_, _) => const PlaceholderScreen(name: 'Settings')),
-      GoRoute(path: Routes.credits, builder: (_, _) => const PlaceholderScreen(name: 'Credits')),
+      GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
+      GoRoute(path: Routes.credits, builder: (_, _) => const CreditsScreen()),
 
       // Developer tools: compiled into debug builds only.
       if (kDebugMode) ...[

@@ -11,6 +11,7 @@ export 'components/pressable.dart';
 export 'components/set_row.dart';
 export 'components/states.dart';
 export 'components/surfaces.dart';
+export 'components/toggle.dart';
 export 'theme/setwise_theme.dart';
 export 'tokens/colors.dart';
 export 'tokens/metrics.dart';

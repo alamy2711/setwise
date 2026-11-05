@@ -134,6 +134,205 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unitLb => 'lb';
 
   @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsUnitsSection => 'Units';
+
+  @override
+  String get settingsDefaultUnit => 'Weight unit';
+
+  @override
+  String get settingsDefaultUnitHelp =>
+      'Used for new sets, unless a machine has its own unit.';
+
+  @override
+  String get settingsIncrementKg => 'Step in kg';
+
+  @override
+  String get settingsIncrementLb => 'Step in lb';
+
+  @override
+  String get settingsIncrementHelp =>
+      'How much + and − change a weight, unless a machine sets its own step.';
+
+  @override
+  String settingsIncrementPadTitle(String unit) {
+    return 'Step, $unit';
+  }
+
+  @override
+  String get settingsIncrementInvalid => 'The step has to be more than zero.';
+
+  @override
+  String get settingsRestSection => 'Rest timer';
+
+  @override
+  String get settingsRestDefault => 'Default rest';
+
+  @override
+  String get settingsRestDefaultHelp => 'Exercises can set their own.';
+
+  @override
+  String get settingsRestPadTitle => 'Default rest, seconds';
+
+  @override
+  String settingsRestRange(int min, int max) {
+    return 'Rest has to be between $min seconds and $max minutes.';
+  }
+
+  @override
+  String get settingsRestAutoStart => 'Start after each set';
+
+  @override
+  String get settingsRestAutoStartHelp =>
+      'The timer starts when you tick a set.';
+
+  @override
+  String get settingsRestNotify => 'Notify when rest is over';
+
+  @override
+  String get settingsRestNotifyHelp =>
+      'Shows a notification while Setwise is in the background.';
+
+  @override
+  String get settingsRestNotifyDenied =>
+      'Notifications are off for Setwise. Allow them in Android settings to use this.';
+
+  @override
+  String get settingsWorkoutSection => 'Workout';
+
+  @override
+  String get settingsKeepScreenOn => 'Keep the screen on';
+
+  @override
+  String get settingsKeepScreenOnHelp => 'Only while a workout is open.';
+
+  @override
+  String get settingsAppearanceSection => 'Appearance';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsDataSection => 'Your data';
+
+  @override
+  String get settingsTrash => 'Deleted workouts';
+
+  @override
+  String get settingsTrashHelp => 'Kept for 30 days, then removed for good.';
+
+  @override
+  String get settingsCredits => 'Credits and licences';
+
+  @override
+  String get backupExport => 'Back up now';
+
+  @override
+  String get backupExportHelp =>
+      'Saves everything to one file you can keep anywhere.';
+
+  @override
+  String get backupRestore => 'Restore from a backup';
+
+  @override
+  String get backupRestoreHelp =>
+      'Replaces everything on this phone with the backup.';
+
+  @override
+  String get backupConfirmTitle => 'Restore this backup?';
+
+  @override
+  String backupConfirmMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workouts',
+      one: '1 workout',
+      zero: 'no workouts',
+    );
+    return 'It holds $_temp0. Replace everything on this phone with this backup? Your current data is saved as a safety copy first.';
+  }
+
+  @override
+  String get backupConfirmAction => 'Restore';
+
+  @override
+  String get backupRestored => 'Backup restored.';
+
+  @override
+  String get backupExportFailed =>
+      'Couldn\'t create the backup. Nothing was changed.';
+
+  @override
+  String get backupRestoreFailed =>
+      'Couldn\'t restore the backup. Your data is unchanged.';
+
+  @override
+  String get backupProblemUnreadable =>
+      'That file isn\'t a zip Setwise can read.';
+
+  @override
+  String get backupProblemMissingData => 'That zip isn\'t a Setwise backup.';
+
+  @override
+  String get backupProblemMalformed => 'The backup file is damaged.';
+
+  @override
+  String get backupProblemNotSetwise => 'That file comes from another app.';
+
+  @override
+  String get backupProblemNewer =>
+      'This backup comes from a newer version of Setwise. Update the app, then restore it.';
+
+  @override
+  String get backupProblemUnknown =>
+      'This backup holds data this version of Setwise doesn\'t know.';
+
+  @override
+  String get backupProblemIntegrity =>
+      'The backup\'s records don\'t fit together, so nothing was restored.';
+
+  @override
+  String get creditsTitle => 'Credits';
+
+  @override
+  String get creditsDatasetSection => 'Exercise library';
+
+  @override
+  String get creditsDatasetPerEntry =>
+      'Each exercise keeps its own licence and author, shown on its page in the library.';
+
+  @override
+  String creditsSource(String url) {
+    return 'Source: $url';
+  }
+
+  @override
+  String get creditsDatasetMissing =>
+      'The exercise library hasn\'t been loaded yet.';
+
+  @override
+  String get creditsFontSection => 'Typeface';
+
+  @override
+  String get creditsFontBody =>
+      'Archivo by Omnibus-Type, used under the SIL Open Font License 1.1.';
+
+  @override
+  String get creditsPackages => 'Open-source licences';
+
+  @override
+  String get creditsPackagesHelp => 'The packages Setwise is built with';
+
+  @override
   String get actionSave => 'Save';
 
   @override
