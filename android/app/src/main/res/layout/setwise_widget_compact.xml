@@ -76,6 +76,6 @@
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
         android:text="@string/widget_start"
-        android:textColor="@color/widget_on_ink"
+        android:textColor="@color/widget_on_accent"
         android:textSize="15sp" />
 </LinearLayout>

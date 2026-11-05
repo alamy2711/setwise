@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#1F55E0</color>
+    <color name="ic_launcher_background">#C2320A</color>
 
     <!-- Home-screen widget tokens, light. values-night/colors.xml has the dark set; every widget
          layout and drawable uses only these, so a palette change is one edit in each file. -->
     <color name="widget_surface">#FFFFFF</color>
-    <color name="widget_ink">#131415</color>
-    <color name="widget_on_ink">#FFFFFF</color>
-    <color name="widget_muted">#565B5F</color>
-    <color name="widget_faint">#63686B</color>
-    <!-- Data only: the live time of the workout in progress. -->
-    <color name="widget_accent">#1F55E0</color>
+    <color name="widget_ink">#111316</color>
+    <color name="widget_muted">#545A62</color>
+    <color name="widget_faint">#626870</color>
+    <!-- Plate orange: the main action and the live time of the workout in progress. -->
+    <color name="widget_accent">#C2320A</color>
+    <color name="widget_on_accent">#FFFFFF</color>
 </resources>
