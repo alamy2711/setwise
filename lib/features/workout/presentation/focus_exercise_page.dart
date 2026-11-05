@@ -346,17 +346,40 @@ class _Hero extends ConsumerWidget {
       child: Stack(
         children: [
           Positioned.fill(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(SwSpace.x3, SwSpace.md, SwSpace.x3, 56),
-              child: muscles == null
-                  ? const SizedBox.expand()
-                  : SwBodyMap(
-                      primary: muscles.primary,
-                      secondary: muscles.secondary,
-                      view: BodyMapView.both,
-                      semanticLabel: l.workoutV2BodyMap,
-                    ),
-            ),
+            child: muscles == null
+                ? const SizedBox.expand()
+                : LayoutBuilder(
+                    builder: (context, box) {
+                      // When rest or a short phone squeezes the hero, front and back would shrink
+                      // to nothing: show the worked muscles cropped, beside the chips, instead.
+                      if (box.maxHeight < 170) {
+                        return Align(
+                          alignment: Alignment.centerRight,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(0, SwSpace.xs, 52, SwSpace.xs),
+                            child: AspectRatio(
+                              aspectRatio: 1,
+                              child: SwBodyMap(
+                                primary: muscles.primary,
+                                secondary: muscles.secondary,
+                                focus: true,
+                                semanticLabel: l.workoutV2BodyMap,
+                              ),
+                            ),
+                          ),
+                        );
+                      }
+                      return Padding(
+                        padding: const EdgeInsets.fromLTRB(SwSpace.x3, SwSpace.md, SwSpace.x3, 56),
+                        child: SwBodyMap(
+                          primary: muscles.primary,
+                          secondary: muscles.secondary,
+                          view: BodyMapView.both,
+                          semanticLabel: l.workoutV2BodyMap,
+                        ),
+                      );
+                    },
+                  ),
           ),
           Positioned(
             top: SwSpace.xs,

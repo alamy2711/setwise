@@ -48,8 +48,9 @@ class PeriodBar extends ConsumerWidget {
                 children: [
                   SwIcon(SwIcons.calendarDays, size: SwSize.iconSmall, color: sw.colors.accent),
                   const SizedBox(width: SwSpace.sm),
+                  // Narrow phones shrink "November 2026" rather than cutting it off.
                   Flexible(
-                    child: Text(label, style: sw.text.heading, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(label, style: sw.text.heading, maxLines: 1)),
                   ),
                   const SizedBox(width: SwSpace.xs),
                   SwIcon(SwIcons.chevronDown, size: SwSize.iconSmall, color: sw.colors.muted),
