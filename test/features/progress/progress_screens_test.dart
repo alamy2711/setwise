@@ -54,10 +54,12 @@ void main() {
     expect(find.text('March 2026'), findsOneWidget);
     expect(find.text('Workouts'), findsWidgets);
     // March is in progress (today is 2 March), so it is compared with the same days of February.
-    expect(find.text('Changes compared with 1 Feb – 2 Feb.'), findsOneWidget);
+    expect(find.text('vs 1 Feb – 2 Feb'), findsOneWidget);
+    expect(find.bySemanticsLabel('Workouts: 1, +1 from the previous period'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('2 of 12 weeks'), 300);
     expect(find.text('Consistency'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Muscles'), 300);
+    expect(find.bySemanticsLabel(RegExp('Most sets: Chest 2, Triceps 1')), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Records'), 300);
     expect(find.textContaining('Heaviest · 105 kg × 5'), findsOneWidget);
 
@@ -78,11 +80,17 @@ void main() {
     await h.tap(find.text('Bench press'));
 
     expect(find.text('Progress'), findsWidgets);
-    // Latest e1RM: 90 × 10 → 120 (better than 105 × 3 → 115.5, and February's 100 × 5 → 116.7).
-    expect(find.text('Latest, yesterday'), findsOneWidget);
+    // Best e1RM: 90 × 10 → 120 (better than 105 × 3 → 115.5, and February's 100 × 5 → 116.7). It is
+    // also the latest, so no separate latest line.
+    expect(find.text('Best e1RM · yesterday'), findsOneWidget);
     expect(find.text('120 kg'), findsWidgets);
-    expect(find.text('Best 120 kg, yesterday'), findsOneWidget);
+    expect(find.textContaining('Latest'), findsNothing);
+    // The formula is one tap away.
+    expect(find.textContaining('e1RM by Epley'), findsNothing);
+    await h.tap(find.bySemanticsLabel('About this chart'));
     expect(find.textContaining('e1RM by Epley'), findsOneWidget);
+    await tester.tapAt(const Offset(10, 10));
+    await h.settle();
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
     await h.settle();
     expect(find.text('Records'), findsOneWidget);
@@ -119,6 +127,7 @@ void main() {
     unawaited(h.router.push(Routes.exerciseProgressPath(bench)));
     await h.settle();
     expect(find.text('112.5 kg'), findsWidgets);
+    await h.tap(find.bySemanticsLabel('About this chart'));
     expect(find.textContaining('e1RM by Brzycki'), findsOneWidget);
     await h.dispose();
   });

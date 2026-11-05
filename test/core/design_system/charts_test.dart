@@ -281,6 +281,27 @@ void main() {
       expect(find.byType(BarChart), findsNothing);
     });
 
+    testWidgets('a small chart can drop the y axis and still inspect', (tester) async {
+      await pumpSw(
+        tester,
+        SizedBox(
+          width: 200,
+          child: SwBarChart(
+            bars: _bars,
+            showYAxis: false,
+            formatY: (v) => '${v.round()} wk',
+            semanticLabel: 'Workouts per week',
+          ),
+        ),
+      );
+      expect(find.text('4 wk'), findsNothing, reason: 'no tick labels');
+      final rect = tester.getRect(find.byType(SwBarChart));
+      await tester.tapAt(Offset(rect.right - 4, rect.top + 100));
+      await tester.pump();
+      expect(find.text('4 wk'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('tap shows the bucket in a callout', (tester) async {
       int? selected;
       await pumpSw(tester, _bar(onSelect: (i) => selected = i));

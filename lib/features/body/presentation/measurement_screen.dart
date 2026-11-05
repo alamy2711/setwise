@@ -211,6 +211,7 @@ class MeasurementScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: SwSpace.lg),
                 SwLineChart(
+                  height: 240,
                   series: [
                     SwChartSeries(
                       label: name,

@@ -11,8 +11,9 @@ import 'pressable.dart';
 // Setwise charts. One wrapper over fl_chart so screens never import it, and so every chart reads
 // the same tokens and follows the same rules:
 //
-// - Colour goes on data. Axis text uses the muted text token, gridlines are horizontal `line`
-//   hairlines, and nothing has a gradient or fill block.
+// - Colour goes on data. Axis text uses the muted text token and gridlines are dashed `line`
+//   hairlines that step back behind the marks. A single line carries a soft fade of its colour
+//   underneath (Direction v2), so the trend reads as a shape; nothing else has a gradient.
 // - fl_chart paints the marks only. Axis labels, the inspect rule, the callout and the legend are
 //   plain widgets, so they use the type roles and are visible to tests.
 // - Every chart is one semantics node: a caller-supplied label, a value, and increase/decrease
@@ -332,21 +333,32 @@ class _SwLineChartState extends State<SwLineChart> {
                 clipData: const FlClipData.none(),
                 extraLinesData: ExtraLinesData(
                   extraLinesOnTop: false,
-                  horizontalLines: [for (final t in scale.ticks) HorizontalLine(y: t, color: c.line, strokeWidth: 1)],
+                  horizontalLines: _gridLines(scale.ticks, c.line),
                 ),
                 lineBarsData: [
                   for (var s = 0; s < series.length; s++)
                     LineChartBarData(
                       spots: [for (final p in series[s].points) FlSpot(_dayValue(p.x), p.y)],
                       color: palette[s],
-                      barWidth: 2,
+                      barWidth: series.length == 1 ? 3 : 2.5,
                       isStrokeCapRound: true,
                       isStrokeJoinRound: true,
+                      belowBarData: series.length == 1
+                          ? BarAreaData(
+                              show: true,
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [palette[s].withValues(alpha: 0.26), palette[s].withValues(alpha: 0)],
+                              ),
+                            )
+                          : BarAreaData(show: false),
                       dotData: FlDotData(
                         getDotPainter: (spot, _, _, i) {
-                          final show = !dense || i == series[s].points.length - 1;
+                          final last = i == series[s].points.length - 1;
+                          final show = !dense || last;
                           return FlDotCirclePainter(
-                            radius: show ? 4 : 0,
+                            radius: show ? (last ? 5 : 3.5) : 0,
                             color: palette[s],
                             strokeWidth: show ? 2 : 0,
                             strokeColor: c.surface,
@@ -462,7 +474,7 @@ class _LineCallout extends StatelessWidget {
       final p = selection.points.first;
       final d = chart.detail?.call(p.seriesIndex, p.pointIndex);
       return _CalloutBox(children: [
-        Text(chart.formatY(p.point.y), style: sw.text.numberM),
+        Text(chart.formatY(p.point.y), style: sw.text.numberL),
         Text(chart.formatX(selection.x), style: meta),
         if (d != null) Text(d, style: meta),
       ]);
@@ -478,7 +490,7 @@ class _LineCallout extends StatelessWidget {
             children: [
               _LineKey(color: palette[p.seriesIndex]),
               const SizedBox(width: SwSpace.sm),
-              Text(chart.formatY(p.point.y), style: sw.text.numberS),
+              Text(chart.formatY(p.point.y), style: sw.text.numberM),
               const SizedBox(width: SwSpace.sm),
               Flexible(
                 child: Text(
@@ -517,6 +529,7 @@ class SwBarChart extends StatefulWidget {
     this.semanticValue,
     this.height = 180,
     this.wholeNumbers = false,
+    this.showYAxis = true,
   });
 
   final List<SwBarDatum> bars;
@@ -541,6 +554,9 @@ class SwBarChart extends StatefulWidget {
 
   /// Use whole-number y ticks (counts).
   final bool wholeNumbers;
+
+  /// Tick labels and gridlines. Off for small charts, where the callout carries the values.
+  final bool showYAxis;
 
   @override
   State<SwBarChart> createState() => _SwBarChartState();
@@ -587,7 +603,7 @@ class _SwBarChartState extends State<SwBarChart> {
     final values = bars.map((b) => b.value);
     final scale = _niceScale(0, values.reduce(math.max), includeZero: true, wholeNumbers: widget.wholeNumbers);
     final tickLabels = [for (final t in scale.ticks) widget.formatY(t)];
-    final gutter = _maxWidth(tickLabels, axisStyle, scaler) + SwSpace.sm;
+    final gutter = widget.showYAxis ? _maxWidth(tickLabels, axisStyle, scaler) + SwSpace.sm : 0.0;
     final axisLabels = [for (final b in bars) b.axisLabel ?? b.label];
     final labelWidth = _maxWidth(axisLabels, axisStyle, scaler) + SwSpace.md;
     final sel = _selected;
@@ -602,8 +618,8 @@ class _SwBarChartState extends State<SwBarChart> {
         final n = bars.length;
         final plot = Rect.fromLTRB(gutter, _kPlotTop, width, widget.height - _kPlotBottom);
         final slot = plot.width / n;
-        final barW = math.max(1.0, math.min(24.0, math.min(slot - 2, slot * 0.7)));
-        final radius = Radius.circular(math.min(4, barW / 2));
+        final barW = math.max(1.0, math.min(28.0, math.min(slot - 2, slot * 0.72)));
+        final radius = Radius.circular(math.min(6, barW / 2));
         double cx(int i) => plot.left + (i + 0.5) * slot;
         double py(double y) => plot.bottom - (y - scale.min) / (scale.max - scale.min) * plot.height;
         int indexAt(double dx) => ((dx - plot.left) / slot).floor().clamp(0, n - 1);
@@ -623,7 +639,7 @@ class _SwBarChartState extends State<SwBarChart> {
             barTouchData: const BarTouchData(enabled: false),
             extraLinesData: ExtraLinesData(
               extraLinesOnTop: false,
-              horizontalLines: [for (final t in scale.ticks) HorizontalLine(y: t, color: c.line, strokeWidth: 1)],
+              horizontalLines: widget.showYAxis ? _gridLines(scale.ticks, c.line) : const [],
             ),
             barGroups: [
               for (var i = 0; i < n; i++)
@@ -664,13 +680,18 @@ class _SwBarChartState extends State<SwBarChart> {
                       ),
                     ),
                   Positioned.fromRect(rect: plot, child: chart),
-                  Positioned(
-                    left: 0,
-                    top: 0,
-                    width: gutter - SwSpace.sm,
-                    bottom: 0,
-                    child: _YAxisLabels(ys: [for (final t in scale.ticks) py(t)], labels: tickLabels, style: axisStyle),
-                  ),
+                  if (widget.showYAxis)
+                    Positioned(
+                      left: 0,
+                      top: 0,
+                      width: gutter - SwSpace.sm,
+                      bottom: 0,
+                      child: _YAxisLabels(
+                        ys: [for (final t in scale.ticks) py(t)],
+                        labels: tickLabels,
+                        style: axisStyle,
+                      ),
+                    ),
                   Positioned.fill(
                     child: _ScrubDetector(
                       onTap: (dx) {
@@ -686,7 +707,7 @@ class _SwBarChartState extends State<SwBarChart> {
                         child: CustomSingleChildLayout(
                           delegate: _CalloutLayout(anchorX: cx(sel), minX: plot.left, gap: trackW / 2 + SwSpace.xs),
                           child: _CalloutBox(children: [
-                            Text(widget.formatY(bars[sel].value), style: sw.text.numberM),
+                            Text(widget.formatY(bars[sel].value), style: sw.text.numberL),
                             Text(bars[sel].label, style: sw.text.caption.copyWith(color: c.muted)),
                             if (widget.detail?.call(sel) case final d?)
                               Text(d, style: sw.text.caption.copyWith(color: c.muted)),
@@ -1018,6 +1039,12 @@ const double _kPlotBottom = 8;
   if (best != null) return best;
   return (min: lo, max: hi, step: span, ticks: [lo, hi]);
 }
+
+/// Gridlines at the ticks: the baseline solid, the rest dashed so they stay behind the data.
+List<HorizontalLine> _gridLines(List<double> ticks, Color color) => [
+      for (final (i, t) in ticks.indexed)
+        HorizontalLine(y: t, color: color, strokeWidth: 1, dashArray: i == 0 ? null : const [3, 4]),
+    ];
 
 /// Steps an index selection, starting at an end when nothing is selected.
 int? _stepIndex(int? current, int delta, int length) {

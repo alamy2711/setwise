@@ -2230,12 +2230,6 @@ abstract class AppLocalizations {
   /// **'Change period, {current}'**
   String periodChange(String current);
 
-  /// No description provided for @periodComparedWith.
-  ///
-  /// In en, this message translates to:
-  /// **'Changes compared with {period}.'**
-  String periodComparedWith(String period);
-
   /// No description provided for @statWorkouts.
   ///
   /// In en, this message translates to:
@@ -2277,12 +2271,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Warm-up sets aren\'t counted. Volume is weight × reps on weighted exercises.'**
   String get statFootnote;
-
-  /// No description provided for @statChangeSemantic.
-  ///
-  /// In en, this message translates to:
-  /// **'{label}: {value}, {change} from the previous period.'**
-  String statChangeSemantic(String label, String value, String change);
 
   /// No description provided for @chartVolume.
   ///
@@ -2332,23 +2320,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No streak right now} =1{1-week streak} other{{count}-week streak}}'**
   String consistencyStreak(int count);
 
-  /// No description provided for @consistencyHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Weeks with at least one workout, over the 12 weeks up to the end of this period.'**
-  String get consistencyHelp;
-
   /// No description provided for @musclesTitle.
   ///
   /// In en, this message translates to:
   /// **'Muscles'**
   String get musclesTitle;
-
-  /// No description provided for @musclesHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Sets per muscle. A set counts fully for the muscles an exercise mainly works and half for the ones that assist.'**
-  String get musclesHelp;
 
   /// No description provided for @regionUpper.
   ///
@@ -2373,12 +2349,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value} sets'**
   String musclesSets(String value);
-
-  /// No description provided for @musclesShare.
-  ///
-  /// In en, this message translates to:
-  /// **'{share} of sets'**
-  String musclesShare(String share);
 
   /// No description provided for @showAll.
   ///
@@ -2410,18 +2380,6 @@ abstract class AppLocalizations {
   /// **'Most improved'**
   String get mostImprovedTitle;
 
-  /// No description provided for @mostImprovedHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Change in best e1RM from the first to the last workout of this period, on the same machine.'**
-  String get mostImprovedHelp;
-
-  /// No description provided for @mostImprovedNone.
-  ///
-  /// In en, this message translates to:
-  /// **'Needs at least two workouts of the same exercise on the same machine in this period.'**
-  String get mostImprovedNone;
-
   /// No description provided for @mostImprovedChange.
   ///
   /// In en, this message translates to:
@@ -2445,12 +2403,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No records in this period.'**
   String get recordsEmpty;
-
-  /// No description provided for @recordsEmptyHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'A record is a set or workout that beats everything before it on the same exercise and machine.'**
-  String get recordsEmptyHelp;
 
   /// No description provided for @recordHeaviest.
   ///
@@ -2638,12 +2590,6 @@ abstract class AppLocalizations {
   /// **'Latest, {date}'**
   String progressLatest(String date);
 
-  /// No description provided for @progressBestOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Best {value}, {date}'**
-  String progressBestOn(String value, String date);
-
   /// No description provided for @formulaEpley.
   ///
   /// In en, this message translates to:
@@ -2686,12 +2632,6 @@ abstract class AppLocalizations {
   /// **'Best by reps'**
   String get bestSetsTitle;
 
-  /// No description provided for @bestSetsHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'The heaviest weight you\'ve lifted for each number of reps.'**
-  String get bestSetsHelp;
-
   /// No description provided for @bestSetsReps.
   ///
   /// In en, this message translates to:
@@ -2728,12 +2668,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{metric} per period: {count} bars, total {total}.'**
   String progressBarSemantics(String metric, int count, String total);
-
-  /// No description provided for @progressRingSemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'Sets by body region: {summary}.'**
-  String progressRingSemantics(String summary);
 
   /// No description provided for @progressConsistencySemantics.
   ///
@@ -5204,6 +5138,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Average of the {weeks} weeks before'**
   String insightAverageOfWeeks(int weeks);
+
+  /// No description provided for @progressV2ChangeFromPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} from the previous period'**
+  String progressV2ChangeFromPrevious(String change);
+
+  /// No description provided for @progressV2VsPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'vs {period}'**
+  String progressV2VsPeriod(String period);
+
+  /// No description provided for @progressV2Minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get progressV2Minutes;
+
+  /// No description provided for @progressV2AboutFigures.
+  ///
+  /// In en, this message translates to:
+  /// **'About these figures'**
+  String get progressV2AboutFigures;
+
+  /// No description provided for @progressV2Activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get progressV2Activity;
+
+  /// No description provided for @progressV2WeekStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{week in a row} other{weeks in a row}}'**
+  String progressV2WeekStreak(int count);
+
+  /// No description provided for @progressV2MusclesSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Body map of sets per muscle. Most sets: {muscles}.'**
+  String progressV2MusclesSemantics(String muscles);
+
+  /// No description provided for @progressV2SetsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{set} other{sets}}'**
+  String progressV2SetsUnit(int count);
+
+  /// No description provided for @progressV2RepsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{rep} other{reps}}'**
+  String progressV2RepsUnit(int count);
+
+  /// No description provided for @progressV2BestOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Best {metric} · {date}'**
+  String progressV2BestOn(String metric, String date);
+
+  /// No description provided for @progressV2Latest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest {value} · {date}'**
+  String progressV2Latest(String value, String date);
+
+  /// No description provided for @progressV2AboutChart.
+  ///
+  /// In en, this message translates to:
+  /// **'About this chart'**
+  String get progressV2AboutChart;
+
+  /// No description provided for @progressV2EnergySemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy over the last {days} days, out of 5: {values}.'**
+  String progressV2EnergySemantics(int days, String values);
 }
 
 class _AppLocalizationsDelegate

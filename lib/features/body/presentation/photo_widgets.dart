@@ -122,11 +122,14 @@ class PhotoImage extends ConsumerWidget {
 
 /// A square thumbnail that opens the photo.
 class PhotoThumb extends ConsumerWidget {
-  const PhotoThumb({super.key, required this.photo, this.onTap, this.selected});
+  const PhotoThumb({super.key, required this.photo, this.onTap, this.selected, this.aspectRatio = 1});
 
   final ProgressPhoto photo;
   final VoidCallback? onTap;
   final bool? selected;
+
+  /// Width over height; 3 / 4 shows a standing figure whole.
+  final double aspectRatio;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -140,7 +143,7 @@ class PhotoThumb extends ConsumerWidget {
       selected: selected,
       semanticLabel: photoSemantics(photo, now, l),
       child: AspectRatio(
-        aspectRatio: 1,
+        aspectRatio: aspectRatio,
         child: DecoratedBox(
           position: DecorationPosition.foreground,
           decoration: BoxDecoration(

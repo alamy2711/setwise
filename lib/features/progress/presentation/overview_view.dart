@@ -5,24 +5,31 @@ import 'package:intl/intl.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
+import '../../../core/design_system/components/progress_visuals.dart';
 import '../../../core/design_system/design_system.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/units/load.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/application/exercise_providers.dart';
 import '../../history/presentation/history_screen.dart';
+import '../../insights/presentation/insights_section.dart';
 import '../../settings/domain/settings.dart';
 import '../../workout/application/workout_providers.dart';
 import '../../workout/domain/workout.dart';
 import '../../workout/presentation/workout_format.dart';
 import '../application/progress_providers.dart';
+import '../domain/analytics.dart';
+import '../domain/period.dart';
 import '../domain/records.dart';
 import 'period_bar.dart';
 import 'progress_charts.dart';
 import 'progress_format.dart';
-import '../../insights/presentation/insights_section.dart';
+import 'progress_widgets.dart';
 
-/// The overview's slivers, below the Overview/Exercises switch.
+/// The overview's slivers, below the Overview/Exercises switch: insights, the period, then the
+/// answer first (big figures with their change), and the pictures behind it: activity bars, the
+/// week grid, a body heatmap, the top exercises and records.
 class OverviewSlivers extends ConsumerWidget {
   const OverviewSlivers({super.key});
 
@@ -36,7 +43,7 @@ class OverviewSlivers extends ConsumerWidget {
       slivers: [
         // Insights are about now, whatever period is picked below (D23).
         const SliverToBoxAdapter(child: InsightsSection()),
-        const SliverToBoxAdapter(child: SwGutter(top: SwSpace.sm, child: PeriodBar())),
+        const SliverToBoxAdapter(child: SwGutter(top: SwSpace.md, child: PeriodBar())),
         ...switch (data) {
           AsyncValue(value: final d?) => _sections(context, ref, d),
           AsyncError() => [
@@ -46,7 +53,7 @@ class OverviewSlivers extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: SwGutter(
                   top: SwSpace.md,
-                  child: Semantics(label: l.loadingLabel, child: const SwSkeleton(width: double.infinity, height: 180)),
+                  child: Semantics(label: l.loadingLabel, child: const SwSkeleton(width: double.infinity, height: 240)),
                 ),
               ),
             ],
@@ -57,7 +64,6 @@ class OverviewSlivers extends ConsumerWidget {
 
   List<Widget> _sections(BuildContext context, WidgetRef ref, OverviewData d) {
     final l = AppLocalizations.of(context);
-    final sw = context.sw;
     final unit = displayUnit((ref.watch(settingsProvider).value ?? const Settings()).defaultUnit);
 
     if (d.totals.workouts == 0) {
@@ -75,13 +81,7 @@ class OverviewSlivers extends ConsumerWidget {
       ];
     }
     return [
-      SliverToBoxAdapter(child: SwGutter(top: SwSpace.sm, child: _Totals(data: d, unit: unit))),
-      SliverToBoxAdapter(
-        child: SwGutter(
-          top: SwSpace.sm,
-          child: Text(l.statFootnote, style: sw.text.caption.copyWith(color: sw.colors.faint)),
-        ),
-      ),
+      SliverToBoxAdapter(child: SwGutter(top: SwSpace.md, child: _Totals(data: d, unit: unit))),
       if (d.bucketSize == null)
         SliverToBoxAdapter(child: _DayWorkouts(data: d))
       else
@@ -89,10 +89,27 @@ class OverviewSlivers extends ConsumerWidget {
       SliverToBoxAdapter(child: _ConsistencySection(data: d)),
       if (d.muscles.isNotEmpty) SliverToBoxAdapter(child: _MusclesSection(data: d)),
       if (d.mostTrained.isNotEmpty) SliverToBoxAdapter(child: _MostTrained(data: d)),
-      SliverToBoxAdapter(child: _MostImproved(data: d, unit: unit)),
+      if (d.mostImproved.isNotEmpty) SliverToBoxAdapter(child: _MostImproved(data: d, unit: unit)),
       SliverToBoxAdapter(child: _Records(data: d, unit: unit)),
     ];
   }
+}
+
+/// A section: its heading, then the content in the gutter.
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.child});
+
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SwSectionHeader(title: title),
+          SwGutter(child: child),
+        ],
+      );
 }
 
 // -------------------------------------------------------------------------------------------------
@@ -114,132 +131,95 @@ class _Totals extends ConsumerWidget {
     final now = ref.watch(clockProvider).now();
     final grouped = NumberFormat.decimalPattern(l.localeName);
 
-    final cells = <_Stat>[
-      _Stat(l.statWorkouts, grouped.format(t.workouts), formatChange(t.workouts, p?.workouts)),
-      _Stat(l.statVolume, formatVolumeIn(t.volumeKg, unit, l), formatChange(massIn(t.volumeKg, unit), p == null ? null : massIn(p.volumeKg, unit))),
-      _Stat(l.statSets, grouped.format(t.sets), formatChange(t.sets, p?.sets)),
-      _Stat(l.statReps, grouped.format(t.reps), formatChange(t.reps, p?.reps)),
+    SwTrend trend(String? change) => change != null && change.startsWith('+') ? SwTrend.up : SwTrend.down;
+    String? said(String? change) => change == null ? null : l.progressV2ChangeFromPrevious(change);
+
+    Widget tile(SwIconData icon, String label, String value, String? change, {String? unit, bool neutral = false}) =>
+        SwStatTile(
+          icon: icon,
+          label: label,
+          value: value,
+          unit: unit,
+          delta: change,
+          trend: neutral ? SwTrend.neutral : trend(change),
+          semanticDelta: said(change),
+        );
+
+    final volume = massIn(t.volumeKg, unit);
+    final volumeChange = p == null ? null : _compactChange(volume, massIn(p.volumeKg, unit), l);
+    final tiles = [
+      tile(SwIcons.calendarDays, l.statWorkouts, grouped.format(t.workouts), formatChange(t.workouts, p?.workouts)),
+      tile(SwIcons.dumbbell, l.statVolume, _compact(volume, l), volumeChange, unit: unit.label(l)),
+      tile(SwIcons.check, l.statSets, grouped.format(t.sets), formatChange(t.sets, p?.sets)),
       if (t.averageDuration != null)
-        _Stat(
+        tile(
+          SwIcons.clock,
           l.statAverageTime,
-          formatMinutes(t.averageDuration!, l),
+          grouped.format(t.averageDuration!.inMinutes),
           p?.averageDuration == null ? null : formatChange(t.averageDuration!.inMinutes, p!.averageDuration!.inMinutes),
+          unit: l.progressV2Minutes,
+          // Longer workouts aren't better or worse.
           neutral: true,
-        ),
-      if (t.perWeek != null)
-        _Stat(
-          l.statPerWeek,
-          formatMassNumber(t.perWeek!),
-          p?.perWeek == null ? null : formatChange(t.perWeek!, p!.perWeek, decimals: 1),
-        ),
+        )
+      else
+        tile(SwIcons.refreshCw, l.statReps, grouped.format(t.reps), formatChange(t.reps, p?.reps)),
     ];
 
-    return SwCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          LayoutBuilder(
-            builder: (context, c) {
-              final columns = c.maxWidth >= 480 ? 3 : 2;
-              final w = (c.maxWidth - SwSpace.lg * (columns - 1)) / columns;
-              return Wrap(
-                spacing: SwSpace.lg,
-                runSpacing: SwSpace.lg,
-                children: [for (final cell in cells) SizedBox(width: w, child: _StatView(stat: cell))],
-              );
-            },
-          ),
-          if (p != null && prevPeriod != null) ...[
-            const SizedBox(height: SwSpace.md),
-            Text(
-              l.periodComparedWith(formatPeriod(prevPeriod, now, l)),
-              style: sw.text.caption.copyWith(color: sw.colors.muted),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _Stat {
-  const _Stat(this.label, this.value, this.change, {this.neutral = false});
-
-  final String label;
-  final String value;
-  final String? change;
-
-  /// Longer workouts aren't better or worse, so the change isn't coloured.
-  final bool neutral;
-}
-
-class _StatView extends StatelessWidget {
-  const _StatView({required this.stat});
-
-  final _Stat stat;
-
-  @override
-  Widget build(BuildContext context) {
-    final sw = context.sw;
-    final change = stat.change;
-    final up = change != null && change.startsWith('+');
-    return Semantics(
-      container: true,
-      label: '${stat.label}: ${stat.value}${change == null ? '' : ', $change'}',
-      child: ExcludeSemantics(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SwTileGrid(children: tiles),
+        Row(
           children: [
-            Text(stat.label, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-            const SizedBox(height: SwSpace.xxs),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(stat.value, style: sw.text.numberL, maxLines: 1),
+            Expanded(
+              child: p != null && prevPeriod != null
+                  ? Padding(
+                      padding: const EdgeInsets.only(left: SwSpace.xs),
+                      child: Text(
+                        l.progressV2VsPeriod(formatPeriod(prevPeriod, now, l)),
+                        style: sw.text.caption.copyWith(color: sw.colors.muted),
+                      ),
+                    )
+                  : const SizedBox.shrink(),
             ),
-            if (change != null)
-              Text(
-                change,
-                style: sw.text.numberS.copyWith(
-                  color: stat.neutral ? sw.colors.muted : (up ? sw.colors.positive : sw.colors.negative),
+            SwIconButton(
+              icon: SwIcons.info,
+              semanticLabel: l.progressV2AboutFigures,
+              color: sw.colors.muted,
+              onPressed: () => showSwSheet<void>(
+                context: context,
+                title: l.progressV2AboutFigures,
+                builder: (sheet) => Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    SwSpace.gutter,
+                    0,
+                    SwSpace.gutter,
+                    SwSpace.xxl + MediaQuery.paddingOf(sheet).bottom,
+                  ),
+                  child: Text(l.statFootnote, style: sheet.sw.text.body),
                 ),
               ),
+            ),
           ],
         ),
-      ),
+      ],
     );
+  }
+
+  /// "12,450", "124K": the figure fits a half-width tile.
+  static String _compact(double v, AppLocalizations l) => v.abs() >= 100000
+      ? NumberFormat.compact(locale: l.localeName).format(v)
+      : NumberFormat.decimalPattern(l.localeName).format(v.round());
+
+  static String? _compactChange(double current, double previous, AppLocalizations l) {
+    final diff = current - previous;
+    if (diff.abs() < 0.5) return null;
+    return '${diff > 0 ? '+' : '−'}${_compact(diff.abs(), l)}';
   }
 }
 
 // -------------------------------------------------------------------------------------------------
-// Sections
-
-/// A titled card in the overview: heading, optional one-line help, content.
-class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.child, this.help, this.padding = const EdgeInsets.all(SwSpace.lg)});
-
-  final String title;
-  final String? help;
-  final Widget child;
-  final EdgeInsetsGeometry padding;
-
-  @override
-  Widget build(BuildContext context) {
-    final sw = context.sw;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SwSectionHeader(title: title),
-        if (help != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(SwSpace.gutter, 0, SwSpace.gutter, SwSpace.sm),
-            child: Text(help!, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-          ),
-        SwGutter(child: SwCard(padding: padding, child: child)),
-      ],
-    );
-  }
-}
+// Activity
 
 enum ActivityMeasure { volume, sets, workouts }
 
@@ -259,28 +239,27 @@ class _ActivitySectionState extends ConsumerState<_ActivitySection> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final measure = widget.data.totals.volumeKg > 0 ? _measure : (_measure == ActivityMeasure.volume ? ActivityMeasure.sets : _measure);
+    final hasVolume = widget.data.totals.volumeKg > 0;
+    final measure = hasVolume || _measure != ActivityMeasure.volume ? _measure : ActivityMeasure.sets;
     return _Section(
-      title: switch (measure) {
-        ActivityMeasure.volume => l.chartVolume,
-        ActivityMeasure.sets => l.chartSets,
-        ActivityMeasure.workouts => l.chartWorkouts,
-      },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SwSegmented<ActivityMeasure>(
-            segments: [
-              if (widget.data.totals.volumeKg > 0) (ActivityMeasure.volume, l.chartVolume),
-              (ActivityMeasure.sets, l.chartSets),
-              (ActivityMeasure.workouts, l.chartWorkouts),
-            ],
-            value: measure,
-            onChanged: (m) => setState(() => _measure = m),
-          ),
-          const SizedBox(height: SwSpace.lg),
-          activityChart(context, widget.data, measure, widget.unit),
-        ],
+      title: l.progressV2Activity,
+      child: SwCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SwSegmented<ActivityMeasure>(
+              segments: [
+                if (hasVolume) (ActivityMeasure.volume, l.chartVolume),
+                (ActivityMeasure.sets, l.chartSets),
+                (ActivityMeasure.workouts, l.chartWorkouts),
+              ],
+              value: measure,
+              onChanged: (m) => setState(() => _measure = m),
+            ),
+            const SizedBox(height: SwSpace.lg),
+            activityChart(context, widget.data, measure, widget.unit),
+          ],
+        ),
       ),
     );
   }
@@ -295,21 +274,29 @@ class _DayWorkouts extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final ids = {for (final s in data.sessions) s.id};
-    final sessions = [for (final s in ref.watch(historyProvider).value ?? const <SessionSummary>[]) if (ids.contains(s.id)) s];
+    final sessions = [
+      for (final s in ref.watch(historyProvider).value ?? const <SessionSummary>[])
+        if (ids.contains(s.id)) s,
+    ];
     return _Section(
       title: l.statWorkouts,
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: [
-          for (var i = 0; i < sessions.length; i++) ...[
-            if (i > 0) const SwDivider(),
-            SessionSummaryRow(summary: sessions[i]),
+      child: SwCard(
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            for (var i = 0; i < sessions.length; i++) ...[
+              if (i > 0) const SwDivider(),
+              SessionSummaryRow(summary: sessions[i]),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
 }
+
+// -------------------------------------------------------------------------------------------------
+// Consistency
 
 class _ConsistencySection extends StatelessWidget {
   const _ConsistencySection({required this.data});
@@ -321,33 +308,69 @@ class _ConsistencySection extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
     final c = data.consistency;
+    final weeks = c.weeks;
+    final counts = [for (final w in weeks) w.workouts];
+    final most = counts.fold(0, (a, b) => a > b ? a : b);
+    final streak = {for (var i = weeks.length - c.streak; i < weeks.length; i++) i};
+    final summary = l.consistencyWeeks(c.trainedWeeks, weeks.length);
+    final streakText = l.consistencyStreak(c.streak);
     return _Section(
       title: l.consistencyTitle,
-      help: l.consistencyHelp,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(l.consistencyWeeks(c.trainedWeeks, c.weeks.length), style: sw.text.numberL, maxLines: 1),
+      child: SwCard(
+        child: Semantics(
+          container: true,
+          label: '${l.progressConsistencySemantics(weeks.length)} $summary. $streakText. '
+              '${[for (final w in weeks) w.workouts].join(', ')}',
+          child: ExcludeSemantics(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SwIconBadge(
+                      icon: SwIcons.fire,
+                      size: 44,
+                      color: c.streak > 0 ? sw.colors.accent : sw.colors.muted,
+                      background: c.streak > 0 ? sw.colors.accentSoft : sw.colors.raised,
+                    ),
+                    const SizedBox(width: SwSpace.md),
+                    Text('${c.streak}', style: sw.text.numberXL),
+                    const SizedBox(width: SwSpace.sm),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(l.progressV2WeekStreak(c.streak), style: sw.text.label, maxLines: 1),
+                          Text(summary, style: sw.text.numberS.copyWith(color: sw.colors.muted), maxLines: 1),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              const SizedBox(width: SwSpace.md),
-              Text(l.consistencyStreak(c.streak), style: sw.text.label.copyWith(color: c.streak > 0 ? sw.colors.ink : sw.colors.muted)),
-            ],
+                const SizedBox(height: SwSpace.lg),
+                SwWeekGrid(
+                  counts: counts,
+                  highlight: streak,
+                  rows: most.clamp(3, 7),
+                  labels: weeks.isEmpty
+                      ? null
+                      : (
+                          formatBucket(weeks.first.start, BucketSize.week, l),
+                          formatBucket(weeks.last.start, BucketSize.week, l),
+                        ),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: SwSpace.lg),
-          consistencyChart(context, c),
-        ],
+        ),
       ),
     );
   }
 }
+
+// -------------------------------------------------------------------------------------------------
+// Muscles
 
 class _MusclesSection extends ConsumerStatefulWidget {
   const _MusclesSection({required this.data});
@@ -361,80 +384,62 @@ class _MusclesSection extends ConsumerStatefulWidget {
 class _MusclesSectionState extends ConsumerState<_MusclesSection> {
   bool _all = false;
 
+  static const _top = 5;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
     final taxonomy = ref.watch(exerciseTaxonomyProvider).value;
     final muscles = widget.data.muscles;
-    final top = muscles.first.sets;
-    final total = muscles.fold(0.0, (n, m) => n + m.sets);
-    final shown = _all ? muscles : muscles.take(6).toList();
-    final percent = NumberFormat.percentPattern(l.localeName);
+    final most = muscles.first.sets;
+    String name(MuscleShare m) => taxonomy?.muscle(m.muscleId)?.name ?? m.muscleId;
+    final shown = _all ? muscles : muscles.take(_top).toList();
+    final heat = {for (final m in muscles) m.muscleId: most <= 0 ? 0.0 : m.sets / most};
+    final described = [for (final m in muscles.take(_top)) '${name(m)} ${formatMassNumber(m.sets)}'].join(', ');
 
     return _Section(
       title: l.musclesTitle,
-      help: l.musclesHelp,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          regionRing(context, muscles),
-          const SizedBox(height: SwSpace.lg),
-          for (final m in shown)
-            Semantics(
-              container: true,
-              label: '${taxonomy?.muscle(m.muscleId)?.name ?? m.muscleId}: ${l.musclesSets(formatMassNumber(m.sets))}',
-              child: ExcludeSemantics(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: SwSpace.xs),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(child: Text(taxonomy?.muscle(m.muscleId)?.name ?? m.muscleId, style: sw.text.body)),
-                          Text(formatMassNumber(m.sets), style: sw.text.numberS),
-                          SizedBox(
-                            width: 48,
-                            child: Text(
-                              percent.format(m.sets / total),
-                              textAlign: TextAlign.right,
-                              style: sw.text.numberS.copyWith(color: sw.colors.muted),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: SwSpace.xs),
-                      LayoutBuilder(
-                        builder: (context, c) => Align(
-                          alignment: Alignment.centerLeft,
-                          child: Container(
-                            height: 6,
-                            width: c.maxWidth * (m.sets / top),
-                            decoration: BoxDecoration(color: sw.colors.accent, borderRadius: SwRadius.fullAll),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+      child: SwCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              height: 260,
+              child: SwBodyMap(
+                view: BodyMapView.both,
+                intensity: heat,
+                semanticLabel: l.progressV2MusclesSemantics(described),
+              ),
+            ),
+            const SizedBox(height: SwSpace.md),
+            for (final m in shown)
+              SwMeterRow(
+                label: name(m),
+                value: formatMassNumber(m.sets, decimals: 0),
+                fraction: heat[m.muscleId]!,
+                // The same tone as the muscle on the map, so the list doubles as its legend.
+                color: Color.lerp(sw.colors.lineStrong, sw.colors.accent, 0.25 + 0.75 * heat[m.muscleId]!),
+              ),
+            if (muscles.length > _top)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: SwButton(
+                  label: _all ? l.showLess : l.showAll,
+                  variant: SwButtonVariant.ghost,
+                  size: SwButtonSize.compact,
+                  onPressed: () => setState(() => _all = !_all),
                 ),
               ),
-            ),
-          if (muscles.length > 6)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: SwButton(
-                label: _all ? l.showLess : l.showAll,
-                variant: SwButtonVariant.ghost,
-                size: SwButtonSize.compact,
-                onPressed: () => setState(() => _all = !_all),
-              ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
+
+// -------------------------------------------------------------------------------------------------
+// Exercises
 
 class _MostTrained extends StatelessWidget {
   const _MostTrained({required this.data});
@@ -444,21 +449,19 @@ class _MostTrained extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final sw = context.sw;
     return _Section(
       title: l.mostTrainedTitle,
-      padding: EdgeInsets.zero,
-      child: Column(
+      child: ProgressRowsCard(
         children: [
-          for (var i = 0; i < data.mostTrained.length; i++) ...[
-            if (i > 0) const SwDivider(),
-            SwListRow(
-              title: data.mostTrained[i].name,
-              subtitle: '${l.workoutSetsCount(data.mostTrained[i].sets)} · ${l.progressWorkoutsCount(data.mostTrained[i].sessions)}',
-              trailing: SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
-              onTap: () => context.push(Routes.exerciseProgressPath(data.mostTrained[i].exerciseId)),
+          for (final e in data.mostTrained)
+            ProgressFigureRow(
+              leading: ProgressExerciseThumb(exerciseId: e.exerciseId),
+              title: e.name,
+              subtitle: l.progressWorkoutsCount(e.sessions),
+              value: '${e.sets}',
+              unit: l.progressV2SetsUnit(e.sets),
+              onTap: () => context.push(Routes.exerciseProgressPath(e.exerciseId)),
             ),
-          ],
         ],
       ),
     );
@@ -476,64 +479,88 @@ class _MostImproved extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
     final percent = NumberFormat.decimalPercentPattern(locale: l.localeName, decimalDigits: 1);
-    final items = data.mostImproved;
     return _Section(
       title: l.mostImprovedTitle,
-      help: l.mostImprovedHelp,
-      padding: items.isEmpty ? const EdgeInsets.all(SwSpace.lg) : EdgeInsets.zero,
-      child: items.isEmpty
-          ? Text(l.mostImprovedNone, style: sw.text.body.copyWith(color: sw.colors.muted))
-          : Column(
-              children: [
-                for (var i = 0; i < items.length; i++) ...[
-                  if (i > 0) const SwDivider(),
-                  SwListRow(
-                    title: items[i].first.exerciseName,
-                    subtitle: [
-                      ?items[i].first.equipmentName,
-                      l.mostImprovedChange(formatMass(items[i].first.e1rmKg, unit, l), formatMass(items[i].last.e1rmKg, unit, l)),
-                    ].join(' · '),
-                    trailing: Text('+${percent.format(items[i].ratio)}', style: sw.text.numberM.copyWith(color: sw.colors.positive)),
-                    onTap: () => context.push(Routes.exerciseProgressPath(items[i].first.exerciseId)),
-                  ),
-                ],
-              ],
+      child: ProgressRowsCard(
+        children: [
+          for (final i in data.mostImproved)
+            ProgressFigureRow(
+              leading: ProgressExerciseThumb(exerciseId: i.first.exerciseId),
+              title: i.first.exerciseName,
+              subtitle: [
+                ?i.first.equipmentName,
+                l.mostImprovedChange(formatMass(i.first.e1rmKg, unit, l), formatMass(i.last.e1rmKg, unit, l)),
+              ].join(' · '),
+              value: '+${percent.format(i.ratio)}',
+              unit: l.metricE1rm,
+              valueColor: sw.colors.positive,
+              onTap: () => context.push(Routes.exerciseProgressPath(i.first.exerciseId)),
             ),
+        ],
+      ),
     );
   }
 }
 
-class _Records extends ConsumerWidget {
+// -------------------------------------------------------------------------------------------------
+// Records
+
+class _Records extends ConsumerStatefulWidget {
   const _Records({required this.data, required this.unit});
 
   final OverviewData data;
   final LoadUnit unit;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_Records> createState() => _RecordsState();
+}
+
+class _RecordsState extends ConsumerState<_Records> {
+  bool _all = false;
+
+  static const _first = 5;
+
+  @override
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final sw = context.sw;
     final now = ref.watch(clockProvider).now();
-    final records = data.records.take(12).toList();
+    final all = widget.data.records.take(30).toList();
+    final records = _all ? all : all.take(_first).toList();
+    final title = widget.data.recordsSince == null ? l.recordsTitle : l.recordsRecentTitle;
     return _Section(
-      title: data.recordsSince == null ? l.recordsTitle : l.recordsRecentTitle,
-      help: l.recordsEmptyHelp,
-      padding: records.isEmpty ? const EdgeInsets.all(SwSpace.lg) : EdgeInsets.zero,
+      title: title,
       child: records.isEmpty
-          ? Text(l.recordsEmpty, style: sw.text.body.copyWith(color: sw.colors.muted))
-          : Column(
-              children: [
-                for (var i = 0; i < records.length; i++) ...[
-                  if (i > 0) const SwDivider(),
-                  RecordRow(records: records[i], unit: unit, now: now),
+          ? SwCard(
+              child: Row(
+                children: [
+                  SwIconBadge(icon: SwIcons.record, color: sw.colors.muted, background: sw.colors.raised),
+                  const SizedBox(width: SwSpace.md),
+                  Expanded(child: Text(l.recordsEmpty, style: sw.text.body.copyWith(color: sw.colors.muted))),
                 ],
-              ],
+              ),
+            )
+          : ProgressRowsCard(
+              footer: all.length > _first
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: SwSpace.sm),
+                      child: SwButton(
+                        label: _all ? l.showLess : l.progressShowAllCount(all.length),
+                        variant: SwButtonVariant.ghost,
+                        size: SwButtonSize.compact,
+                        expand: true,
+                        onPressed: () => setState(() => _all = !_all),
+                      ),
+                    )
+                  : null,
+              children: [for (final r in records) RecordRow(records: r, unit: widget.unit, now: now)],
             ),
     );
   }
 }
 
-/// One workout's records for one exercise: name and machine, what was broken, the date.
+/// One workout's records for one exercise: the medal, the exercise (or the date), what was broken
+/// and when. Opens the workout.
 class RecordRow extends StatelessWidget {
   const RecordRow({super.key, required this.records, required this.unit, required this.now, this.showExercise = true});
 
@@ -556,45 +583,51 @@ class RecordRow extends StatelessWidget {
     }
     if (records.volume) lines.add(formatRecord(RecordKind.sessionVolume, records, null, unit, l));
     final title = showExercise ? s.exerciseName : formatShortDate(s.localStart, now, l);
-    final meta = [
-      if (showExercise) formatShortDate(s.localStart, now, l),
-      ?s.equipmentName,
-    ].join(' · ');
+    final date = formatShortDate(s.localStart, now, l);
     return SwPressable(
       onTap: () => context.push(Routes.sessionPath(s.sessionId)),
-      borderRadius: SwRadius.lgAll,
+      borderRadius: SwRadius.mdAll,
       pressedScale: 0.99,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: SwSpace.lg, vertical: SwSpace.md),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(l.recordBadge, style: sw.text.label.copyWith(color: sw.colors.accent)),
-                      const SizedBox(width: SwSpace.sm),
-                      Expanded(child: Text(title, style: sw.text.bodyStrong, maxLines: 1, overflow: TextOverflow.ellipsis)),
-                    ],
-                  ),
-                  if (meta.isNotEmpty) Text(meta, style: sw.text.caption.copyWith(color: sw.colors.muted)),
-                  const SizedBox(height: SwSpace.xxs),
-                  for (final line in lines) Text(line, style: sw.text.numberS),
-                ],
+      semanticLabel: [l.recordBadge, title, if (showExercise) date, ?s.equipmentName, ...lines].join(', '),
+      child: ExcludeSemantics(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: SwSpace.md, vertical: SwSpace.md),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const RecordBadge(),
+              const SizedBox(width: SwSpace.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(title, style: sw.text.subheading, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        ),
+                        if (showExercise) ...[
+                          const SizedBox(width: SwSpace.sm),
+                          Text(date, style: sw.text.caption.copyWith(color: sw.colors.muted)),
+                        ],
+                      ],
+                    ),
+                    if (s.equipmentName != null)
+                      Text(s.equipmentName!, style: sw.text.caption.copyWith(color: sw.colors.muted)),
+                    const SizedBox(height: SwSpace.xxs),
+                    for (final line in lines) Text(line, style: sw.text.numberS.copyWith(color: sw.colors.ink)),
+                  ],
+                ),
               ),
-            ),
-            SwIcon(SwIcons.chevronRight, size: SwSize.icon, color: sw.colors.faint),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// Region names for the ring.
+/// Region names, used by the check-in sheet's soreness groups.
 String regionLabel(String region, AppLocalizations l) => switch (region) {
       'upper' => l.regionUpper,
       'lower' => l.regionLower,

@@ -137,3 +137,27 @@ String? formatChange(num current, num? previous, {int decimals = 0}) {
   final text = decimals == 0 ? NumberFormat.decimalPattern().format(diff.abs().round()) : formatLogNumber(double.parse(diff.abs().toStringAsFixed(decimals)));
   return '${diff > 0 ? '+' : '−'}$text';
 }
+
+/// A workout's sets in short: a run at the same load shares it, "135 kg × 9/9/5, 140 kg × 3".
+String formatSetsCompact(List<WorkoutSet> sets, TrackingType type, AppLocalizations l) {
+  final parts = <String>[];
+  var i = 0;
+  while (i < sets.length) {
+    final load = sets[i].load;
+    var j = i;
+    final reps = <int>[];
+    while (load != null && j < sets.length && sets[j].load == load && sets[j].reps != null) {
+      reps.add(sets[j].reps!);
+      j++;
+    }
+    final notation = formatSet(sets[i], type, l);
+    if (reps.length > 1 && notation.contains(' × ')) {
+      parts.add('${notation.substring(0, notation.lastIndexOf(' × '))} × ${reps.join('/')}');
+      i = j;
+    } else {
+      parts.add(notation);
+      i++;
+    }
+  }
+  return parts.join(', ');
+}
