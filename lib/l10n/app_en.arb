@@ -891,5 +891,170 @@
       }
     }
   },
-  "devSampleHistoryRefused": "There are workouts already. Sample data is only added to an empty log."
+  "devSampleHistoryRefused": "There are workouts already. Sample data is only added to an empty log.",
+  "templatesTitle": "Templates",
+  "templateNew": "New template",
+  "templateNewFolder": "New folder",
+  "templateNameLabel": "Name",
+  "templateDefaultName": "New template",
+  "templateFolderNameLabel": "Folder name",
+  "templateNoFolder": "No folder",
+  "templateFolder": "Folder",
+  "templateFolderOptions": "Options for folder {name}",
+  "@templateFolderOptions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templateOptionsFor": "Options for {name}",
+  "@templateOptionsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templateFolderRename": "Rename folder",
+  "templateFolderDelete": "Delete folder",
+  "templateFolderDeleteTitle": "Delete the folder {name}?",
+  "@templateFolderDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templateFolderDeleteMessage": "Its templates are kept. They move out of the folder.",
+  "templateFolderEmpty": "No templates in this folder yet.",
+  "templateMoveToFolder": "Move to folder",
+  "templateEmptyTitle": "No templates yet",
+  "templateEmptyMessage": "Build one here, or save a workout as a template from its menu.",
+  "templateExerciseCount": "{count, plural, =0{No exercises} =1{1 exercise} other{{count} exercises}}",
+  "@templateExerciseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateSetCount": "{count, plural, =0{no sets} =1{1 set} other{{count} sets}}",
+  "@templateSetCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateLastDone": "Last done {date}",
+  "@templateLastDone": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "templateTrainEmpty": "Save a workout as a template, or build one",
+  "templateTrainAll": "All",
+  "templateStartNamed": "Start {name}",
+  "@templateStartNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templateActiveTitle": "A workout is in progress",
+  "templateActiveMessage": "Only one workout runs at a time. Resume the one in progress and finish it first, then start {name}. Nothing is discarded.",
+  "@templateActiveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templateOptions": "Template options",
+  "templateRename": "Rename template",
+  "templateNotes": "Notes",
+  "templateNotesTitle": "Template notes",
+  "templateNotesEmpty": "Add notes",
+  "templateDuplicate": "Duplicate",
+  "templateCopyName": "{name} copy",
+  "@templateCopyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templateDuplicated": "Template duplicated",
+  "templateArchivedToast": "Template archived",
+  "templateUnarchivedToast": "Template restored",
+  "templateDelete": "Delete template",
+  "templateDeleteTitle": "Delete {name}?",
+  "@templateDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templateDeleteMessage": "Workouts you logged from it are kept as they are.",
+  "templateDeleted": "Template deleted",
+  "templateNotFound": "This template no longer exists.",
+  "templateNoExercisesTitle": "Add the first exercise",
+  "templateNoExercisesMessage": "Each one starts with three sets. Targets are optional: empty ones fill from last time.",
+  "templateRestDefault": "default",
+  "templateRestLine": "Rest {time}",
+  "@templateRestLine": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "templateRemoveExercise": "Remove from template",
+  "templateRemoveExerciseTitle": "Remove {name}?",
+  "@templateRemoveExerciseTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templateRemoveExerciseMessage": "Its sets and targets in this template go too. Logged workouts are not changed.",
+  "templateRemoveSet": "Remove set",
+  "templateClearTargets": "Clear targets",
+  "templateSetButton": "Set {badge}, {type}. Change type",
+  "@templateSetButton": {
+    "placeholders": {
+      "badge": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "templateTargetSemantic": "Set {badge}, {field} target: {value}",
+  "@templateTargetSemantic": {
+    "placeholders": {
+      "badge": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "templateSaveAs": "Save as template",
+  "templateIncludeValues": "Use today's weights and reps as targets",
+  "templateIncludeValuesHelp": "Otherwise the sets start empty and fill from last time.",
+  "templateSaved": "Saved as template",
+  "templateOpen": "Open",
+  "templateMachine": "Machine"
 }

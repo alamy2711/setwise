@@ -12,6 +12,7 @@ import '../../../core/time/clock.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../exercises/application/exercise_providers.dart';
 import '../../progress/application/progress_providers.dart';
+import '../../templates/presentation/template_sheets.dart';
 import '../../workout/application/workout_providers.dart';
 import '../../workout/domain/workout.dart';
 import '../../workout/presentation/session_exercise_card.dart';
@@ -159,6 +160,7 @@ class _SessionBody extends ConsumerWidget {
         (value: 'rename', label: l.workoutRename, icon: LucideIcons.pencil, destructive: false),
         (value: 'notes', label: l.workoutNotes, icon: LucideIcons.stickyNote, destructive: false),
         (value: 'times', label: l.sessionEditTimes, icon: LucideIcons.clock, destructive: false),
+        (value: 'template', label: l.templateSaveAs, icon: LucideIcons.layoutTemplate, destructive: false),
         (value: 'delete', label: l.sessionDelete, icon: LucideIcons.trash2, destructive: true),
       ],
     );
@@ -179,6 +181,8 @@ class _SessionBody extends ConsumerWidget {
         if (t != null) await repo.updateSessionInfo(session.id, notes: t);
       case 'times':
         await _editTimes(context, ref);
+      case 'template':
+        await saveAsTemplateFlow(context, ref, session);
       case 'delete':
         await repo.moveToTrash(session.id);
         if (!context.mounted) return;

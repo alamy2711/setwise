@@ -1612,4 +1612,227 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devSampleHistoryRefused =>
       'There are workouts already. Sample data is only added to an empty log.';
+
+  @override
+  String get templatesTitle => 'Templates';
+
+  @override
+  String get templateNew => 'New template';
+
+  @override
+  String get templateNewFolder => 'New folder';
+
+  @override
+  String get templateNameLabel => 'Name';
+
+  @override
+  String get templateDefaultName => 'New template';
+
+  @override
+  String get templateFolderNameLabel => 'Folder name';
+
+  @override
+  String get templateNoFolder => 'No folder';
+
+  @override
+  String get templateFolder => 'Folder';
+
+  @override
+  String templateFolderOptions(String name) {
+    return 'Options for folder $name';
+  }
+
+  @override
+  String templateOptionsFor(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String get templateFolderRename => 'Rename folder';
+
+  @override
+  String get templateFolderDelete => 'Delete folder';
+
+  @override
+  String templateFolderDeleteTitle(String name) {
+    return 'Delete the folder $name?';
+  }
+
+  @override
+  String get templateFolderDeleteMessage =>
+      'Its templates are kept. They move out of the folder.';
+
+  @override
+  String get templateFolderEmpty => 'No templates in this folder yet.';
+
+  @override
+  String get templateMoveToFolder => 'Move to folder';
+
+  @override
+  String get templateEmptyTitle => 'No templates yet';
+
+  @override
+  String get templateEmptyMessage =>
+      'Build one here, or save a workout as a template from its menu.';
+
+  @override
+  String templateExerciseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exercises',
+      one: '1 exercise',
+      zero: 'No exercises',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateSetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sets',
+      one: '1 set',
+      zero: 'no sets',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateLastDone(String date) {
+    return 'Last done $date';
+  }
+
+  @override
+  String get templateTrainEmpty => 'Save a workout as a template, or build one';
+
+  @override
+  String get templateTrainAll => 'All';
+
+  @override
+  String templateStartNamed(String name) {
+    return 'Start $name';
+  }
+
+  @override
+  String get templateActiveTitle => 'A workout is in progress';
+
+  @override
+  String templateActiveMessage(String name) {
+    return 'Only one workout runs at a time. Resume the one in progress and finish it first, then start $name. Nothing is discarded.';
+  }
+
+  @override
+  String get templateOptions => 'Template options';
+
+  @override
+  String get templateRename => 'Rename template';
+
+  @override
+  String get templateNotes => 'Notes';
+
+  @override
+  String get templateNotesTitle => 'Template notes';
+
+  @override
+  String get templateNotesEmpty => 'Add notes';
+
+  @override
+  String get templateDuplicate => 'Duplicate';
+
+  @override
+  String templateCopyName(String name) {
+    return '$name copy';
+  }
+
+  @override
+  String get templateDuplicated => 'Template duplicated';
+
+  @override
+  String get templateArchivedToast => 'Template archived';
+
+  @override
+  String get templateUnarchivedToast => 'Template restored';
+
+  @override
+  String get templateDelete => 'Delete template';
+
+  @override
+  String templateDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get templateDeleteMessage =>
+      'Workouts you logged from it are kept as they are.';
+
+  @override
+  String get templateDeleted => 'Template deleted';
+
+  @override
+  String get templateNotFound => 'This template no longer exists.';
+
+  @override
+  String get templateNoExercisesTitle => 'Add the first exercise';
+
+  @override
+  String get templateNoExercisesMessage =>
+      'Each one starts with three sets. Targets are optional: empty ones fill from last time.';
+
+  @override
+  String get templateRestDefault => 'default';
+
+  @override
+  String templateRestLine(String time) {
+    return 'Rest $time';
+  }
+
+  @override
+  String get templateRemoveExercise => 'Remove from template';
+
+  @override
+  String templateRemoveExerciseTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get templateRemoveExerciseMessage =>
+      'Its sets and targets in this template go too. Logged workouts are not changed.';
+
+  @override
+  String get templateRemoveSet => 'Remove set';
+
+  @override
+  String get templateClearTargets => 'Clear targets';
+
+  @override
+  String templateSetButton(String badge, String type) {
+    return 'Set $badge, $type. Change type';
+  }
+
+  @override
+  String templateTargetSemantic(String badge, String field, String value) {
+    return 'Set $badge, $field target: $value';
+  }
+
+  @override
+  String get templateSaveAs => 'Save as template';
+
+  @override
+  String get templateIncludeValues =>
+      'Use today\'s weights and reps as targets';
+
+  @override
+  String get templateIncludeValuesHelp =>
+      'Otherwise the sets start empty and fill from last time.';
+
+  @override
+  String get templateSaved => 'Saved as template';
+
+  @override
+  String get templateOpen => 'Open';
+
+  @override
+  String get templateMachine => 'Machine';
 }
