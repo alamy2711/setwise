@@ -31,13 +31,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trainTitle => 'Train';
 
   @override
-  String get trainEmptyTitle => 'Nothing logged yet';
-
-  @override
-  String get trainEmptyMessage =>
-      'Start a workout whenever you like. Every set you log is remembered for next time.';
-
-  @override
   String get startWorkout => 'Start workout';
 
   @override
@@ -64,18 +57,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryTitle => 'Library';
 
   @override
-  String get libraryEmptyTitle => 'Exercises, machines and routines';
-
-  @override
-  String get libraryEmptyMessage =>
-      'Your exercise library, gym machines and saved routines will live here.';
-
-  @override
   String get designSystem => 'Design system';
-
-  @override
-  String get designSystemSubtitle =>
-      'Components and screen previews (debug builds only)';
 
   @override
   String get actionCancel => 'Cancel';
@@ -120,11 +102,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get completeSet => 'Complete set';
 
   @override
-  String setCompleted(String number) {
-    return 'Set $number done';
-  }
-
-  @override
   String get workoutTitleFallback => 'Workout';
 
   @override
@@ -150,9 +127,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workoutAddSet => 'Add set';
-
-  @override
-  String get workoutEmptyTitle => 'Add your first exercise';
 
   @override
   String get workoutEmptyMessage =>
@@ -229,9 +203,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workoutMinimize => 'Back to tabs';
-
-  @override
-  String get workoutInProgress => 'Workout in progress';
 
   @override
   String get workoutResume => 'Resume';
@@ -353,9 +324,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String timeSecondsTitle(String name) {
     return '$name, seconds';
   }
-
-  @override
-  String get distanceLabel => 'km';
 
   @override
   String get restLabel => 'Rest';
@@ -509,18 +477,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsDefaultUnit => 'Weight unit';
 
   @override
-  String get settingsDefaultUnitHelp =>
-      'Used for new sets, unless a machine has its own unit.';
-
-  @override
   String get settingsIncrementKg => 'Step in kg';
 
   @override
   String get settingsIncrementLb => 'Step in lb';
-
-  @override
-  String get settingsIncrementHelp =>
-      'How much + and − change a weight, unless a machine sets its own step.';
 
   @override
   String settingsIncrementPadTitle(String unit) {
@@ -537,9 +497,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsRestDefault => 'Default rest';
 
   @override
-  String get settingsRestDefaultHelp => 'Exercises can set their own.';
-
-  @override
   String get settingsRestPadTitle => 'Default rest, seconds';
 
   @override
@@ -551,15 +508,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsRestAutoStart => 'Start after each set';
 
   @override
-  String get settingsRestAutoStartHelp =>
-      'The timer starts when you tick a set.';
-
-  @override
   String get settingsRestNotify => 'Notify when rest is over';
-
-  @override
-  String get settingsRestNotifyHelp =>
-      'Shows a notification while Setwise is in the background.';
 
   @override
   String get settingsRestNotifyDenied =>
@@ -570,9 +519,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsKeepScreenOn => 'Keep the screen on';
-
-  @override
-  String get settingsKeepScreenOnHelp => 'Only while a workout is open.';
 
   @override
   String get settingsAppearanceSection => 'Appearance';
@@ -593,24 +539,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTrash => 'Deleted workouts';
 
   @override
-  String get settingsTrashHelp => 'Kept for 30 days, then removed for good.';
-
-  @override
   String get settingsCredits => 'Credits and licences';
 
   @override
   String get backupExport => 'Back up now';
 
   @override
-  String get backupExportHelp =>
-      'Saves everything to one file you can keep anywhere.';
-
-  @override
   String get backupRestore => 'Restore from a backup';
-
-  @override
-  String get backupRestoreHelp =>
-      'Replaces everything on this phone with the backup.';
 
   @override
   String get backupConfirmTitle => 'Restore this backup?';
@@ -719,13 +654,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionEdit => 'Edit';
 
   @override
-  String get actionAdd => 'Add';
-
-  @override
   String get actionRemove => 'Remove';
-
-  @override
-  String get actionRestore => 'Restore';
 
   @override
   String get actionArchive => 'Archive';
@@ -744,9 +673,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionSettings => 'Settings';
-
-  @override
-  String get actionFilter => 'Filters';
 
   @override
   String get actionClearFilters => 'Clear filters';
@@ -818,9 +744,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unitSeconds => 's';
 
   @override
-  String get unitMeters => 'm';
-
-  @override
   String get unitKm => 'km';
 
   @override
@@ -890,9 +813,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryFilterMuscles => 'Muscles';
 
   @override
-  String get libraryFilterEquipment => 'Equipment type';
-
-  @override
   String get libraryShowArchived => 'Show archived';
 
   @override
@@ -945,10 +865,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exerciseMachines => 'Machines';
 
   @override
-  String get exerciseMachinesEmpty =>
-      'Link the machines you use for this exercise. Each keeps its own history and setup note.';
-
-  @override
   String get exerciseLinkMachine => 'Link a machine';
 
   @override
@@ -963,10 +879,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exerciseSetupNoteHint => 'Seat 4, back pad 2';
-
-  @override
-  String get exerciseSetupNoteHelper =>
-      'Shown while you log this exercise on this machine.';
 
   @override
   String get exerciseOpenMachine => 'Open machine';
@@ -1062,9 +974,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exerciseFormEquipment => 'Equipment type';
 
   @override
-  String get exerciseFormEquipmentHelper => 'Optional. Tap again to clear.';
-
-  @override
   String get exerciseFormTracking => 'What you log';
 
   @override
@@ -1120,22 +1029,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipmentUnit => 'Load unit';
 
   @override
-  String get equipmentUnitHelper =>
-      'Pin position is for stacks numbered by plate instead of weight. It never mixes with kg totals.';
-
-  @override
   String get equipmentBaseLoad => 'Starting weight';
 
   @override
-  String get equipmentBaseLoadHelper =>
-      'The bar, sled or carriage weight, if it counts.';
-
-  @override
   String get equipmentIncrement => 'Step';
-
-  @override
-  String get equipmentIncrementHelper =>
-      'How much + and − change the load. Empty uses the default from settings.';
 
   @override
   String get equipmentIncrementInvalid => 'The step must be more than zero.';
@@ -1246,9 +1143,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statAverageTime => 'Average time';
 
   @override
-  String get statPerWeek => 'Per week';
-
-  @override
   String get statFootnote =>
       'Warm-up sets aren\'t counted. Volume is weight × reps on weighted exercises.';
 
@@ -1299,11 +1193,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get regionCore => 'Core';
-
-  @override
-  String musclesSets(String value) {
-    return '$value sets';
-  }
 
   @override
   String get showAll => 'Show all';
@@ -1436,18 +1325,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rangeAll => 'All';
 
   @override
-  String get range3mLong => 'Last 3 months';
-
-  @override
-  String get range6mLong => 'Last 6 months';
-
-  @override
-  String get range1yLong => 'Last 12 months';
-
-  @override
-  String get rangeAllLong => 'All time';
-
-  @override
   String progressLatest(String date) {
     return 'Latest, $date';
   }
@@ -1532,9 +1409,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No finished workouts with this exercise yet.';
 
   @override
-  String get exerciseProgressOpen => 'Progress';
-
-  @override
   String exerciseProgressSummary(String workouts, String date) {
     return '$workouts · last $date';
   }
@@ -1546,15 +1420,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsE1rmFormula => 'e1RM formula';
 
   @override
-  String get settingsE1rmHelp =>
-      'How estimated one-rep maxes are worked out, for every chart and record.';
-
-  @override
   String get settingsInsights => 'Show insights';
-
-  @override
-  String get settingsInsightsHelp =>
-      'Patterns spotted in your own log, such as a lift that has stopped moving. Worked out on this phone from rules you can read.';
 
   @override
   String get e1rmEpley => 'Epley';
@@ -1564,10 +1430,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devSampleHistory => 'Fill with 5 years of sample workouts';
-
-  @override
-  String get devSampleHistorySubtitle =>
-      'Debug builds only, and only while no workouts exist';
 
   @override
   String devSampleHistoryDone(String summary) {
@@ -1668,9 +1530,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String templateLastDone(String date) {
     return 'Last done $date';
   }
-
-  @override
-  String get templateTrainEmpty => 'Save a workout as a template, or build one';
 
   @override
   String get templateTrainAll => 'All';
@@ -1882,9 +1741,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collectionAddTo => 'Add to collection';
 
   @override
-  String get collectionNoneForExercise => 'Not in any collection yet.';
-
-  @override
   String get collectionPickerEmpty =>
       'No collections yet. Make the first one here.';
 
@@ -2014,9 +1870,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notePinHelpLogging => 'Pinned notes show while you log it.';
 
   @override
-  String get notePinHelpGeneral => 'Pinned notes stay at the top.';
-
-  @override
   String get notePinned => 'Pinned';
 
   @override
@@ -2102,9 +1955,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bodyNoValueLabel => 'Not set';
 
   @override
-  String get bodyNoReadings => 'No readings yet';
-
-  @override
   String get bodyNoChange => 'No change';
 
   @override
@@ -2125,11 +1975,6 @@ class AppLocalizationsEn extends AppLocalizations {
     String date,
   ) {
     return '$name: $value, $change since the reading before, $date';
-  }
-
-  @override
-  String bodyRowSemanticsEmpty(String name) {
-    return '$name: no readings yet';
   }
 
   @override
@@ -2259,10 +2104,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bodyLengthUnit => 'Length';
-
-  @override
-  String get bodyLengthUnitHelp =>
-      'For body measurements such as waist and arms. Body weight follows the default unit.';
 
   @override
   String get bodyUnitCm => 'cm';
@@ -2404,21 +2245,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get checkinToday => 'Today';
-
-  @override
-  String get checkinPrompt => 'How do you feel today?';
-
-  @override
   String get checkinAction => 'Check in';
 
   @override
   String get checkinEditToday => 'Edit today\'s check-in';
-
-  @override
-  String checkinTodaySemantics(String summary) {
-    return 'Today\'s check-in: $summary. Edit';
-  }
 
   @override
   String checkinSheetTitle(String day) {
@@ -2427,9 +2257,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkinSleep => 'Sleep';
-
-  @override
-  String get checkinSleepPadTitle => 'Hours slept';
 
   @override
   String get checkinHoursUnit => 'h';
@@ -2441,9 +2268,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkinEnergy => 'Energy';
-
-  @override
-  String get checkinEnergyHelp => 'From 1, drained, to 5, great.';
 
   @override
   String get checkinEnergy1 => 'Drained';
@@ -2472,16 +2296,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkinRestDay => 'Rest day';
-
-  @override
-  String get checkinRestDayHelp => 'A day off training, planned or not.';
-
-  @override
-  String get checkinSoreness => 'Soreness';
-
-  @override
-  String get checkinSorenessHelp =>
-      'Tap a muscle to step through a little, sore and very sore.';
 
   @override
   String get checkinSoreMild => 'a little';
@@ -3127,55 +2941,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String progressV2EnergySemantics(int days, String values) {
     return 'Energy over the last $days days, out of 5: $values.';
-  }
-
-  @override
-  String periodComparedWith(String period) {
-    return 'Changes compared with $period.';
-  }
-
-  @override
-  String statChangeSemantic(String label, String value, String change) {
-    return '$label: $value, $change from the previous period.';
-  }
-
-  @override
-  String get consistencyHelp =>
-      'Weeks with at least one workout, over the 12 weeks up to the end of this period.';
-
-  @override
-  String get musclesHelp =>
-      'Sets per muscle. A set counts fully for the muscles an exercise mainly works and half for the ones that assist.';
-
-  @override
-  String musclesShare(String share) {
-    return '$share of sets';
-  }
-
-  @override
-  String get mostImprovedHelp =>
-      'Change in best e1RM from the first to the last workout of this period, on the same machine.';
-
-  @override
-  String get mostImprovedNone =>
-      'Needs at least two workouts of the same exercise on the same machine in this period.';
-
-  @override
-  String get recordsEmptyHelp =>
-      'A record is a set or workout that beats everything before it on the same exercise and machine.';
-
-  @override
-  String progressBestOn(String value, String date) {
-    return 'Best $value, $date';
-  }
-
-  @override
-  String get bestSetsHelp =>
-      'The heaviest weight you\'ve lifted for each number of reps.';
-
-  @override
-  String progressRingSemantics(String summary) {
-    return 'Sets by body region: $summary.';
   }
 
   @override

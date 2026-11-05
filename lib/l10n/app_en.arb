@@ -7,8 +7,6 @@
   "navProgress": "Progress",
   "navLibrary": "Library",
   "trainTitle": "Train",
-  "trainEmptyTitle": "Nothing logged yet",
-  "trainEmptyMessage": "Start a workout whenever you like. Every set you log is remembered for next time.",
   "startWorkout": "Start workout",
   "historyTitle": "History",
   "historyEmptyTitle": "No workouts yet",
@@ -17,10 +15,7 @@
   "progressEmptyTitle": "Progress starts with your first workout",
   "progressEmptyMessage": "Charts and records are calculated from the sets you log, per exercise and per machine.",
   "libraryTitle": "Library",
-  "libraryEmptyTitle": "Exercises, machines and routines",
-  "libraryEmptyMessage": "Your exercise library, gym machines and saved routines will live here.",
   "designSystem": "Design system",
-  "designSystemSubtitle": "Components and screen previews (debug builds only)",
   "actionCancel": "Cancel",
   "actionDone": "Done",
   "actionUndo": "Undo",
@@ -35,14 +30,6 @@
   "lastTimeLabel": "Last time",
   "repsLabel": "Reps",
   "completeSet": "Complete set",
-  "setCompleted": "Set {number} done",
-  "@setCompleted": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
   "workoutTitleFallback": "Workout",
   "workoutTitleTwo": "{a} and {b}",
   "@workoutTitleTwo": {
@@ -80,7 +67,6 @@
   "workoutFinish": "Finish",
   "workoutAddExercise": "Add exercise",
   "workoutAddSet": "Add set",
-  "workoutEmptyTitle": "Add your first exercise",
   "workoutEmptyMessage": "Pick from your pinned and recent exercises, or search the library.",
   "workoutNoneActiveTitle": "No workout in progress",
   "workoutNoneActiveMessage": "Start one from the Train tab whenever you're ready.",
@@ -113,7 +99,6 @@
   "workoutNotes": "Workout notes",
   "workoutNotesLabel": "Notes",
   "workoutMinimize": "Back to tabs",
-  "workoutInProgress": "Workout in progress",
   "workoutResume": "Resume",
   "workoutSetsCount": "{count, plural, =0{No sets yet} =1{1 set} other{{count} sets}}",
   "@workoutSetsCount": {
@@ -193,7 +178,6 @@
       }
     }
   },
-  "distanceLabel": "km",
   "restLabel": "Rest",
   "restSkip": "Skip",
   "restLess": "15 seconds less",
@@ -282,10 +266,8 @@
   "settingsTitle": "Settings",
   "settingsUnitsSection": "Units",
   "settingsDefaultUnit": "Weight unit",
-  "settingsDefaultUnitHelp": "Used for new sets, unless a machine has its own unit.",
   "settingsIncrementKg": "Step in kg",
   "settingsIncrementLb": "Step in lb",
-  "settingsIncrementHelp": "How much + and − change a weight, unless a machine sets its own step.",
   "settingsIncrementPadTitle": "Step, {unit}",
   "@settingsIncrementPadTitle": {
     "placeholders": {
@@ -297,7 +279,6 @@
   "settingsIncrementInvalid": "The step has to be more than zero.",
   "settingsRestSection": "Rest timer",
   "settingsRestDefault": "Default rest",
-  "settingsRestDefaultHelp": "Exercises can set their own.",
   "settingsRestPadTitle": "Default rest, seconds",
   "settingsRestRange": "Rest has to be between {min} seconds and {max} minutes.",
   "@settingsRestRange": {
@@ -311,25 +292,19 @@
     }
   },
   "settingsRestAutoStart": "Start after each set",
-  "settingsRestAutoStartHelp": "The timer starts when you tick a set.",
   "settingsRestNotify": "Notify when rest is over",
-  "settingsRestNotifyHelp": "Shows a notification while Setwise is in the background.",
   "settingsRestNotifyDenied": "Notifications are off for Setwise. Allow them in Android settings to use this.",
   "settingsWorkoutSection": "Workout",
   "settingsKeepScreenOn": "Keep the screen on",
-  "settingsKeepScreenOnHelp": "Only while a workout is open.",
   "settingsAppearanceSection": "Appearance",
   "settingsThemeSystem": "System",
   "settingsThemeLight": "Light",
   "settingsThemeDark": "Dark",
   "settingsDataSection": "Your data",
   "settingsTrash": "Deleted workouts",
-  "settingsTrashHelp": "Kept for 30 days, then removed for good.",
   "settingsCredits": "Credits and licences",
   "backupExport": "Back up now",
-  "backupExportHelp": "Saves everything to one file you can keep anywhere.",
   "backupRestore": "Restore from a backup",
-  "backupRestoreHelp": "Replaces everything on this phone with the backup.",
   "backupConfirmTitle": "Restore this backup?",
   "backupConfirmMessage": "It holds {count, plural, =0{no workouts} =1{1 workout} other{{count} workouts}} and {photos, plural, =0{no photos} =1{1 photo} other{{photos} photos}}. Replace everything on this phone with this backup? Your current data is saved as a safety copy first.",
   "@backupConfirmMessage": {
@@ -373,16 +348,13 @@
   "creditsPackagesHelp": "The packages Setwise is built with",
   "actionSave": "Save",
   "actionEdit": "Edit",
-  "actionAdd": "Add",
   "actionRemove": "Remove",
-  "actionRestore": "Restore",
   "actionArchive": "Archive",
   "actionUnarchive": "Unarchive",
   "actionMore": "More options",
   "actionClose": "Close",
   "actionCreate": "Create",
   "actionSettings": "Settings",
-  "actionFilter": "Filters",
   "actionClearFilters": "Clear filters",
   "searchExercisesHint": "Search exercises",
   "trackingWeightReps": "Weight and reps",
@@ -406,7 +378,6 @@
   "unitLevelLong": "Pin position",
   "unitDefault": "Default unit",
   "unitSeconds": "s",
-  "unitMeters": "m",
   "unitKm": "km",
   "pickerTitle": "Add exercise",
   "pickerPinned": "Pinned",
@@ -435,7 +406,6 @@
     }
   },
   "libraryFilterMuscles": "Muscles",
-  "libraryFilterEquipment": "Equipment type",
   "libraryShowArchived": "Show archived",
   "libraryResultCount": "{count, plural, =1{1 exercise} other{{count} exercises}}",
   "@libraryResultCount": {
@@ -457,13 +427,11 @@
   "exerciseMusclesSecondary": "Also works",
   "exerciseMusclesNone": "No muscles listed",
   "exerciseMachines": "Machines",
-  "exerciseMachinesEmpty": "Link the machines you use for this exercise. Each keeps its own history and setup note.",
   "exerciseLinkMachine": "Link a machine",
   "exerciseNewMachine": "New machine",
   "exerciseLinkPickerEmpty": "No other machines yet. Create one for this exercise.",
   "exerciseSetupNote": "Setup note",
   "exerciseSetupNoteHint": "Seat 4, back pad 2",
-  "exerciseSetupNoteHelper": "Shown while you log this exercise on this machine.",
   "exerciseOpenMachine": "Open machine",
   "exerciseUnlink": "Unlink",
   "exerciseUnlinked": "Machine unlinked",
@@ -516,7 +484,6 @@
   "exerciseFormCategory": "Category",
   "exerciseFormCategoryRequired": "Choose a category.",
   "exerciseFormEquipment": "Equipment type",
-  "exerciseFormEquipmentHelper": "Optional. Tap again to clear.",
   "exerciseFormTracking": "What you log",
   "exerciseFormAliases": "Other names",
   "exerciseFormAliasesHelper": "Separate with commas. Search finds these too.",
@@ -541,11 +508,8 @@
   "equipmentGym": "Gym",
   "equipmentGymNone": "Any gym",
   "equipmentUnit": "Load unit",
-  "equipmentUnitHelper": "Pin position is for stacks numbered by plate instead of weight. It never mixes with kg totals.",
   "equipmentBaseLoad": "Starting weight",
-  "equipmentBaseLoadHelper": "The bar, sled or carriage weight, if it counts.",
   "equipmentIncrement": "Step",
-  "equipmentIncrementHelper": "How much + and − change the load. Empty uses the default from settings.",
   "equipmentIncrementInvalid": "The step must be more than zero.",
   "equipmentBrand": "Brand",
   "equipmentModel": "Model",
@@ -608,7 +572,6 @@
   "statSets": "Sets",
   "statReps": "Reps",
   "statAverageTime": "Average time",
-  "statPerWeek": "Per week",
   "statFootnote": "Warm-up sets aren't counted. Volume is weight × reps on weighted exercises.",
   "chartVolume": "Volume",
   "chartSets": "Sets",
@@ -639,14 +602,6 @@
   "regionUpper": "Upper body",
   "regionLower": "Lower body",
   "regionCore": "Core",
-  "musclesSets": "{value} sets",
-  "@musclesSets": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
   "showAll": "Show all",
   "showLess": "Show less",
   "mostTrainedTitle": "Most trained",
@@ -727,10 +682,6 @@
   "range6m": "6M",
   "range1y": "1Y",
   "rangeAll": "All",
-  "range3mLong": "Last 3 months",
-  "range6mLong": "Last 6 months",
-  "range1yLong": "Last 12 months",
-  "rangeAllLong": "All time",
   "progressLatest": "Latest, {date}",
   "@progressLatest": {
     "placeholders": {
@@ -811,7 +762,6 @@
   "progressOnePoint": "One workout so far. Log another to see a trend.",
   "progressNoDataForMetric": "No sets with this measure in the selected range.",
   "exerciseProgressNone": "No finished workouts with this exercise yet.",
-  "exerciseProgressOpen": "Progress",
   "exerciseProgressSummary": "{workouts} · last {date}",
   "@exerciseProgressSummary": {
     "placeholders": {
@@ -825,13 +775,10 @@
   },
   "settingsProgressSection": "Progress",
   "settingsE1rmFormula": "e1RM formula",
-  "settingsE1rmHelp": "How estimated one-rep maxes are worked out, for every chart and record.",
   "settingsInsights": "Show insights",
-  "settingsInsightsHelp": "Patterns spotted in your own log, such as a lift that has stopped moving. Worked out on this phone from rules you can read.",
   "e1rmEpley": "Epley",
   "e1rmBrzycki": "Brzycki",
   "devSampleHistory": "Fill with 5 years of sample workouts",
-  "devSampleHistorySubtitle": "Debug builds only, and only while no workouts exist",
   "devSampleHistoryDone": "Added {summary}",
   "@devSampleHistoryDone": {
     "placeholders": {
@@ -904,7 +851,6 @@
       }
     }
   },
-  "templateTrainEmpty": "Save a workout as a template, or build one",
   "templateTrainAll": "All",
   "templateStartNamed": "Start {name}",
   "@templateStartNamed": {
@@ -1042,7 +988,6 @@
   },
   "collectionNotFound": "This collection no longer exists.",
   "collectionAddTo": "Add to collection",
-  "collectionNoneForExercise": "Not in any collection yet.",
   "collectionPickerEmpty": "No collections yet. Make the first one here.",
   "tagsTitle": "Tags",
   "tagAdd": "Add tag",
@@ -1095,7 +1040,6 @@
   "noteBodyHint": "Seat on 4, grip just outside the rings",
   "notePin": "Pin",
   "notePinHelpLogging": "Pinned notes show while you log it.",
-  "notePinHelpGeneral": "Pinned notes stay at the top.",
   "notePinned": "Pinned",
   "noteDelete": "Delete note",
   "noteDeletedToast": "Note deleted",
@@ -1129,7 +1073,6 @@
   "bodyNoteHint": "Optional",
   "bodyNoValue": "—",
   "bodyNoValueLabel": "Not set",
-  "bodyNoReadings": "No readings yet",
   "bodyNoChange": "No change",
   "bodyChangeSincePrevious": "{change} since the reading before",
   "@bodyChangeSincePrevious": {
@@ -1166,14 +1109,6 @@
         "type": "String"
       },
       "date": {
-        "type": "String"
-      }
-    }
-  },
-  "bodyRowSemanticsEmpty": "{name}: no readings yet",
-  "@bodyRowSemanticsEmpty": {
-    "placeholders": {
-      "name": {
         "type": "String"
       }
     }
@@ -1246,7 +1181,6 @@
   },
   "bodyTypeInUseMessage": "Archive it instead: it leaves Body and its readings are kept.",
   "bodyLengthUnit": "Length",
-  "bodyLengthUnitHelp": "For body measurements such as waist and arms. Body weight follows the default unit.",
   "bodyUnitCm": "cm",
   "bodyUnitIn": "in",
   "photoSectionTitle": "Photos",
@@ -1323,18 +1257,8 @@
       }
     }
   },
-  "checkinToday": "Today",
-  "checkinPrompt": "How do you feel today?",
   "checkinAction": "Check in",
   "checkinEditToday": "Edit today's check-in",
-  "checkinTodaySemantics": "Today's check-in: {summary}. Edit",
-  "@checkinTodaySemantics": {
-    "placeholders": {
-      "summary": {
-        "type": "String"
-      }
-    }
-  },
   "checkinSheetTitle": "Check-in, {day}",
   "@checkinSheetTitle": {
     "placeholders": {
@@ -1344,7 +1268,6 @@
     }
   },
   "checkinSleep": "Sleep",
-  "checkinSleepPadTitle": "Hours slept",
   "checkinHoursUnit": "h",
   "checkinHoursValue": "{hours} h",
   "@checkinHoursValue": {
@@ -1355,7 +1278,6 @@
     }
   },
   "checkinEnergy": "Energy",
-  "checkinEnergyHelp": "From 1, drained, to 5, great.",
   "checkinEnergy1": "Drained",
   "checkinEnergy2": "Low",
   "checkinEnergy3": "Okay",
@@ -1381,9 +1303,6 @@
     }
   },
   "checkinRestDay": "Rest day",
-  "checkinRestDayHelp": "A day off training, planned or not.",
-  "checkinSoreness": "Soreness",
-  "checkinSorenessHelp": "Tap a muscle to step through a little, sore and very sore.",
   "checkinSoreMild": "a little",
   "checkinSoreSore": "sore",
   "checkinSoreVery": "very sore",
@@ -1990,61 +1909,6 @@
         "type": "int"
       },
       "values": {
-        "type": "String"
-      }
-    }
-  },
-  "periodComparedWith": "Changes compared with {period}.",
-  "@periodComparedWith": {
-    "placeholders": {
-      "period": {
-        "type": "String"
-      }
-    }
-  },
-  "statChangeSemantic": "{label}: {value}, {change} from the previous period.",
-  "@statChangeSemantic": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "value": {
-        "type": "String"
-      },
-      "change": {
-        "type": "String"
-      }
-    }
-  },
-  "consistencyHelp": "Weeks with at least one workout, over the 12 weeks up to the end of this period.",
-  "musclesHelp": "Sets per muscle. A set counts fully for the muscles an exercise mainly works and half for the ones that assist.",
-  "musclesShare": "{share} of sets",
-  "@musclesShare": {
-    "placeholders": {
-      "share": {
-        "type": "String"
-      }
-    }
-  },
-  "mostImprovedHelp": "Change in best e1RM from the first to the last workout of this period, on the same machine.",
-  "mostImprovedNone": "Needs at least two workouts of the same exercise on the same machine in this period.",
-  "recordsEmptyHelp": "A record is a set or workout that beats everything before it on the same exercise and machine.",
-  "progressBestOn": "Best {value}, {date}",
-  "@progressBestOn": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "bestSetsHelp": "The heaviest weight you've lifted for each number of reps.",
-  "progressRingSemantics": "Sets by body region: {summary}.",
-  "@progressRingSemantics": {
-    "placeholders": {
-      "summary": {
         "type": "String"
       }
     }

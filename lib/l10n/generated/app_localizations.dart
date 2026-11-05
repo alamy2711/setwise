@@ -136,18 +136,6 @@ abstract class AppLocalizations {
   /// **'Train'**
   String get trainTitle;
 
-  /// No description provided for @trainEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing logged yet'**
-  String get trainEmptyTitle;
-
-  /// No description provided for @trainEmptyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Start a workout whenever you like. Every set you log is remembered for next time.'**
-  String get trainEmptyMessage;
-
   /// No description provided for @startWorkout.
   ///
   /// In en, this message translates to:
@@ -196,29 +184,11 @@ abstract class AppLocalizations {
   /// **'Library'**
   String get libraryTitle;
 
-  /// No description provided for @libraryEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercises, machines and routines'**
-  String get libraryEmptyTitle;
-
-  /// No description provided for @libraryEmptyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Your exercise library, gym machines and saved routines will live here.'**
-  String get libraryEmptyMessage;
-
   /// No description provided for @designSystem.
   ///
   /// In en, this message translates to:
   /// **'Design system'**
   String get designSystem;
-
-  /// No description provided for @designSystemSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Components and screen previews (debug builds only)'**
-  String get designSystemSubtitle;
 
   /// No description provided for @actionCancel.
   ///
@@ -304,12 +274,6 @@ abstract class AppLocalizations {
   /// **'Complete set'**
   String get completeSet;
 
-  /// No description provided for @setCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Set {number} done'**
-  String setCompleted(String number);
-
   /// No description provided for @workoutTitleFallback.
   ///
   /// In en, this message translates to:
@@ -351,12 +315,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add set'**
   String get workoutAddSet;
-
-  /// No description provided for @workoutEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Add your first exercise'**
-  String get workoutEmptyTitle;
 
   /// No description provided for @workoutEmptyMessage.
   ///
@@ -465,12 +423,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to tabs'**
   String get workoutMinimize;
-
-  /// No description provided for @workoutInProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'Workout in progress'**
-  String get workoutInProgress;
 
   /// No description provided for @workoutResume.
   ///
@@ -675,12 +627,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}, seconds'**
   String timeSecondsTitle(String name);
-
-  /// No description provided for @distanceLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'km'**
-  String get distanceLabel;
 
   /// No description provided for @restLabel.
   ///
@@ -946,12 +892,6 @@ abstract class AppLocalizations {
   /// **'Weight unit'**
   String get settingsDefaultUnit;
 
-  /// No description provided for @settingsDefaultUnitHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Used for new sets, unless a machine has its own unit.'**
-  String get settingsDefaultUnitHelp;
-
   /// No description provided for @settingsIncrementKg.
   ///
   /// In en, this message translates to:
@@ -963,12 +903,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Step in lb'**
   String get settingsIncrementLb;
-
-  /// No description provided for @settingsIncrementHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'How much + and − change a weight, unless a machine sets its own step.'**
-  String get settingsIncrementHelp;
 
   /// No description provided for @settingsIncrementPadTitle.
   ///
@@ -994,12 +928,6 @@ abstract class AppLocalizations {
   /// **'Default rest'**
   String get settingsRestDefault;
 
-  /// No description provided for @settingsRestDefaultHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercises can set their own.'**
-  String get settingsRestDefaultHelp;
-
   /// No description provided for @settingsRestPadTitle.
   ///
   /// In en, this message translates to:
@@ -1018,23 +946,11 @@ abstract class AppLocalizations {
   /// **'Start after each set'**
   String get settingsRestAutoStart;
 
-  /// No description provided for @settingsRestAutoStartHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'The timer starts when you tick a set.'**
-  String get settingsRestAutoStartHelp;
-
   /// No description provided for @settingsRestNotify.
   ///
   /// In en, this message translates to:
   /// **'Notify when rest is over'**
   String get settingsRestNotify;
-
-  /// No description provided for @settingsRestNotifyHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Shows a notification while Setwise is in the background.'**
-  String get settingsRestNotifyHelp;
 
   /// No description provided for @settingsRestNotifyDenied.
   ///
@@ -1053,12 +969,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep the screen on'**
   String get settingsKeepScreenOn;
-
-  /// No description provided for @settingsKeepScreenOnHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Only while a workout is open.'**
-  String get settingsKeepScreenOnHelp;
 
   /// No description provided for @settingsAppearanceSection.
   ///
@@ -1096,12 +1006,6 @@ abstract class AppLocalizations {
   /// **'Deleted workouts'**
   String get settingsTrash;
 
-  /// No description provided for @settingsTrashHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Kept for 30 days, then removed for good.'**
-  String get settingsTrashHelp;
-
   /// No description provided for @settingsCredits.
   ///
   /// In en, this message translates to:
@@ -1114,23 +1018,11 @@ abstract class AppLocalizations {
   /// **'Back up now'**
   String get backupExport;
 
-  /// No description provided for @backupExportHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Saves everything to one file you can keep anywhere.'**
-  String get backupExportHelp;
-
   /// No description provided for @backupRestore.
   ///
   /// In en, this message translates to:
   /// **'Restore from a backup'**
   String get backupRestore;
-
-  /// No description provided for @backupRestoreHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Replaces everything on this phone with the backup.'**
-  String get backupRestoreHelp;
 
   /// No description provided for @backupConfirmTitle.
   ///
@@ -1288,23 +1180,11 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get actionEdit;
 
-  /// No description provided for @actionAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get actionAdd;
-
   /// No description provided for @actionRemove.
   ///
   /// In en, this message translates to:
   /// **'Remove'**
   String get actionRemove;
-
-  /// No description provided for @actionRestore.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore'**
-  String get actionRestore;
 
   /// No description provided for @actionArchive.
   ///
@@ -1341,12 +1221,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get actionSettings;
-
-  /// No description provided for @actionFilter.
-  ///
-  /// In en, this message translates to:
-  /// **'Filters'**
-  String get actionFilter;
 
   /// No description provided for @actionClearFilters.
   ///
@@ -1486,12 +1360,6 @@ abstract class AppLocalizations {
   /// **'s'**
   String get unitSeconds;
 
-  /// No description provided for @unitMeters.
-  ///
-  /// In en, this message translates to:
-  /// **'m'**
-  String get unitMeters;
-
   /// No description provided for @unitKm.
   ///
   /// In en, this message translates to:
@@ -1618,12 +1486,6 @@ abstract class AppLocalizations {
   /// **'Muscles'**
   String get libraryFilterMuscles;
 
-  /// No description provided for @libraryFilterEquipment.
-  ///
-  /// In en, this message translates to:
-  /// **'Equipment type'**
-  String get libraryFilterEquipment;
-
   /// No description provided for @libraryShowArchived.
   ///
   /// In en, this message translates to:
@@ -1708,12 +1570,6 @@ abstract class AppLocalizations {
   /// **'Machines'**
   String get exerciseMachines;
 
-  /// No description provided for @exerciseMachinesEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Link the machines you use for this exercise. Each keeps its own history and setup note.'**
-  String get exerciseMachinesEmpty;
-
   /// No description provided for @exerciseLinkMachine.
   ///
   /// In en, this message translates to:
@@ -1743,12 +1599,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seat 4, back pad 2'**
   String get exerciseSetupNoteHint;
-
-  /// No description provided for @exerciseSetupNoteHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Shown while you log this exercise on this machine.'**
-  String get exerciseSetupNoteHelper;
 
   /// No description provided for @exerciseOpenMachine.
   ///
@@ -1918,12 +1768,6 @@ abstract class AppLocalizations {
   /// **'Equipment type'**
   String get exerciseFormEquipment;
 
-  /// No description provided for @exerciseFormEquipmentHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional. Tap again to clear.'**
-  String get exerciseFormEquipmentHelper;
-
   /// No description provided for @exerciseFormTracking.
   ///
   /// In en, this message translates to:
@@ -2026,35 +1870,17 @@ abstract class AppLocalizations {
   /// **'Load unit'**
   String get equipmentUnit;
 
-  /// No description provided for @equipmentUnitHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Pin position is for stacks numbered by plate instead of weight. It never mixes with kg totals.'**
-  String get equipmentUnitHelper;
-
   /// No description provided for @equipmentBaseLoad.
   ///
   /// In en, this message translates to:
   /// **'Starting weight'**
   String get equipmentBaseLoad;
 
-  /// No description provided for @equipmentBaseLoadHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'The bar, sled or carriage weight, if it counts.'**
-  String get equipmentBaseLoadHelper;
-
   /// No description provided for @equipmentIncrement.
   ///
   /// In en, this message translates to:
   /// **'Step'**
   String get equipmentIncrement;
-
-  /// No description provided for @equipmentIncrementHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'How much + and − change the load. Empty uses the default from settings.'**
-  String get equipmentIncrementHelper;
 
   /// No description provided for @equipmentIncrementInvalid.
   ///
@@ -2260,12 +2086,6 @@ abstract class AppLocalizations {
   /// **'Average time'**
   String get statAverageTime;
 
-  /// No description provided for @statPerWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Per week'**
-  String get statPerWeek;
-
   /// No description provided for @statFootnote.
   ///
   /// In en, this message translates to:
@@ -2343,12 +2163,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Core'**
   String get regionCore;
-
-  /// No description provided for @musclesSets.
-  ///
-  /// In en, this message translates to:
-  /// **'{value} sets'**
-  String musclesSets(String value);
 
   /// No description provided for @showAll.
   ///
@@ -2560,30 +2374,6 @@ abstract class AppLocalizations {
   /// **'All'**
   String get rangeAll;
 
-  /// No description provided for @range3mLong.
-  ///
-  /// In en, this message translates to:
-  /// **'Last 3 months'**
-  String get range3mLong;
-
-  /// No description provided for @range6mLong.
-  ///
-  /// In en, this message translates to:
-  /// **'Last 6 months'**
-  String get range6mLong;
-
-  /// No description provided for @range1yLong.
-  ///
-  /// In en, this message translates to:
-  /// **'Last 12 months'**
-  String get range1yLong;
-
-  /// No description provided for @rangeAllLong.
-  ///
-  /// In en, this message translates to:
-  /// **'All time'**
-  String get rangeAllLong;
-
   /// No description provided for @progressLatest.
   ///
   /// In en, this message translates to:
@@ -2693,12 +2483,6 @@ abstract class AppLocalizations {
   /// **'No finished workouts with this exercise yet.'**
   String get exerciseProgressNone;
 
-  /// No description provided for @exerciseProgressOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Progress'**
-  String get exerciseProgressOpen;
-
   /// No description provided for @exerciseProgressSummary.
   ///
   /// In en, this message translates to:
@@ -2717,23 +2501,11 @@ abstract class AppLocalizations {
   /// **'e1RM formula'**
   String get settingsE1rmFormula;
 
-  /// No description provided for @settingsE1rmHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'How estimated one-rep maxes are worked out, for every chart and record.'**
-  String get settingsE1rmHelp;
-
   /// No description provided for @settingsInsights.
   ///
   /// In en, this message translates to:
   /// **'Show insights'**
   String get settingsInsights;
-
-  /// No description provided for @settingsInsightsHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Patterns spotted in your own log, such as a lift that has stopped moving. Worked out on this phone from rules you can read.'**
-  String get settingsInsightsHelp;
 
   /// No description provided for @e1rmEpley.
   ///
@@ -2752,12 +2524,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fill with 5 years of sample workouts'**
   String get devSampleHistory;
-
-  /// No description provided for @devSampleHistorySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Debug builds only, and only while no workouts exist'**
-  String get devSampleHistorySubtitle;
 
   /// No description provided for @devSampleHistoryDone.
   ///
@@ -2896,12 +2662,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last done {date}'**
   String templateLastDone(String date);
-
-  /// No description provided for @templateTrainEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Save a workout as a template, or build one'**
-  String get templateTrainEmpty;
 
   /// No description provided for @templateTrainAll.
   ///
@@ -3251,12 +3011,6 @@ abstract class AppLocalizations {
   /// **'Add to collection'**
   String get collectionAddTo;
 
-  /// No description provided for @collectionNoneForExercise.
-  ///
-  /// In en, this message translates to:
-  /// **'Not in any collection yet.'**
-  String get collectionNoneForExercise;
-
   /// No description provided for @collectionPickerEmpty.
   ///
   /// In en, this message translates to:
@@ -3485,12 +3239,6 @@ abstract class AppLocalizations {
   /// **'Pinned notes show while you log it.'**
   String get notePinHelpLogging;
 
-  /// No description provided for @notePinHelpGeneral.
-  ///
-  /// In en, this message translates to:
-  /// **'Pinned notes stay at the top.'**
-  String get notePinHelpGeneral;
-
   /// No description provided for @notePinned.
   ///
   /// In en, this message translates to:
@@ -3647,12 +3395,6 @@ abstract class AppLocalizations {
   /// **'Not set'**
   String get bodyNoValueLabel;
 
-  /// No description provided for @bodyNoReadings.
-  ///
-  /// In en, this message translates to:
-  /// **'No readings yet'**
-  String get bodyNoReadings;
-
   /// No description provided for @bodyNoChange.
   ///
   /// In en, this message translates to:
@@ -3681,12 +3423,6 @@ abstract class AppLocalizations {
     String change,
     String date,
   );
-
-  /// No description provided for @bodyRowSemanticsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}: no readings yet'**
-  String bodyRowSemanticsEmpty(String name);
 
   /// No description provided for @bodyReadingsTitle.
   ///
@@ -3903,12 +3639,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Length'**
   String get bodyLengthUnit;
-
-  /// No description provided for @bodyLengthUnitHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'For body measurements such as waist and arms. Body weight follows the default unit.'**
-  String get bodyLengthUnitHelp;
 
   /// No description provided for @bodyUnitCm.
   ///
@@ -4138,18 +3868,6 @@ abstract class AppLocalizations {
   /// **'{percent} before'**
   String photoDividerValue(String percent);
 
-  /// No description provided for @checkinToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get checkinToday;
-
-  /// No description provided for @checkinPrompt.
-  ///
-  /// In en, this message translates to:
-  /// **'How do you feel today?'**
-  String get checkinPrompt;
-
   /// No description provided for @checkinAction.
   ///
   /// In en, this message translates to:
@@ -4162,12 +3880,6 @@ abstract class AppLocalizations {
   /// **'Edit today\'s check-in'**
   String get checkinEditToday;
 
-  /// No description provided for @checkinTodaySemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s check-in: {summary}. Edit'**
-  String checkinTodaySemantics(String summary);
-
   /// No description provided for @checkinSheetTitle.
   ///
   /// In en, this message translates to:
@@ -4179,12 +3891,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sleep'**
   String get checkinSleep;
-
-  /// No description provided for @checkinSleepPadTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Hours slept'**
-  String get checkinSleepPadTitle;
 
   /// No description provided for @checkinHoursUnit.
   ///
@@ -4203,12 +3909,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Energy'**
   String get checkinEnergy;
-
-  /// No description provided for @checkinEnergyHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'From 1, drained, to 5, great.'**
-  String get checkinEnergyHelp;
 
   /// No description provided for @checkinEnergy1.
   ///
@@ -4257,24 +3957,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rest day'**
   String get checkinRestDay;
-
-  /// No description provided for @checkinRestDayHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'A day off training, planned or not.'**
-  String get checkinRestDayHelp;
-
-  /// No description provided for @checkinSoreness.
-  ///
-  /// In en, this message translates to:
-  /// **'Soreness'**
-  String get checkinSoreness;
-
-  /// No description provided for @checkinSorenessHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a muscle to step through a little, sore and very sore.'**
-  String get checkinSorenessHelp;
 
   /// No description provided for @checkinSoreMild.
   ///
@@ -5216,72 +4898,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Energy over the last {days} days, out of 5: {values}.'**
   String progressV2EnergySemantics(int days, String values);
-
-  /// No description provided for @periodComparedWith.
-  ///
-  /// In en, this message translates to:
-  /// **'Changes compared with {period}.'**
-  String periodComparedWith(String period);
-
-  /// No description provided for @statChangeSemantic.
-  ///
-  /// In en, this message translates to:
-  /// **'{label}: {value}, {change} from the previous period.'**
-  String statChangeSemantic(String label, String value, String change);
-
-  /// No description provided for @consistencyHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Weeks with at least one workout, over the 12 weeks up to the end of this period.'**
-  String get consistencyHelp;
-
-  /// No description provided for @musclesHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Sets per muscle. A set counts fully for the muscles an exercise mainly works and half for the ones that assist.'**
-  String get musclesHelp;
-
-  /// No description provided for @musclesShare.
-  ///
-  /// In en, this message translates to:
-  /// **'{share} of sets'**
-  String musclesShare(String share);
-
-  /// No description provided for @mostImprovedHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Change in best e1RM from the first to the last workout of this period, on the same machine.'**
-  String get mostImprovedHelp;
-
-  /// No description provided for @mostImprovedNone.
-  ///
-  /// In en, this message translates to:
-  /// **'Needs at least two workouts of the same exercise on the same machine in this period.'**
-  String get mostImprovedNone;
-
-  /// No description provided for @recordsEmptyHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'A record is a set or workout that beats everything before it on the same exercise and machine.'**
-  String get recordsEmptyHelp;
-
-  /// No description provided for @progressBestOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Best {value}, {date}'**
-  String progressBestOn(String value, String date);
-
-  /// No description provided for @bestSetsHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'The heaviest weight you\'ve lifted for each number of reps.'**
-  String get bestSetsHelp;
-
-  /// No description provided for @progressRingSemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'Sets by body region: {summary}.'**
-  String progressRingSemantics(String summary);
 
   /// No description provided for @workoutV2Done.
   ///
